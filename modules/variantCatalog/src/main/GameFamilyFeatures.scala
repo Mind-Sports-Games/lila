@@ -1,0 +1,326 @@
+package lila.variantCatalog
+
+import strategygames.{ GameFamily, GameLogic, P1, P2, Player }
+
+final case class GameFamilyFeatures(
+    name: String,
+    displayPiece: String,
+    pieceSetThemes: List[String],
+    pieceSetDefault: String,
+    boardThemes: List[String],
+    boardThemeDefault: String,
+    playerNames: Map[Player, String]
+)
+
+object GameFamilyFeatures {
+
+  def apply(family: GameFamily): GameFamilyFeatures = byFamily(family)
+
+  private lazy val byFamily: Map[GameFamily, GameFamilyFeatures] =
+    GameFamily.all.map(family => family -> build(family)).toMap
+
+  private def build(family: GameFamily): GameFamilyFeatures = family match {
+    case GameFamily.Chess() =>
+      GameFamilyFeatures(
+        name = GameLogic.Chess().name,
+        displayPiece = "wN",
+        pieceSetThemes = List(
+          "cburnett",
+          "merida",
+          "alpha",
+          "california",
+          "cardinal",
+          "companion",
+          "dubrovny",
+          "fantasy",
+          "fresca",
+          "gioco",
+          "governor",
+          "kosal",
+          "leipzig",
+          "letter",
+          "maestro",
+          "pirouetti",
+          "reillycraig",
+          "shapes",
+          "spatial",
+          "staunty",
+          "tatiana"
+        ),
+        pieceSetDefault = "staunty",
+        boardThemes = List(
+          "blue",
+          "blue2",
+          "blue3",
+          "blue-marble",
+          "canvas",
+          "wood",
+          "wood2",
+          "wood3",
+          "wood4",
+          "maple",
+          "maple2",
+          "brown",
+          "leather",
+          "green",
+          "marble",
+          "green-plastic",
+          "grey",
+          "metal",
+          "olive",
+          "newspaper",
+          "purple",
+          "purple-diag",
+          "pink",
+          "ic",
+          "horsey"
+        ),
+        boardThemeDefault = "maple",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+    case GameFamily.Draughts() =>
+      GameFamilyFeatures(
+        name = GameLogic.Draughts().name,
+        displayPiece = "wK",
+        pieceSetThemes = List("wide_crown", "fabirovsky", "check_yb", "plain"),
+        pieceSetDefault = "wide_crown",
+        boardThemes = List(
+          "blue",
+          "blue2",
+          "blue3",
+          "canvas",
+          "wood",
+          "wood2",
+          "wood3",
+          "maple",
+          "brown",
+          "leather",
+          "green",
+          "marble",
+          "grey",
+          "metal",
+          "olive",
+          "purple"
+        ),
+        boardThemeDefault = "blue3",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+    case GameFamily.LinesOfAction() =>
+      GameFamilyFeatures(
+        name = "Lines Of Action",
+        displayPiece = "bL",
+        pieceSetThemes = List("fabirovsky_loa", "check_yb_loa", "wide"),
+        pieceSetDefault = "check_yb_loa",
+        boardThemes = List(
+          "blue",
+          "blue2",
+          "blue3",
+          "blue-marble",
+          "canvas",
+          "wood",
+          "wood2",
+          "wood3",
+          "wood4",
+          "maple",
+          "maple2",
+          "brown",
+          "leather",
+          "green",
+          "marble",
+          "green-plastic",
+          "grey",
+          "metal",
+          "olive",
+          "newspaper",
+          "purple",
+          "purple-diag",
+          "pink",
+          "ic",
+          "horsey"
+        ),
+        boardThemeDefault = "marble",
+        playerNames = Map(P1 -> "Black", P2 -> "White")
+      )
+    case GameFamily.Shogi() =>
+      GameFamilyFeatures(
+        name = "Shogi",
+        displayPiece = "0KE",
+        pieceSetThemes = List("2kanji", "1kanji", "ctw"),
+        pieceSetDefault = "2kanji",
+        boardThemes = List("wood", "clear"),
+        boardThemeDefault = "wood",
+        playerNames = Map(P1 -> "Sente", P2 -> "Gote")
+      )
+    case GameFamily.Xiangqi() =>
+      GameFamilyFeatures(
+        name = "Xiangqi",
+        displayPiece = "RH",
+        pieceSetThemes = List("2dhanzi", "ka"),
+        pieceSetDefault = "2dhanzi",
+        boardThemes = List("grey", "green"),
+        boardThemeDefault = "green",
+        playerNames = Map(P1 -> "Red", P2 -> "Black")
+      )
+    case GameFamily.Flipello() =>
+      GameFamilyFeatures(
+        name = "Flipello",
+        displayPiece = "bP",
+        pieceSetThemes = List(
+          "fabirovsky_flipello",
+          "check_yb_flipello",
+          "classic_flipello",
+          "marble_bw_flipello",
+          "stone_flipello",
+          "disc_flipello"
+        ),
+        pieceSetDefault = "disc_flipello",
+        boardThemes = List("green", "dark-green", "green-marble", "wood"),
+        boardThemeDefault = "green",
+        playerNames = Map(P1 -> "Black", P2 -> "White")
+      )
+    case GameFamily.Amazons() =>
+      GameFamilyFeatures(
+        name = "Amazons",
+        displayPiece = "wQ",
+        pieceSetThemes = List("arrow", "queen", "counter", "counter_arrow"),
+        pieceSetDefault = "arrow",
+        boardThemes = List(
+          "blue",
+          "blue2",
+          "blue3",
+          "canvas",
+          "wood",
+          "wood2",
+          "wood3",
+          "maple",
+          "brown",
+          "leather",
+          "green",
+          "marble",
+          "grey",
+          "metal",
+          "olive",
+          "purple"
+        ),
+        boardThemeDefault = "leather",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+    case GameFamily.Oware() =>
+      GameFamilyFeatures(
+        name = "Oware",
+        displayPiece = "display",
+        pieceSetThemes = List("green", "blue", "red", "grey", "green_seed", "green_numbers"),
+        pieceSetDefault = "green",
+        boardThemes = List("light-wood", "dark-wood"),
+        boardThemeDefault = "light-wood",
+        playerNames = Map(P1 -> "South", P2 -> "North")
+      )
+    case GameFamily.Togyzkumalak() =>
+      GameFamilyFeatures(
+        name = "Togyzkumalak",
+        displayPiece = "display",
+        pieceSetThemes = List("black_gloss"),
+        pieceSetDefault = "black_gloss",
+        boardThemes = List("blue", "wood"),
+        boardThemeDefault = "blue",
+        playerNames = Map(P1 -> "Bastaushi", P2 -> "Kostaushi")
+      )
+    case GameFamily.Go() =>
+      GameFamilyFeatures(
+        name = "Go",
+        displayPiece = "display",
+        pieceSetThemes = List("classic_stone", "cross"),
+        pieceSetDefault = "classic_stone",
+        boardThemes = List("light-wood", "dark-wood", "yellow-wood"),
+        boardThemeDefault = "light-wood",
+        playerNames = Map(P1 -> "Black", P2 -> "White")
+      )
+    case GameFamily.Backgammon() =>
+      GameFamilyFeatures(
+        name = "Backgammon",
+        displayPiece = "display",
+        pieceSetThemes = List("wooden", "classic", "contemporary"),
+        pieceSetDefault = "wooden",
+        boardThemes = List("classic", "contemporary"),
+        boardThemeDefault = "classic",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+    case GameFamily.BreakthroughTroyka() =>
+      GameFamilyFeatures(
+        name = "BreakthroughTroyka",
+        displayPiece = "bP",
+        pieceSetThemes = List("staunty", "checkers", "fabirovsky"),
+        pieceSetDefault = "staunty",
+        boardThemes = List("purple-diag", "maple"),
+        boardThemeDefault = "purple-diag",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+    case GameFamily.Abalone() =>
+      GameFamilyFeatures(
+        name = "Abalone",
+        displayPiece = "display",
+        pieceSetThemes = List("classic", "spatial", "newspaper", "fantasy"),
+        pieceSetDefault = "classic",
+        boardThemes = List("classic", "dark", "yellow"),
+        boardThemeDefault = "classic",
+        playerNames = Map(P1 -> "Black", P2 -> "White")
+      )
+    case GameFamily.Dameo() =>
+      GameFamilyFeatures(
+        name = GameLogic.Dameo().name,
+        displayPiece = "wK",
+        pieceSetThemes = List("wide_crown_dameo", "fabirovsky_dameo", "check_yb_dameo", "plain_dameo"),
+        pieceSetDefault = "wide_crown_dameo",
+        boardThemes = List(
+          "blue",
+          "blue2",
+          "blue3",
+          "canvas",
+          "wood",
+          "wood2",
+          "wood3",
+          "maple",
+          "brown",
+          "leather",
+          "green",
+          "marble",
+          "grey",
+          "metal",
+          "olive",
+          "purple"
+        ),
+        boardThemeDefault = "blue3",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+    case GameFamily.Entropy() =>
+      GameFamilyFeatures(
+        name = GameLogic.Entropy().name,
+        displayPiece = "R",
+        pieceSetThemes = List("classic_entropy"),
+        pieceSetDefault = "classic_entropy",
+        boardThemes = List("wood"),
+        boardThemeDefault = "wood",
+        playerNames = Map(P1 -> "Player 1", P2 -> "Player 2")
+      )
+    case GameFamily.FiveInARow() =>
+      GameFamilyFeatures(
+        name = GameLogic.FiveInARow().name,
+        displayPiece = "B",
+        pieceSetThemes = List("classic_stone"),
+        pieceSetDefault = "classic_stone",
+        boardThemes = List("wood"),
+        boardThemeDefault = "wood",
+        playerNames = Map(P1 -> "Player 1", P2 -> "Player 2")
+      )
+    case GameFamily.Yonkoma() =>
+      GameFamilyFeatures(
+        name = GameLogic.Yonkoma().name,
+        displayPiece = "wC",
+        pieceSetThemes = List("classic_yonkoma", "red_blue_yonkoma"),
+        pieceSetDefault = "classic_yonkoma",
+        boardThemes = List("marble", "oak", "green", "grey"),
+        boardThemeDefault = "marble",
+        playerNames = Map(P1 -> "White", P2 -> "Black")
+      )
+  }
+}

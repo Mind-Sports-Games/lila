@@ -120,7 +120,7 @@ libraryDependencies += "org.playstrategy"        % "fairystockfish"           % 
 classpathTypes ++= Set("linux-x86_64")
 
 lazy val modules = Seq(
-  core, common, db, rating, user, security, hub, socket,
+  core, common, variantCatalog, db, rating, user, security, hub, socket,
   msg, notifyModule, i18n, game, bookmark, search,
   gameSearch, timeline, forum, forumSearch, team, teamSearch,
   analyse, mod, round, pool, lobby, setup,
@@ -220,8 +220,13 @@ lazy val common = smallModule("common",
   ) ++ flexmark.bundle ++ tests.bundle
 )
 
+lazy val variantCatalog = smallModule("variantCatalog",
+  Seq(),
+  Seq(strategyGames) ++ tests.bundle
+)
+
 lazy val rating = module("rating",
-  Seq(common, db, memo, i18n),
+  Seq(common, db, memo, i18n, variantCatalog),
   reactivemongo.bundle
 )
 
@@ -281,7 +286,7 @@ lazy val user = smallModule("user",
 )
 
 lazy val game = module("game",
-  Seq(common, memo, db, hub, user, chat),
+  Seq(common, memo, db, hub, user, chat, variantCatalog),
   Seq(compression) ++ tests.bundle ++ reactivemongo.bundle
 )
 
@@ -441,7 +446,7 @@ lazy val relation = module("relation",
 )
 
 lazy val pref = module("pref",
-  Seq(common, db, user),
+  Seq(common, db, user, variantCatalog),
   Seq(macwire.util) ++ reactivemongo.bundle
 )
 
