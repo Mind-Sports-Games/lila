@@ -1,0 +1,9 @@
+after h2b1
+set pg: bin(generic:07060e0a01)
+set ps: bin(generic:0a0009090909010a0a0a010b0b0b010a0a0a)
+set hlm: str("h2b1")
+set sc: [int(10), int(10)]
+set t: int(2)
+set ap: int(1)
+set cb: bin(generic:0000)
+set c: bin(generic:030200000000000000000172)

@@ -1,0 +1,5 @@
+status Started
+5 d/3 Clock to move P1 running true
+P1 remaining 29685 berserk false
+P2 remaining 29180 berserk false
+history Some(DelayClockHistory(Vector(Centis(0), Centis(310), Centis(905)),Vector(Centis(0), Centis(480), Centis(1240)),None,None,Centis(300),Centis(30300),true))

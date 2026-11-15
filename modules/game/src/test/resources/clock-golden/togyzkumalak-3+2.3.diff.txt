@@ -1,0 +1,8 @@
+after g1h1
+set pg: bin(generic:07060e0a010607)
+set ps: bin(generic:0a0009090909000b0a0a010b0b0b010a0a0a)
+set hlm: str("g1h1")
+set t: int(3)
+set ap: int(2)
+set cw: bin(generic:04ec0d00)
+set c: bin(generic:030200006e000000000002a8)

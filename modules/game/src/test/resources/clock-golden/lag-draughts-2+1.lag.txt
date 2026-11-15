@@ -1,0 +1,4 @@
+after 3228: P1 remaining 12000 quota 279 estimate - mean - comp 0 uncomp 0; P2 remaining 12000 quota 279 estimate - mean - comp 0 uncomp 0; avg 0
+after 1923: P1 remaining 12000 quota 279 estimate - mean - comp 0 uncomp 0; P2 remaining 12000 quota 279 estimate - mean - comp 0 uncomp 0; avg 0
+after 2819: P1 remaining 11950 quota 372 estimate 0 mean 0 comp 0 uncomp 0; P2 remaining 12000 quota 279 estimate - mean - comp 0 uncomp 0; avg 0
+after 1423: P1 remaining 11950 quota 372 estimate 0 mean 0 comp 0 uncomp 0; P2 remaining 11690 quota 372 estimate 0 mean 0 comp 0 uncomp 0; avg 0

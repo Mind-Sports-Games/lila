@@ -337,7 +337,7 @@ lazy val setup = module("setup",
 
 lazy val importer = module("importer",
   Seq(common, game, round),
-  reactivemongo.bundle
+  reactivemongo.bundle ++ tests.bundle
 )
 
 lazy val insight = module("insight",

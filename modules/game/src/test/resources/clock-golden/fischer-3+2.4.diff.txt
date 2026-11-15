@@ -1,0 +1,6 @@
+after b8c6
+set hp: bin(generic:0200)
+set t: int(4)
+set ap: int(1)
+set cb: bin(generic:06419880)
+set c: bin(generic:030200006e00011800000488)

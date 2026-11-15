@@ -1,0 +1,15 @@
+_id: str("clk00001")
+is: str("aaaabbbb")
+s: int(20)
+t: int(4)
+ap: int(1)
+ct: int(1)
+c: bin(generic:b5000001360001e000000488)
+cw: bin(generic:06818cb0)
+cb: bin(generic:07c1b4e0)
+l: int(0)
+ca: date(1767225600000)
+ua: <wall>
+ta: <wall>
+so: int(1)
+hp: bin(generic:0200)

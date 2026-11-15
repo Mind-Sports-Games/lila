@@ -1,0 +1,5 @@
+status Started
+¼+0 Clock to move P1 running true
+P1 remaining 1190 berserk false
+P2 remaining 1020 berserk false
+history Some(FischerClockHistory(Vector(Centis(1499), Centis(1190)),Vector(Centis(1499), Centis(1020))))

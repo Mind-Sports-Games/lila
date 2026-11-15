@@ -1,0 +1,6 @@
+after e2e4
+set hp: bin(generic:00)
+set t: int(1)
+set ap: int(2)
+set cw: bin(generic:0000)
+set c: bin(generic:00058001f48001f4)
