@@ -13,6 +13,7 @@ import Schedule.Speed.*
 
 import strategygames.variant.Variant
 import strategygames.{ GameFamily, GameGroup }
+import lila.variantCatalog.perfIcon
 
 final class TournamentShieldApi(
     tournamentRepo: TournamentRepo,

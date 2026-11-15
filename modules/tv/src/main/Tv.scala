@@ -101,6 +101,7 @@ object Tv {
   import strategygames.fiveinarow.variant as FIRV
   import strategygames.yonkoma.variant as YV
   import strategygames.{ GameFamily, Speed as S }
+  import lila.variantCatalog.perfIcon
 
   case class Champion(user: LightUser, rating: Int, gameId: Game.ID)
   case class Champions(channels: Map[Channel, Champion]) {

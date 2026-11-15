@@ -9,6 +9,7 @@ import lila.tournament.Schedule.Freq
 import lila.tournament.Tournament
 import strategygames.GameGroup
 import strategygames.variant.Variant
+import lila.variantCatalog.perfIcon
 
 object history {
 

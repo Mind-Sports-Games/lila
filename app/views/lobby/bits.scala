@@ -7,6 +7,7 @@ import strategygames.variant.Variant
 import strategygames.GameGroup
 import lila.i18n.VariantKeys
 import scala.util.Random
+import lila.variantCatalog.perfIcon
 
 object bits {
 

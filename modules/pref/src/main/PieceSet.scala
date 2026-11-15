@@ -1,5 +1,6 @@
 package lila.pref
 import strategygames.GameFamily
+import lila.variantCatalog.{ displayPiece, pieceSetDefault, pieceSetThemes }
 
 sealed class PieceSet private[pref] (val name: String, val gameFamily: Int) {
 

@@ -8,6 +8,7 @@ import strategygames.variant.Variant
 import JsonView.WithFlags
 import lila.analyse.{ Advice, Analysis, Info }
 import lila.tree.*
+import lila.variantCatalog.playerNames
 
 object TreeBuilder {
 

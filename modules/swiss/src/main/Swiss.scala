@@ -15,6 +15,7 @@ import lila.rating.PerfType
 import lila.user.User
 import lila.game.Handicaps
 import lila.i18n.VariantKeys
+import lila.variantCatalog.name
 
 case class Swiss(
     _id: Swiss.Id,

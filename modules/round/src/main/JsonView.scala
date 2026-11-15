@@ -14,6 +14,7 @@ import lila.game.JsonView.*
 import lila.game.{ DeadStoneOfferState, Event, Game, Player as GamePlayer, PlayerName, Pov }
 import lila.pref.Pref
 import lila.user.{ User, UserRepo }
+import lila.variantCatalog.playerNames
 
 final class JsonView(
     userRepo: UserRepo,

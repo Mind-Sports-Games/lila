@@ -5,6 +5,7 @@ import strategygames.variant.Variant
 import play.api.i18n.Lang
 
 import lila.i18n.{ I18nKeys, VariantKeys }
+import lila.variantCatalog.{ perfIcon, perfId }
 
 sealed abstract class PuzzlePerf(
     val gameFamily: GameFamily,
