@@ -1,10 +1,8 @@
 package views.html.library
 
-import play.api.i18n.Lang
 import play.api.libs.json.Json
 
 import strategygames.variant.Variant
-import lila.clock.Speed
 
 import lila.api.Context
 import lila.app.templating.Environment.*
@@ -12,7 +10,6 @@ import lila.app.ui.ScalatagsTemplate.*
 import lila.common.String.html.safeJsonValue
 import lila.i18n.{ I18nKeys as trans, VariantKeys }
 import lila.game.{ Game, MonthlyGameData, Pov, WinRatePercentages }
-import lila.rating.PerfType
 import lila.user.User
 import lila.tournament.Tournament
 import lila.puzzle.{ DailyPuzzle, Puzzle }
@@ -29,12 +26,14 @@ object show {
       featuredGame: Option[Game] = None,
       dailyPuzzle: Option[DailyPuzzle.WithHtml] = None,
       studies: List[lila.study.Study.WithChaptersAndLiked] = Nil,
-      grandPrix: List[bits.GrandPrixEdition] = Nil
+      grandPrix: List[bits.GrandPrixEdition] = Nil,
+      officialTeam: Option[bits.OfficialTeam] = None
   )(implicit ctx: Context) = {
-    val mso = msoSection(variant, bits.msoEvent(variant), grandPrix)
+    val mso             = msoSection(variant, bits.msoEvent(variant), grandPrix)
+    val showLeaderboard = leaderboard.nonEmpty || officialTeam.nonEmpty
     // the blocks go two to a row: the studies share theirs with the leaderboard when an even number of
     // blocks come before it
-    val besideLeaderboard = leaderboard.nonEmpty && ((if (tours.nonEmpty) 1 else 0) + mso.size) % 2 == 0
+    val besideLeaderboard = showLeaderboard && ((if (tours.nonEmpty) 1 else 0) + mso.size) % 2 == 0
     views.html.base.layout(
       title = bits.pageTitle(variant),
       moreCss = cssTag("library"),
@@ -154,7 +153,7 @@ object show {
         div(cls := "library__blocks")(
           tours.nonEmpty.option(tournamentList(tours)),
           mso,
-          leaderboard.nonEmpty.option(userTopPerf(leaderboard, PerfType(variant, Speed.Blitz))),
+          showLeaderboard.option(userTopPerf(leaderboard, officialTeam)),
           studyList(variant, studies, besideLeaderboard)
         ),
         div(cls := "library-stats-table")(
@@ -308,8 +307,9 @@ object show {
       )
     }
 
-  @annotation.nowarn("msg=unused")
-  private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit lang: Lang) =
+  private def userTopPerf(users: List[User.LightPerf], officialTeam: Option[bits.OfficialTeam])(implicit
+      ctx: Context
+  ) =
     div(cls := "leaderboards")(
       div(cls := "color-choice title")(
         div(dataIcon := "U"),
@@ -317,12 +317,22 @@ object show {
         div(" ") // place holder to keep title centered
         //a(href := routes.User.topNb(200, perfType.key))("More »")
       ),
-      ol(users map { l =>
+      users.nonEmpty.option(ol(users map { l =>
         li(
           lightUserLink(l.user),
           l.rating
         )
-      })
+      })),
+      officialTeam.map { t =>
+        div(cls := "leaderboards__team")(
+          if (t.joined) a(href := routes.Team.show(t.id))(trans.officialTeam())
+          else if (ctx.isAuth)
+            postForm(action := routes.Team.join(t.id))(
+              submitButton(cls := "button button-empty")(trans.joinTheOfficialTeam())
+            )
+          else a(cls := "button button-empty", href := routes.Team.show(t.id))(trans.joinTheOfficialTeam())
+        )
+      }
     )
 
 }

@@ -879,4 +879,6 @@
   <string name="variantBoardEditorDescription">免费在线 %s 棋盘编辑器：手动摆子或从 FEN 载入局面，然后分析或分享。</string>
   <string name="signInDescription">登录 PlayStrategy，免费在线玩国际象棋、跳棋、围棋、双陆棋、黑白棋等 40 多种桌游，含积分、锦标赛和分析。</string>
   <string name="signUpDescription">注册免费的 PlayStrategy 账号，在线玩国际象棋、跳棋、围棋、双陆棋、黑白棋等 40 多种桌游：积分对局、锦标赛、谜题和分析，无广告。</string>
+  <string name="officialTeam">官方团队</string>
+  <string name="joinTheOfficialTeam">加入官方团队</string>
 </resources>

@@ -881,4 +881,6 @@
   <string name="variantBoardEditorDescription">無料のオンライン %s ボードエディター：手動または FEN から局面を作成し、解析・共有ができます。</string>
   <string name="signInDescription">PlayStrategy にログインして、チェス、チェッカー、囲碁、バックギャモン、オセロなど40種類以上のボードゲームを無料でオンライン対戦。レーティング、トーナメント、解析つき。</string>
   <string name="signUpDescription">無料の PlayStrategy アカウントを作成して、チェス、チェッカー、囲碁、バックギャモン、オセロなど40種類以上のボードゲームをオンラインで。レーティング対局、トーナメント、問題、解析、広告なし。</string>
+  <string name="officialTeam">公式チーム</string>
+  <string name="joinTheOfficialTeam">公式チームに参加</string>
 </resources>

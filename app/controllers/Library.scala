@@ -84,6 +84,12 @@ final class Library(env: Env) extends LilaController(env) {
             .so(env.puzzle.daily.getForVariant(variant))
           studies <- env.study.notable.libraryTiles(variant, ctx.me).recoverDefault
           (gpArenas, gpSwisses) <- grandPrixCache get variant.key
+          officialTeamId        <- libraryBits.officialTeamName(variant).so(env.team.cached.officialTeamId)
+          officialTeam <- officialTeamId.so { id =>
+            ctx.me
+              .so(me => env.team.cached.teamIds(me.id).dmap(_.contains(id)))
+              .dmap(joined => libraryBits.OfficialTeam(id, joined).some)
+          }
         } yield Ok(
           views.html.library
             .show(
@@ -95,7 +101,8 @@ final class Library(env: Env) extends LilaController(env) {
               featuredGame,
               dailyPuzzle,
               studies,
-              libraryBits.grandPrixEditions(gpArenas, gpSwisses)
+              libraryBits.grandPrixEditions(gpArenas, gpSwisses),
+              officialTeam
             )
         )
       }

@@ -1008,4 +1008,6 @@
   <string name="variantBoardEditorDescription">Бесплатный онлайн-редактор доски для игры %s: составьте позицию вручную или из FEN, затем разберите её или поделитесь ею.</string>
   <string name="signInDescription">Войдите на PlayStrategy, чтобы бесплатно играть онлайн в шахматы, шашки, го, нарды, отелло и более 40 настольных игр — с рейтингом, турнирами и анализом.</string>
   <string name="signUpDescription">Создайте бесплатный аккаунт на PlayStrategy и играйте онлайн в шахматы, шашки, го, нарды, отелло и более 40 настольных игр. Рейтинговые партии, турниры, задачи и анализ, без рекламы.</string>
+  <string name="officialTeam">Официальный клуб</string>
+  <string name="joinTheOfficialTeam">Вступить в официальный клуб</string>
 </resources>

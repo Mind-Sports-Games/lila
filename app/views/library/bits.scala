@@ -6,11 +6,12 @@ import play.api.i18n.Lang
 import play.api.mvc.Call
 import strategygames.variant.Variant
 import strategygames.GameLogic
+import lila.app.templating.Environment.displayedGameGroups
 import org.joda.time.DateTime
 import org.joda.time.Days
 import org.joda.time.format.DateTimeFormat
 import lila.game.{ MonthlyGameData, WinRatePercentages }
-import lila.variantCatalog.hasFishnet
+import lila.variantCatalog.{ hasFishnet, GameGroup }
 
 object bits {
   def transformData(data: List[MonthlyGameData]): List[(String, String, Long)] =
@@ -82,6 +83,14 @@ object bits {
   }
 
   val msoTeamId = "mind-sports-olympiad"
+
+  case class OfficialTeam(id: String, joined: Boolean)
+
+  def officialTeamName(variant: Variant): Option[String] =
+    displayedGameGroups.find(_.variants.contains(variant)).map {
+      case GameGroup.Chess() if !variant.standardVariant => "PlayStrategy Chess Variants"
+      case g => s"PlayStrategy ${VariantKeys.gameGroupName(g)(using lila.i18n.defaultLang)}"
+    }
 
   val msoGrandPrixName = "MSO (GP|Grand Prix|2021)"
   case class MsoEvent(
