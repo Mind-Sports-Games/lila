@@ -936,4 +936,6 @@
   <string name="variantBoardEditorDescription">Editor de tabuleiro de %s online e gratuito: monte qualquer posição à mão ou a partir de um FEN e depois analise ou compartilhe.</string>
   <string name="signInDescription">Entre no PlayStrategy para jogar xadrez, damas, go, gamão, Othello e mais de 40 jogos de tabuleiro online de graça, com ratings, torneios e análise.</string>
   <string name="signUpDescription">Crie uma conta gratuita no PlayStrategy para jogar xadrez, damas, go, gamão, Othello e mais de 40 jogos de tabuleiro online. Partidas valendo rating, torneios, problemas e análise, sem anúncios.</string>
+  <string name="officialTeam">Equipe oficial</string>
+  <string name="joinTheOfficialTeam">Juntar-se à equipe oficial</string>
 </resources>

@@ -1,5 +1,6 @@
 package lila.team
 
+import lila.memo.CacheApi.*
 import lila.memo.Syncache
 import lila.user.User
 
@@ -20,6 +21,14 @@ final class Cached(
   )
 
   def blockingTeamName(id: Team.ID) = nameCache.sync(id)
+
+  private val officialIdsByName = cacheApi.unit[Map[String, Team.ID]] {
+    _.refreshAfterWrite(1 hour)
+      .buildAsyncFuture(_ => teamRepo.officialIdsByName)
+  }
+
+  def officialTeamId(name: String): Fu[Option[Team.ID]] =
+    officialIdsByName.getUnit.dmap(_.get(name.toLowerCase))
 
   def preloadSet = nameCache.preloadSet
 
