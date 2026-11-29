@@ -1,6 +1,0 @@
-after g8f6
-set hp: bin(generic:0250)
-set t: int(6)
-set ap: int(1)
-set cb: bin(generic:0bf9f18461aa3000)
-set c: bin(generic:050300013b00033400000ce9)

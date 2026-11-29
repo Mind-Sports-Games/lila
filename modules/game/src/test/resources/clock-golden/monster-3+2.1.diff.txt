@@ -1,9 +1,0 @@
-after d2d3
-set pg: bin(generic:1a)
-set ps: bin(generic:00000000010000000000060006060000000000060000000000000000000000000000000000000000000000000000000086868686868686868384858281858483)
-set hct: str("d2d3")
-set ph: bin(generic:ac9dfe)
-set ur: bin(generic:0081)
-set cl: bin(generic:365a)
-set p: int(1)
-set cw: bin(generic:0000)

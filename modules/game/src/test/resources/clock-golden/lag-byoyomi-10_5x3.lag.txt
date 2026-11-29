@@ -1,7 +1,0 @@
-after s@e5: P1 remaining 1000 quota 300 estimate 27 mean - comp 0 uncomp 0; P2 remaining 1000 quota 300 estimate - mean - comp 0 uncomp 0; avg 0
-after s@d5: P1 remaining 1000 quota 300 estimate 27 mean - comp 0 uncomp 0; P2 remaining 1000 quota 300 estimate - mean - comp 0 uncomp 0; avg 0
-after s@e4: P1 remaining 400 quota 300 estimate 29 mean 100 comp 100 uncomp 0; P2 remaining 1000 quota 300 estimate - mean - comp 0 uncomp 0; avg 50
-after s@d4: P1 remaining 400 quota 300 estimate 29 mean 100 comp 100 uncomp 0; P2 remaining 770 quota 380 estimate 17 mean 20 comp 20 uncomp 0; avg 60
-after s@e3: P1 remaining 60 quota 100 estimate 39 mean 200 comp 400 uncomp 0; P2 remaining 770 quota 380 estimate 17 mean 20 comp 20 uncomp 0; avg 110
-after s@d3: P1 remaining 60 quota 100 estimate 39 mean 200 comp 400 uncomp 0; P2 remaining 500 quota 280 estimate 23 mean 110 comp 220 uncomp 0; avg 155
-after s@e6: P1 remaining 500 quota 140 estimate 40 mean 153 comp 460 uncomp 0; P2 remaining 500 quota 280 estimate 23 mean 110 comp 220 uncomp 0; avg 131

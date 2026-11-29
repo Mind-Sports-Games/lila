@@ -1,8 +1,0 @@
-after b1f2
-set pg: bin(generic:060004060a050906070106)
-set ps: bin(generic:000006060601818786868584)
-set hlm: str("b1f2")
-set t: int(5)
-set ap: int(2)
-set cw: bin(generic:0a63a8ac22)
-set c: bin(generic:030200032f00011800000811)

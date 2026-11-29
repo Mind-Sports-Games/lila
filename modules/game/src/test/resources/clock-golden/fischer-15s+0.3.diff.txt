@@ -1,6 +1,0 @@
-after g1f3
-set hp: bin(generic:00)
-set t: int(3)
-set ap: int(2)
-set cw: bin(generic:06818cb0)
-set c: bin(generic:b500000136000000000002a8)

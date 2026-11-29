@@ -1,8 +1,0 @@
-after h2g2
-set pg: bin(generic:07060e0a0106070a0b)
-set ps: bin(generic:0a0009090909000b0a0a000c0b0b010a0a0a)
-set hlm: str("h2g2")
-set t: int(4)
-set ap: int(1)
-set cb: bin(generic:06419880)
-set c: bin(generic:030200006e00011800000488)

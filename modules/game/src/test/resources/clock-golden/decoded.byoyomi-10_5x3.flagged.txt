@@ -1,5 +1,0 @@
-status Outoftime
-10800.0.5.3 ByoyomiClock to move P2 running false
-P1 remaining 1079500 berserk false periods 2
-P2 remaining 1077240 berserk false periods 3
-history Some(ByoyomiClockHistory(Centis(500),Vector(Centis(1054715), Centis(1028723), Centis(1003779), Centis(978820)),Vector(Centis(1046283), Centis(1029171), Centis(1012766), Centis(0)),PeriodEntries(Vector(3, 4),Vector(3, 4, 4))))

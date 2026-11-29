@@ -1,9 +1,0 @@
-after g1d2
-set pg: bin(generic:07060e)
-set ps: bin(generic:090909090909010a0a0a0a0a0a0a00090909)
-set hlm: str("g1d2")
-set sc: [int(10), int(0)]
-set t: int(1)
-set ap: int(2)
-set cw: bin(generic:0000)
-set c: bin(generic:0302000000000000)

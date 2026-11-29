@@ -1,6 +1,0 @@
-after e2e4
-set hp: bin(generic:00)
-set t: int(1)
-set ap: int(2)
-set cw: bin(generic:02bad300)
-set c: bin(generic:0503000000000000)
