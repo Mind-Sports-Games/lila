@@ -120,7 +120,7 @@ libraryDependencies += "org.playstrategy"        % "fairystockfish"           % 
 classpathTypes ++= Set("linux-x86_64")
 
 lazy val modules = Seq(
-  core, common, variantCatalog, db, rating, user, security, hub, socket,
+  clock, core, common, variantCatalog, db, rating, user, security, hub, socket,
   msg, notifyModule, i18n, game, bookmark, search,
   gameSearch, timeline, forum, forumSearch, team, teamSearch,
   analyse, mod, round, pool, lobby, setup,
@@ -208,8 +208,13 @@ lazy val evaluation = module("evaluation",
   tests.bundle ++ reactivemongo.bundle
 )
 
-lazy val core = smallModule("core",
+lazy val clock = smallModule("clock",
   Seq(),
+  Seq(strategyGames, cats, alleycats, scalalib.core) ++ tests.bundle
+)
+
+lazy val core = smallModule("core",
+  Seq(clock),
   akka.bundle ++ scalalib.bundle ++ Seq(cats, alleycats, catsMtl, scalatags, play.api, strategyGames) ++ reactivemongo.bundle ++ tests.bundle
 )
 
