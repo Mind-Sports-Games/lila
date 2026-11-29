@@ -3,7 +3,7 @@ package lila.swiss
 import strategygames.{ ByoyomiClock, Clock, ClockConfig }
 import strategygames.format.FEN
 import strategygames.variant.Variant
-import strategygames.{ GameFamily, GameGroup, GameLogic }
+import strategygames.{ GameFamily, GameLogic }
 import org.joda.time.DateTime
 import play.api.data.*
 import play.api.data.Forms.*
@@ -12,6 +12,7 @@ import play.api.Mode
 import lila.common.Form.*
 import lila.common.Clock.*
 import lila.game.Handicaps.playerRatingFromInput
+import lila.variantCatalog.{ exoticChessVariant, GameGroup }
 
 final class SwissForm(implicit mode: Mode) {
 

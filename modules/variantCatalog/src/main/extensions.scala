@@ -9,6 +9,19 @@ extension (variant: Variant) {
   def perfId: Int                      = VariantFeatures(variant).perfId
   def perfIcon: Char                   = VariantFeatures(variant).perfIcon
   def playerNames: Map[Player, String] = VariantFeatures.playerNames(variant)
+
+  def hasAnalysisBoard: Boolean          = VariantFeatures(variant).analysisBoard
+  def hasFishnet: Boolean                = VariantFeatures(variant).fishnet
+  def exoticChessVariant: Boolean        = VariantFeatures(variant).exoticChess
+  def baseVariant: Boolean               = VariantFeatures(variant).base
+  def fenVariant: Boolean                = VariantFeatures(variant).fen
+  def variableInitialFen: Boolean        = VariantFeatures(variant).variableInitialFen
+  def p1IsBetterVariant: Boolean         = VariantFeatures(variant).p1IsBetter
+  def blindModeVariant: Boolean          = VariantFeatures(variant).blindMode
+  def materialImbalanceVariant: Boolean  = VariantFeatures(variant).materialImbalance
+  def recalcStartPlayerForStats: Boolean = VariantFeatures(variant).recalcStartPlayerForStats
+  def ignoreSubmitAction: Boolean        = VariantFeatures(variant).ignoreSubmitAction
+  def hasDetachedPocket: Boolean         = VariantFeatures(variant).detachedPocket
 }
 
 extension (variant: chess.variant.Variant) {
@@ -67,4 +80,7 @@ extension (family: GameFamily) {
   def boardThemes: List[String]        = GameFamilyFeatures(family).boardThemes
   def boardThemeDefault: String        = GameFamilyFeatures(family).boardThemeDefault
   def playerNames: Map[Player, String] = GameFamilyFeatures(family).playerNames
+
+  def hasAnalysisBoard: Boolean = GameFamilyFeatures(family).analysisBoard
+  def hasFishnet: Boolean       = GameFamilyFeatures(family).fishnet
 }

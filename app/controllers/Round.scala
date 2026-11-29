@@ -16,6 +16,7 @@ import lila.game.{ Pov, Game => GameModel, PgnDump }
 import lila.swiss.Swiss.{ Id => SwissId }
 import lila.tournament.{ Tournament => Tour }
 import lila.user.{ User => UserModel }
+import lila.variantCatalog.hasAnalysisBoard
 
 final class Round(
     env: Env,

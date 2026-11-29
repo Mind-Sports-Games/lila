@@ -4,7 +4,7 @@ import alleycats.Zero
 import lila.base.IntValue
 
 import strategygames.format.FEN
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, GameGroup, Speed }
+import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, Speed }
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 import scala.concurrent.duration.*
@@ -15,7 +15,7 @@ import lila.rating.PerfType
 import lila.user.User
 import lila.game.Handicaps
 import lila.i18n.VariantKeys
-import lila.variantCatalog.name
+import lila.variantCatalog.{ name, GameGroup }
 
 case class Swiss(
     _id: Swiss.Id,

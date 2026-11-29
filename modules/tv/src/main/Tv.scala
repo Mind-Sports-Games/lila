@@ -5,8 +5,9 @@ import lila.game.{ Game, GameRepo, Pov }
 import lila.hub.Trouper
 import lila.i18n.VariantKeys
 import strategygames.variant.Variant
-import strategygames.{ GameGroup, GameLogic }
+import strategygames.GameLogic
 import cats.implicits.*
+import lila.variantCatalog.GameGroup
 
 final class Tv(
     gameRepo: GameRepo,

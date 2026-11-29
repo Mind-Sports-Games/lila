@@ -13,6 +13,7 @@ import lila.i18n.{ I18nKey, I18nKeys }
 import play.api.i18n.Lang
 import lila.rating.PerfType
 import lila.user.User
+import lila.variantCatalog.fenVariant
 
 case class Challenge(
     _id: String,

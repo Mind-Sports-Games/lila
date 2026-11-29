@@ -9,7 +9,9 @@ final case class GameFamilyFeatures(
     pieceSetDefault: String,
     boardThemes: List[String],
     boardThemeDefault: String,
-    playerNames: Map[Player, String]
+    playerNames: Map[Player, String],
+    analysisBoard: Boolean,
+    fishnet: Boolean
 )
 
 object GameFamilyFeatures {
@@ -76,7 +78,9 @@ object GameFamilyFeatures {
           "horsey"
         ),
         boardThemeDefault = "maple",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = true,
+        fishnet = true
       )
     case GameFamily.Draughts() =>
       GameFamilyFeatures(
@@ -103,7 +107,9 @@ object GameFamilyFeatures {
           "purple"
         ),
         boardThemeDefault = "blue3",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = false,
+        fishnet = false
       )
     case GameFamily.LinesOfAction() =>
       GameFamilyFeatures(
@@ -139,7 +145,9 @@ object GameFamilyFeatures {
           "horsey"
         ),
         boardThemeDefault = "marble",
-        playerNames = Map(P1 -> "Black", P2 -> "White")
+        playerNames = Map(P1 -> "Black", P2 -> "White"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Shogi() =>
       GameFamilyFeatures(
@@ -149,7 +157,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "2kanji",
         boardThemes = List("wood", "clear"),
         boardThemeDefault = "wood",
-        playerNames = Map(P1 -> "Sente", P2 -> "Gote")
+        playerNames = Map(P1 -> "Sente", P2 -> "Gote"),
+        analysisBoard = true,
+        fishnet = true
       )
     case GameFamily.Xiangqi() =>
       GameFamilyFeatures(
@@ -159,7 +169,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "2dhanzi",
         boardThemes = List("grey", "green"),
         boardThemeDefault = "green",
-        playerNames = Map(P1 -> "Red", P2 -> "Black")
+        playerNames = Map(P1 -> "Red", P2 -> "Black"),
+        analysisBoard = true,
+        fishnet = true
       )
     case GameFamily.Flipello() =>
       GameFamilyFeatures(
@@ -176,7 +188,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "disc_flipello",
         boardThemes = List("green", "dark-green", "green-marble", "wood"),
         boardThemeDefault = "green",
-        playerNames = Map(P1 -> "Black", P2 -> "White")
+        playerNames = Map(P1 -> "Black", P2 -> "White"),
+        analysisBoard = true,
+        fishnet = true
       )
     case GameFamily.Amazons() =>
       GameFamilyFeatures(
@@ -203,7 +217,9 @@ object GameFamilyFeatures {
           "purple"
         ),
         boardThemeDefault = "leather",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Oware() =>
       GameFamilyFeatures(
@@ -213,7 +229,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "green",
         boardThemes = List("light-wood", "dark-wood"),
         boardThemeDefault = "light-wood",
-        playerNames = Map(P1 -> "South", P2 -> "North")
+        playerNames = Map(P1 -> "South", P2 -> "North"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Togyzkumalak() =>
       GameFamilyFeatures(
@@ -223,7 +241,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "black_gloss",
         boardThemes = List("blue", "wood"),
         boardThemeDefault = "blue",
-        playerNames = Map(P1 -> "Bastaushi", P2 -> "Kostaushi")
+        playerNames = Map(P1 -> "Bastaushi", P2 -> "Kostaushi"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Go() =>
       GameFamilyFeatures(
@@ -233,7 +253,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "classic_stone",
         boardThemes = List("light-wood", "dark-wood", "yellow-wood"),
         boardThemeDefault = "light-wood",
-        playerNames = Map(P1 -> "Black", P2 -> "White")
+        playerNames = Map(P1 -> "Black", P2 -> "White"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Backgammon() =>
       GameFamilyFeatures(
@@ -243,7 +265,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "wooden",
         boardThemes = List("classic", "contemporary"),
         boardThemeDefault = "classic",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = false,
+        fishnet = false
       )
     case GameFamily.BreakthroughTroyka() =>
       GameFamilyFeatures(
@@ -253,7 +277,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "staunty",
         boardThemes = List("purple-diag", "maple"),
         boardThemeDefault = "purple-diag",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = true,
+        fishnet = true
       )
     case GameFamily.Abalone() =>
       GameFamilyFeatures(
@@ -263,7 +289,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "classic",
         boardThemes = List("classic", "dark", "yellow"),
         boardThemeDefault = "classic",
-        playerNames = Map(P1 -> "Black", P2 -> "White")
+        playerNames = Map(P1 -> "Black", P2 -> "White"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Dameo() =>
       GameFamilyFeatures(
@@ -290,7 +318,9 @@ object GameFamilyFeatures {
           "purple"
         ),
         boardThemeDefault = "blue3",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = false,
+        fishnet = false
       )
     case GameFamily.Entropy() =>
       GameFamilyFeatures(
@@ -300,7 +330,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "classic_entropy",
         boardThemes = List("wood"),
         boardThemeDefault = "wood",
-        playerNames = Map(P1 -> "Player 1", P2 -> "Player 2")
+        playerNames = Map(P1 -> "Player 1", P2 -> "Player 2"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.FiveInARow() =>
       GameFamilyFeatures(
@@ -310,7 +342,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "classic_stone",
         boardThemes = List("wood"),
         boardThemeDefault = "wood",
-        playerNames = Map(P1 -> "Player 1", P2 -> "Player 2")
+        playerNames = Map(P1 -> "Player 1", P2 -> "Player 2"),
+        analysisBoard = true,
+        fishnet = false
       )
     case GameFamily.Yonkoma() =>
       GameFamilyFeatures(
@@ -320,7 +354,9 @@ object GameFamilyFeatures {
         pieceSetDefault = "classic_yonkoma",
         boardThemes = List("marble", "oak", "green", "grey"),
         boardThemeDefault = "marble",
-        playerNames = Map(P1 -> "White", P2 -> "Black")
+        playerNames = Map(P1 -> "White", P2 -> "Black"),
+        analysisBoard = true,
+        fishnet = false
       )
   }
 }

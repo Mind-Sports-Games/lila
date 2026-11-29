@@ -4,6 +4,7 @@ import strategygames.format.FEN
 import lila.game.{ Namer, Pov }
 import lila.i18n.VariantKeys
 import lila.user.User
+import lila.variantCatalog.hasAnalysisBoard
 
 final private class StudyMaker(
     lightUserApi: lila.user.LightUserApi,

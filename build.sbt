@@ -145,7 +145,7 @@ lazy val api = module("api",
 ) aggregate (moduleRefs: _*)
 
 lazy val i18n = smallModule("i18n",
-  Seq(common, db, hub),
+  Seq(common, db, hub, variantCatalog),
   Seq(scalatags) ++ tests.bundle
 ).settings(
   Compile / sourceGenerators += Def.task {

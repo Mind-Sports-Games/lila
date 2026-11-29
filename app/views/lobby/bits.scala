@@ -4,10 +4,9 @@ import lila.api.Context
 import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
 import strategygames.variant.Variant
-import strategygames.GameGroup
 import lila.i18n.VariantKeys
 import scala.util.Random
-import lila.variantCatalog.perfIcon
+import lila.variantCatalog.{ perfIcon, GameGroup }
 
 object bits {
 

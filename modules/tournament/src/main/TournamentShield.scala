@@ -12,8 +12,8 @@ import lila.i18n.VariantKeys
 import Schedule.Speed.*
 
 import strategygames.variant.Variant
-import strategygames.{ GameFamily, GameGroup }
-import lila.variantCatalog.perfIcon
+import strategygames.GameFamily
+import lila.variantCatalog.{ exoticChessVariant, perfIcon, GameGroup }
 
 final class TournamentShieldApi(
     tournamentRepo: TournamentRepo,
