@@ -79,9 +79,9 @@ class ClockByoyomiTest extends ShogiTest {
       }).currentClockFor(Player.P2).time.centis
     }
 
-    def clockStep60(w: Int, l: Int*)      = clockStep(fakeClock60, w, l: _*)
-    def clockStep60Plus1(w: Int, l: Int*) = clockStep(fakeClock60Plus1, w, l: _*)
-    def clockStep600(w: Int, l: Int*)     = clockStep(fakeClock600, w, l: _*)
+    def clockStep60(w: Int, l: Int*)      = clockStep(fakeClock60, w, l*)
+    def clockStep60Plus1(w: Int, l: Int*) = clockStep(fakeClock60Plus1, w, l*)
+    def clockStep600(w: Int, l: Int*)     = clockStep(fakeClock600, w, l*)
 
     def clockStart(lag: Int) = {
       val clock = fakeClock60.step()

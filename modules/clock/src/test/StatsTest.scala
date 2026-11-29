@@ -20,7 +20,7 @@ class StatsTest extends Specification {
       else comp must beCloseTo(f +/- 0.001f * comp)
     }
 
-  def beLike(comp: Stats) =
+  def beLike(comp: Stats) = {
     (s: Stats) => {
       s.samples === comp.samples
       s.mean must beApprox(comp.mean)
@@ -29,6 +29,7 @@ class StatsTest extends Specification {
         case (sv, cv)             => sv === cv
       }
     }
+  }
 
   "empty stats" should {
     "have good defaults" in {
@@ -55,7 +56,7 @@ class StatsTest extends Specification {
     val data         = base map { _ + 1e5f }
     val shuffledData = base.sortWith(_ % 8 > _ % 8) map { _ + 1e5f }
 
-    val statsN = Stats.empty record shuffledData
+    val statsN = Stats.empty.record(shuffledData)
     "match actuals" in {
       statsN.mean must beApprox(realMean(data))
       statsN.variance.get must beApprox(realVar(data))
