@@ -1,6 +1,6 @@
 package lila.study
 
-import strategygames.Centis
+import lila.clock.Centis
 
 case class MoveOpts(
     write: Boolean,

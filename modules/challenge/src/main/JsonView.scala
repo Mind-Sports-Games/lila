@@ -80,7 +80,7 @@ final class JsonView(
               // TODO: this should be renamed to better reflect that it also
               //       represents Bronstein/Byoyomi/SimpleDelay
               "increment" -> (clock match {
-                case c: strategygames.ByoyomiClock.Config => c.byoyomiSeconds
+                case c: lila.clock.ByoyomiClock.Config => c.byoyomiSeconds
                 case c                                    => c.graceSeconds
               }),
               "show" -> clock.show

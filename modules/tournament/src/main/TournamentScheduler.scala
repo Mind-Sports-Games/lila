@@ -970,7 +970,7 @@ Thank you all, you rock!"""
                 List(
                   Schedule(Hourly, speed, Standard, none, finalDate, conditions).plan,
                   Schedule(Hourly, speed, Standard, none, finalDate plusMinutes 30, conditions)
-                    .plan(_.copy(clock = strategygames.Clock.Config(60, 1)))
+                    .plan(_.copy(clock = lila.clock.Clock.Config(60, 1)))
                 )
               else
                 List(

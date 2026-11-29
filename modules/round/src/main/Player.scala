@@ -4,7 +4,6 @@ import strategygames.format.{ Forsyth, Uci }
 import strategygames.{
   Action,
   Board,
-  Centis,
   GameLogic,
   CubeAction as StratCubeAction,
   DiceRoll as StratDiceRoll,
@@ -14,7 +13,6 @@ import strategygames.{
   EndTurn as StratEndTurn,
   Lift as StratLift,
   Move as StratMove,
-  MoveMetrics,
   Pass as StratPass,
   SelectSquares as StratSelectSquares,
   Offer10 as StratOffer10,
@@ -23,6 +21,7 @@ import strategygames.{
   Status,
   Undo as StratUndo
 }
+import lila.clock.{ Centis, ClockBase, MoveMetrics }
 
 import actorApi.round.{ DrawNo, ForecastPlay, HumanPlay, TakebackNo, TooManyPlies }
 import lila.game.actorApi.MoveGameEvent

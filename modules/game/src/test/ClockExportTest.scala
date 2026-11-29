@@ -1,7 +1,8 @@
 package lila.game
 
 import strategygames.variant.Variant
-import strategygames.{ ByoyomiClock, Centis, Clock, ClockBase, P1, Status }
+import strategygames.{ P1, Status }
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase }
 
 // What PGN and SGF export take from the clock: the TimeControl tag value is the config's string
 // form, and the %clk comments come from the clock states paired with the actions.

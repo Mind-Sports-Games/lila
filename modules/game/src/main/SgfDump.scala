@@ -4,6 +4,7 @@ import strategygames.format.FEN
 
 import strategygames.{ GameFamily, P1, Player as PlayerIndex, Status }
 
+import lila.clock.TimeControlTag
 import lila.common.config.BaseUrl
 import lila.common.LightUser
 

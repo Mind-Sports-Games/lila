@@ -2,10 +2,6 @@ package lila.game
 
 import strategygames.{
   Board,
-  ByoyomiClock,
-  Clock,
-  ClockBase,
-  ClockConfig,
   CubeData,
   Game as StratGame,
   GameFamily,
@@ -24,6 +20,7 @@ import strategygames.{
   Score,
   Status
 }
+import lila.clock.{ ByoyomiClock, Clock, ClockBase, ClockConfig }
 import strategygames.chess
 import strategygames.draughts
 import strategygames.dameo

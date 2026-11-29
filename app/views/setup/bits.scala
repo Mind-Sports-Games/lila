@@ -406,10 +406,10 @@ private object bits {
             span(
               // NOTE:: I believe that the byoyomi and fischer calculations here will be
               //        the same.
-              // strategygames.ByoyomiClock
+              // lila.clock.ByoyomiClock
               //  .Config(~form("time").value.map(x => (x.toDouble * 60).toInt), 0, 0, 1)
               //  .limitString
-              strategygames.Clock
+              lila.clock.Clock
                 .Config(~form("time").value.map(x => (x.toDouble * 60).toInt), 0)
                 .limitString
             ),

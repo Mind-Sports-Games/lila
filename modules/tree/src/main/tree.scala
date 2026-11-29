@@ -1,6 +1,6 @@
 package lila.tree
 
-import strategygames.Centis
+import lila.clock.Centis
 import strategygames.format.pgn.{ Glyph, Glyphs }
 import strategygames.format.{ FEN, Uci, UciCharPair }
 import strategygames.opening.FullOpening

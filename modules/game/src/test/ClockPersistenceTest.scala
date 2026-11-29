@@ -1,7 +1,8 @@
 package lila.game
 
 import strategygames.variant.Variant
-import strategygames.{ ByoyomiClock, Clock, ClockBase, P1, Status }
+import strategygames.{ P1, Status }
+import lila.clock.{ ByoyomiClock, Clock, ClockBase }
 
 // Pins every clock field lila stores in a game document, on insert and in the per-action diff.
 // The goldens were produced by the code as it stood before the clocks left strategygames, and
@@ -59,7 +60,7 @@ class ClockPersistenceTest extends munit.FunSuite with ClockGolden {
     val berserked = g.goBerserk(P1).get.game
     golden("berserk-1+0.berserked", BsonGolden.renderTop(doc(berserked), wall))
     val played = story("berserk-1+0", berserked, ts, chessOpening.take(4))
-    ts.advance(strategygames.Centis(377))
+    ts.advance(lila.clock.Centis(377))
     val resigned = played.finish(Status.Resign, Some(P1)).game
     golden("berserk-1+0.resigned", BsonGolden.renderTop(doc(resigned), wall))
     golden("berserk-1+0.resigned.diff", BsonGolden.renderDiff(GameDiff(played, resigned), wall))
@@ -75,7 +76,7 @@ class ClockPersistenceTest extends munit.FunSuite with ClockGolden {
   test("us delay 5 d/3 and 0 d/5, then flagged") {
     val (g1, ts1) = clocked(chess, Clock(Clock.SimpleDelayConfig(300, 3)))
     val played    = story("usdelay-5d3", g1, ts1, chessOpening)
-    ts1.advance(strategygames.Centis(40000))
+    ts1.advance(lila.clock.Centis(40000))
     val flagged = played.finish(Status.Outoftime, Some(P1)).game
     golden("usdelay-5d3.flagged", BsonGolden.renderTop(doc(flagged), wall))
     val (g2, ts2) = clocked(chess, Clock(Clock.SimpleDelayConfig(0, 5)))
@@ -98,9 +99,9 @@ class ClockPersistenceTest extends munit.FunSuite with ClockGolden {
         "s@e6" -> 980
       )
     )
-    ts.advance(strategygames.Centis(260))
+    ts.advance(lila.clock.Centis(260))
     golden("byoyomi-10_5x3.midperiod", BsonGolden.renderTop(doc(played), wall))
-    ts.advance(strategygames.Centis(3000))
+    ts.advance(lila.clock.Centis(3000))
     val flagged = played.finish(Status.Outoftime, Some(P1)).game
     golden("byoyomi-10_5x3.flagged", BsonGolden.renderTop(doc(flagged), wall))
   }
@@ -189,7 +190,7 @@ class ClockPersistenceTest extends munit.FunSuite with ClockGolden {
         case a => a.toUci.uci
       }
       uci.filterNot(_ => game.finished).map { u =>
-        ts.advance(strategygames.Centis(30))
+        ts.advance(lila.clock.Centis(30))
         val (sg, action) = act(game.stratGame, u)
         u -> game.update(sg, action).game
       }

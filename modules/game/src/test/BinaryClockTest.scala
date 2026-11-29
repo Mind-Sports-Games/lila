@@ -1,6 +1,7 @@
 package lila.game
 
-import strategygames.{ ByoyomiClock, Centis, Clock, ClockBase, P1, P2 }
+import strategygames.{ P1, P2 }
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase }
 // import scala.util.chaining.*
 
 import lila.db.ByteArray

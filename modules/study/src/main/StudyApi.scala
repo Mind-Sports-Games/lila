@@ -2,7 +2,7 @@ package lila.study
 
 import actorApi.Who
 import akka.stream.scaladsl.*
-import strategygames.Centis
+import lila.clock.Centis
 import strategygames.format.pgn.{ Glyph, Tags }
 import strategygames.variant.Variant
 import scala.concurrent.duration.*

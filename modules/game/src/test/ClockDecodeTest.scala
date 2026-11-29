@@ -1,6 +1,7 @@
 package lila.game
 
-import strategygames.{ ByoyomiClock, P1, P2 }
+import strategygames.{ P1, P2 }
+import lila.clock.ByoyomiClock
 
 // Reads stored game documents back: the clock they decode to, and that writing it again gives the
 // same document. The fixtures are the goldens of ClockPersistenceTest with the wall-clock dates fixed.

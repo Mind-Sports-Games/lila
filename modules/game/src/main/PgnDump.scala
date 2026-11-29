@@ -3,7 +3,8 @@ package lila.game
 import strategygames.chess.format.pgn.Parser
 import strategygames.format.pgn.{ FullTurn, ParsedPgn, Pgn, Tag, TagType, Tags, Turn }
 import strategygames.format.{ FEN, Forsyth }
-import strategygames.{ ActionStrs, Centis, Player as PlayerIndex, Status }
+import strategygames.{ ActionStrs, Player as PlayerIndex, Status }
+import lila.clock.{ Centis, TimeControlTag }
 import strategygames.variant.Variant
 
 import lila.common.config.BaseUrl

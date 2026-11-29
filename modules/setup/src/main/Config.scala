@@ -1,15 +1,8 @@
 package lila.setup
 
-import strategygames.{
-  ByoyomiClock,
-  Clock,
-  ClockConfig,
-  Game as StratGame,
-  GameFamily,
-  GameLogic,
-  Situation,
-  Speed
-}
+import strategygames.{ Game as StratGame, GameFamily, GameLogic, Situation }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed }
+import gamefacts.Speed
 import strategygames.variant.Variant
 import strategygames.format.FEN
 
@@ -60,7 +53,7 @@ private[setup] trait Config {
 
   def validSpeed(isBot: Boolean) =
     !isBot || makeClock.fold(true) { c =>
-      Speed(c) >= Speed.Bullet
+      ClockSpeed(c) >= Speed.Bullet
     }
 
   def clockHasFischerTime        = isFischer && time + increment > 0

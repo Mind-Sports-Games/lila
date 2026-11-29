@@ -90,7 +90,7 @@ final class ChallengeApi(
       playerIndex: Option[strategygames.Player] = None
   ): Fu[Option[Pov]] =
     acceptQueue {
-      if (user.exists(_.isBot) && !Game.isBotCompatible(strategygames.Speed(c.clock.map(_.config))))
+      if (user.exists(_.isBot) && !Game.isBotCompatible(lila.clock.ClockSpeed(c.clock.map(_.config))))
         fuccess(none)
       else if (c.challengerIsOpen) repo.setChallenger(c.setChallenger(user, sid), playerIndex) inject none
       else

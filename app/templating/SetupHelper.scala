@@ -1,7 +1,9 @@
 package lila.app
 package templating
 
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, Mode, Speed }
+import strategygames.{ GameFamily, Mode }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
+import gamefacts.Speed
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 

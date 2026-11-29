@@ -3,19 +3,8 @@ package lila.game
 import org.joda.time.{ DateTime, DateTimeZone }
 import strategygames.format.Uci
 import strategygames.variant.Variant
-import strategygames.{
-  Action,
-  Centis,
-  ClockBase,
-  Game as StratGame,
-  Mode,
-  P1,
-  P2,
-  Pos,
-  Role,
-  Timestamp,
-  Timestamper
-}
+import strategygames.{ Action, Game as StratGame, Mode, P1, P2, Pos, Role }
+import lila.clock.{ Centis, ClockBase, Timestamp, Timestamper }
 
 final class StepTimestamper(start: Timestamp) extends Timestamper {
   private var current          = start

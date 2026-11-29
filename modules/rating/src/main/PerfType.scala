@@ -1,6 +1,8 @@
 package lila.rating
 
-import strategygames.{ Centis, GameFamily, GameLogic, Speed }
+import strategygames.{ GameFamily, GameLogic }
+import lila.clock.Centis
+import gamefacts.Speed
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 

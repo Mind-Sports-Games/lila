@@ -3,10 +3,6 @@ package lila.game
 import strategygames.{
   ActionStrs,
   Board,
-  ByoyomiClock,
-  Centis,
-  Clock,
-  ClockBase,
   CubeData,
   GameFamily,
   GameLogic,
@@ -18,6 +14,7 @@ import strategygames.{
   Pos,
   Score
 }
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase }
 import strategygames.chess.CheckCount
 import strategygames.draughts.KingMoves
 import Game.BSONFields.*

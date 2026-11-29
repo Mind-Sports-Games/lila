@@ -17,13 +17,13 @@ object PoolList {
     PoolConfig(3 ++ 2, Wave(25 seconds, 30 players), Variant.Samurai(strategygames.samurai.variant.Oware)),
     PoolConfig(5 ++ 0, Wave(28 seconds, 30 players), Variant.FairySF(strategygames.fairysf.variant.Flipello)),
     PoolConfig(
-      strategygames.Clock.SimpleDelayConfig(90, 10),
+      lila.clock.Clock.SimpleDelayConfig(90, 10),
       Wave(31 seconds, 30 players),
       Variant.Backgammon(strategygames.backgammon.variant.Backgammon)
     ),
     PoolConfig(5 ++ 3, Wave(34 seconds, 30 players), Variant.FairySF(strategygames.fairysf.variant.Xiangqi)),
     PoolConfig(
-      strategygames.Clock.SimpleDelayConfig(6 * 60, 2),
+      lila.clock.Clock.SimpleDelayConfig(6 * 60, 2),
       Wave(37 seconds, 30 players),
       Variant.Abalone(strategygames.abalone.variant.Abalone)
     ),
@@ -43,7 +43,7 @@ object PoolList {
       Variant.Chess(strategygames.chess.variant.LinesOfAction)
     ),
     PoolConfig(
-      strategygames.ByoyomiClock.Config(5 * 60, 0, 10, 1),
+      lila.clock.ByoyomiClock.Config(5 * 60, 0, 10, 1),
       Wave(49 seconds, 30 players),
       Variant.FairySF(strategygames.fairysf.variant.Shogi)
     ),
@@ -61,7 +61,7 @@ object PoolList {
   val json = Json toJson all
 
   implicit private class PimpedInt(self: Int) {
-    def ++(increment: Int) = strategygames.Clock.Config(self * 60, increment)
+    def ++(increment: Int) = lila.clock.Clock.Config(self * 60, increment)
     def players            = NbPlayers(self)
   }
 }

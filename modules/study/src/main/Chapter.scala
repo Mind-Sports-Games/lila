@@ -2,7 +2,8 @@ package lila.study
 
 import strategygames.format.pgn.{ Glyph, Tags }
 import strategygames.variant.Variant
-import strategygames.{ Centis, Player as PlayerIndex }
+import strategygames.{ Player as PlayerIndex }
+import lila.clock.{ Centis, TimeControlTag }
 import org.joda.time.DateTime
 
 import strategygames.opening.{ FullOpening, FullOpeningDB }

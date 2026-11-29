@@ -2,7 +2,8 @@ package lila.game
 
 import strategygames.format.Uci
 import strategygames.variant.Variant
-import strategygames.{ ByoyomiClock, Centis, Clock, ClockBase, MoveMetrics, P1, P2, Player as PlayerIndex }
+import strategygames.{ P1, P2, Player as PlayerIndex }
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase, MoveMetrics }
 
 // Pins lag compensation: each action arrives as the round receives it, with the client's lag or its
 // own move time, and the clock credits the lag back out of the player's quota. The goldens were

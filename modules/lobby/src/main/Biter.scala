@@ -66,7 +66,7 @@ final private class Biter(
 
   private def makeGame(hook: Hook, p1User: Option[User], p2User: Option[User]) = {
     val clock      = hook.clock.toClock
-    val perfPicker = PerfPicker.mainOrDefault(strategygames.Speed(clock.config), hook.realVariant, none)
+    val perfPicker = PerfPicker.mainOrDefault(lila.clock.ClockSpeed(clock.config), hook.realVariant, none)
     val stratSit   = Situation(hook.realVariant.gameLogic, hook.realVariant)
     Game
       .make(
@@ -90,7 +90,7 @@ final private class Biter(
   }
 
   private def makeGame(seek: Seek, p1User: Option[User], p2User: Option[User]) = {
-    val perfPicker = PerfPicker.mainOrDefault(strategygames.Speed(none), seek.realVariant, seek.daysPerTurn)
+    val perfPicker = PerfPicker.mainOrDefault(lila.clock.ClockSpeed(none), seek.realVariant, seek.daysPerTurn)
     val stratSit   = Situation(seek.realVariant.gameLogic, seek.realVariant)
     Game
       .make(

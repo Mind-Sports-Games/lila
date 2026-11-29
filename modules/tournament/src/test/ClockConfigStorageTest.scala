@@ -3,7 +3,8 @@ package lila.tournament
 import org.joda.time.{ DateTime, DateTimeZone }
 import reactivemongo.api.bson.*
 import strategygames.variant.Variant
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, Mode }
+import strategygames.Mode
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 
 // The clock config every stored tournament, swiss, simul, bulk pairing and bot stream document
 // carries, through the one shared handler. The documents were written by the code as it stood

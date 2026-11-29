@@ -1,6 +1,6 @@
 package lila.study
 
-import strategygames.Centis
+import lila.clock.Centis
 import strategygames.GameLogic
 import strategygames.variant.Variant
 import lila.tree.Node.Shapes

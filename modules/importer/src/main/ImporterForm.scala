@@ -2,14 +2,25 @@ package lila.importer
 
 import cats.data.Validated
 // TODO: For post mso tournament, get Parser refactored so we can parse draughts games.
-import strategygames.chess.format.pgn.Parser
+import strategygames.chess.format.pgn.{ Parser, Reader as ChessReader }
+import strategygames.chess.{ Action as ChessAction, Game as ChessGame }
 import strategygames.format.pgn.{ ParsedPgn, Reader, Tags }
 import strategygames.format.{ FEN, Forsyth }
 import strategygames.variant.Variant as StratVariant
-import strategygames.{ Board, GameLogic, Mode, Player as PlayerIndex, Replay, Status }
+import strategygames.{
+  Action,
+  Board,
+  Game as StratGame,
+  GameLogic,
+  Mode,
+  Player as PlayerIndex,
+  Replay,
+  Status
+}
 import play.api.data.*
 import play.api.data.Forms.*
 
+import lila.clock.{ ClockBase, MoveMetrics, TimeControlTag }
 import lila.game.*
 
 final class ImporterForm {

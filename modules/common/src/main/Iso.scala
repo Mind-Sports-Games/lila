@@ -1,6 +1,6 @@
 package lila.common
 
-import strategygames.Centis
+import lila.clock.Centis
 import strategygames.chess.format.FEN
 import strategygames.format.FEN as StratFEN
 import play.api.i18n.Lang

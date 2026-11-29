@@ -9,7 +9,7 @@ import scala.concurrent.duration.*
 import lila.db.BSON
 import lila.db.dsl.*
 import lila.user.User
-import strategygames.ClockConfig
+import lila.clock.ClockConfig
 
 object BsonHandlers {
 

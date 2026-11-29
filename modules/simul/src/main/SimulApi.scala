@@ -93,7 +93,7 @@ final class SimulApi(
               user,
               variant,
               PerfPicker.mainOrDefault(
-                speed = strategygames.Speed(simul.clock.config.some),
+                speed = lila.clock.ClockSpeed(simul.clock.config.some),
                 variant = variant,
                 daysPerTurn = none
               )(user.perfs)
@@ -250,7 +250,7 @@ final class SimulApi(
           clock           = simul.clock.chessClockOf(hostPlayerIndex)
           perfPicker =
             lila.game.PerfPicker.mainOrDefault(
-              strategygames.Speed(clock.config),
+              lila.clock.ClockSpeed(clock.config),
               pairing.player.variant,
               none
             )

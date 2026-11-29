@@ -7,11 +7,7 @@ import strategygames.chess.format.Uci as ChessUci
 import strategygames.{
   Action,
   ActionStrs,
-  ByoyomiClock,
-  Centis,
-  Clock,
-  ClockBase,
-  ClockConfig,
+  Board,
   CubeAction,
   DiceRoll,
   DrawCounter,
@@ -32,13 +28,14 @@ import strategygames.{
   Score,
   SelectSquares,
   Situation,
-  Speed,
   Status,
   Offer10,
   Swap,
   Swap2,
   Undo
 }
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase, ClockConfig, ClockSpeed, MoveMetrics }
+import gamefacts.Speed
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 
@@ -1244,7 +1241,7 @@ object Game {
     }
 
   def isBoardCompatible(clock: ClockConfig): Boolean =
-    Speed(clock) >= Speed.Rapid
+    ClockSpeed(clock) >= Speed.Rapid
 
   def isBotCompatible(game: Game): Boolean = {
     game.hasAi || game.fromFriend || game.fromApi || game.hasPSBot

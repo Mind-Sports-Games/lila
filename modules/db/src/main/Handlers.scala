@@ -8,7 +8,8 @@ import scala.util.{ Failure, Success, Try }
 
 import lila.common.Iso.*
 import lila.common.{ EmailAddress, Freq, IpAddress, Iso, NormalizedEmailAddress }
-import strategygames.{ ByoyomiClock, Clock, GameLogic, Player as PlayerIndex }
+import strategygames.{ GameLogic, Player as PlayerIndex }
+import lila.clock.{ ByoyomiClock, Clock }
 import strategygames.format.FEN as StratFEN
 import strategygames.variant.Variant as StratVariant
 import strategygames.chess.format.FEN
@@ -174,7 +175,7 @@ trait Handlers {
     v => BSONString(s"${v.gameLogic.id}:${v.key}")
   )
 
-  val clockConfigHandler = tryHandler[strategygames.ClockConfig](
+  val clockConfigHandler = tryHandler[lila.clock.ClockConfig](
     {
       case doc: BSONDocument => {
         val clockType = doc.getAsOpt[String]("t").getOrElse("fischer")
@@ -183,24 +184,24 @@ trait Handlers {
             for {
               limit <- doc.getAsTry[Int]("limit")
               inc   <- doc.getAsTry[Int]("increment")
-            } yield strategygames.Clock.Config(limit, inc)
+            } yield lila.clock.Clock.Config(limit, inc)
           case "bronstein" =>
             for {
               limit <- doc.getAsTry[Int]("limit")
               delay <- doc.getAsTry[Int]("delay")
-            } yield strategygames.Clock.BronsteinConfig(limit, delay)
+            } yield lila.clock.Clock.BronsteinConfig(limit, delay)
           case "usdelay" =>
             for {
               limit <- doc.getAsTry[Int]("limit")
               delay <- doc.getAsTry[Int]("delay")
-            } yield strategygames.Clock.SimpleDelayConfig(limit, delay)
+            } yield lila.clock.Clock.SimpleDelayConfig(limit, delay)
           case "byoyomi" =>
             for {
               limit   <- doc.getAsTry[Int]("limit")
               inc     <- doc.getAsTry[Int]("increment")
               byoyomi <- doc.getAsTry[Int]("byoyomi")
               periods <- doc.getAsTry[Int]("periods")
-            } yield strategygames.ByoyomiClock.Config(limit, inc, byoyomi, periods)
+            } yield lila.clock.ByoyomiClock.Config(limit, inc, byoyomi, periods)
         }
       }
     },

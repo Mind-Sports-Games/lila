@@ -1,8 +1,8 @@
 package lila.tournament
 
-import strategygames.ClockConfig
+import lila.clock.{ ClockConfig, ClockSpeed }
 import strategygames.format.FEN
-import strategygames.{ Mode, Speed }
+import strategygames.Mode
 import strategygames.variant.Variant
 import org.joda.time.{ DateTime, Duration, Interval }
 import play.api.i18n.Lang
@@ -177,7 +177,7 @@ case class Tournament(
       case _                                                                              => false
     }
 
-  def speed = Speed(clock)
+  def speed = ClockSpeed(clock)
 
   def perfType: PerfType = PerfType(variant, speed)
 

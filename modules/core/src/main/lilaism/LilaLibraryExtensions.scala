@@ -76,7 +76,7 @@ trait LilaLibraryExtensions extends CoreExports {
   extension [A, B](v: (A, B)) def map2[C](f: B => C): (A, C) = (v._1, f(v._2))
 
   extension (d: FiniteDuration) {
-    def toCentis = strategygames.Centis(d)
+    def toCentis = lila.clock.Centis(d)
     def abs      = if (d.length < 0) -d else d
   }
 

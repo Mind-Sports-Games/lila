@@ -3,7 +3,7 @@ package lila.bot
 import scala.util.Success
 import org.joda.time.DateTime
 import reactivemongo.api.bson.*
-import strategygames.ClockConfig
+import lila.clock.ClockConfig
 import strategygames.variant.Variant
 
 import lila.db.dsl.*

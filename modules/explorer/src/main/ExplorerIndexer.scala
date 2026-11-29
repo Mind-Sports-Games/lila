@@ -10,6 +10,7 @@ import play.api.libs.ws.DefaultBodyWritables.*
 import lila.common.ThreadLocalRandom.nextFloat
 import scala.util.{ Failure, Success, Try }
 
+import lila.clock.TimeControlTag
 import lila.common.LilaStream
 import lila.db.dsl.*
 import lila.game.{ Game, GameRepo, PgnDump, Player, Query }

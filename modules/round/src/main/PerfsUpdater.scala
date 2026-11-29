@@ -1,6 +1,7 @@
 package lila.round
 
-import strategygames.{ P1, P2, Player as PlayerIndex, Speed }
+import strategygames.{ P1, P2, Player as PlayerIndex }
+import gamefacts.Speed
 import strategygames.variant.Variant
 import strategygames.chess.variant.*
 import org.goochjs.glicko2.*

@@ -9,7 +9,7 @@ import scala.concurrent.duration.*
 import scala.concurrent.Future
 import scala.util.Try
 
-import strategygames.Centis
+import lila.clock.Centis
 
 import lila.core.lilaism.Lilaism.{ fuccess, fufail, Fu }
 

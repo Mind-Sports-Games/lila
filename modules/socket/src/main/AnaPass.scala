@@ -3,7 +3,7 @@ package lila.socket
 import cats.data.Validated
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.opening.FullOpeningDB
-import strategygames.{ Game, GameLogic, MoveMetrics }
+import strategygames.{ Game, GameLogic }
 import strategygames.variant.Variant
 import play.api.libs.json.JsObject
 

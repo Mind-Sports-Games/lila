@@ -1,7 +1,7 @@
 package lila.study
 
 import cats.data.Validated
-import strategygames.Centis
+import lila.clock.{ Centis, TimeControlTag }
 import strategygames.format.pgn.{ Dumper, Glyphs, ParsedPgn, San, Tags }
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.variant.Variant

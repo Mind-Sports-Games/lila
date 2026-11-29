@@ -1,7 +1,9 @@
 package lila.importer
 
-import strategygames.{ Clock, P1, P2, Speed, Status }
+import strategygames.{ P1, P2, Status }
 
+import lila.clock.Clock
+import gamefacts.Speed
 import lila.game.{ BSONHandlers, Game }
 
 // A PGN import takes its clock from the TimeControl tag and plays it through the imported moves: it

@@ -1,7 +1,7 @@
 package lila.challenge
 
 import reactivemongo.api.bson.*
-import strategygames.{ ByoyomiClock, Clock }
+import lila.clock.{ ByoyomiClock, Clock }
 
 import Challenge.TimeControl
 

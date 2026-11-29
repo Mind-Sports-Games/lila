@@ -1,6 +1,6 @@
 package lila.evaluation
 
-import strategygames.{ Centis, Stats }
+import lila.clock.{ Centis, Stats }
 import lila.common.Maths
 
 object Statistics {

@@ -1,6 +1,7 @@
 package lila.swiss
 
-import strategygames.{ Centis, GameFamily, GameLogic, P1, P2, Player as PlayerIndex, Status }
+import strategygames.{ GameFamily, GameLogic, P1, P2, Player as PlayerIndex, Status }
+import lila.clock.Centis
 import strategygames.variant.Variant
 import strategygames.format.FEN
 import org.joda.time.DateTime

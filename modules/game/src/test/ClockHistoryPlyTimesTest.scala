@@ -1,6 +1,7 @@
 package lila.game
 
-import strategygames.{ Centis, P1, P2, Player as PlayerIndex, Status }
+import strategygames.{ P1, P2, Player as PlayerIndex, Status }
+import lila.clock.Centis
 
 class ClockHistoryPlyTimesTest extends munit.FunSuite {
 
