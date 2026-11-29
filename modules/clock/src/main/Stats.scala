@@ -13,7 +13,7 @@ sealed trait Stats {
 
   def record[T](values: Iterable[T])(implicit n: Numeric[T]): Stats =
     values.foldLeft(this) { (s, v) =>
-      s record n.toFloat(v)
+      s.record(n.toFloat(v))
     }
 
   def stdDev = variance.map { Math.sqrt(_).toFloat }
@@ -26,7 +26,7 @@ final protected case class StatHolder(
     mean: Float,
     sn: Float
 ) extends Stats {
-  def variance = (samples > 1) option sn / (samples - 1)
+  def variance = (samples > 1).option(sn / (samples - 1))
 
   def record(value: Float) = {
     val newSamples = samples + 1

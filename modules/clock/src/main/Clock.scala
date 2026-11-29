@@ -1,6 +1,5 @@
 package lila.clock
 
-import scala.annotation.nowarn
 import java.text.DecimalFormat
 import cats.syntax.option.*
 import scalalib.extensions.*
@@ -26,12 +25,12 @@ trait ClockTimeGrace {
 
 case class NoClockTimeGrace() extends ClockTimeGrace {
   def timeToAdd(
-      @nowarn remaining: Centis,
+      remaining: Centis,
       timeTaken: Centis,
       isRunning: Boolean
   ): Tuple2[ClockTimeGrace, Centis] =
     (this, timeWillAdd(remaining, timeTaken, isRunning))
-  def timeWillAdd(@nowarn remaining: Centis, timeTaken: Centis, isRunning: Boolean): Centis = Centis(0)
+  def timeWillAdd(remaining: Centis, timeTaken: Centis, isRunning: Boolean): Centis = Centis(0)
   val maxGrace: Centis                                                                      = Centis(0)
   def goBerserk: ClockTimeGrace                                                             = this
   def zeroLimitInitTime: Centis                                                             = Centis(0)
@@ -356,7 +355,7 @@ case class Clock(
   def clockPlayer(c: Player)                           = players(c)
   def clockPlayerExists(f: PlayerTimerBase => Boolean) = players.exists(f)
   def allClockPlayers: Seq[ClockPlayer]                = players.all
-  def lagCompAvg                                       = players map { ~_.lag.compAvg } reduce (_ avg _)
+  def lagCompAvg                                       = players.map { ~_.lag.compAvg }.reduce(_.avg(_))
 
   def currentClockFor(c: Player) = {
     val elapsed               = pending(c)
@@ -371,7 +370,7 @@ case class Clock(
     else
       players(c).remaining <=
         timestampFor(c).fold(Centis(0)) { t =>
-          if (withGrace) (toNow(t) - (players(c).lag.quota atMost Centis(200))) nonNeg
+          if (withGrace) (toNow(t) - (players(c).lag.quota.atMost(Centis(200)))) nonNeg
           else toNow(t)
         }
 
@@ -691,7 +690,7 @@ case class ByoyomiClock(
   def clockPlayer(c: Player)                           = players(c)
   def clockPlayerExists(f: PlayerTimerBase => Boolean) = players.exists(f)
   def allClockPlayers: Seq[ByoyomiClockPlayer]         = players.all
-  def lagCompAvg                                       = players map { ~_.lag.compAvg } reduce (_ avg _)
+  def lagCompAvg                                       = players.map { ~_.lag.compAvg }.reduce(_.avg(_))
   def incrementSeconds                                 = config.incrementSeconds
 
   private def periodsInUse(c: Player, t: Centis): Int = {
@@ -717,7 +716,7 @@ case class ByoyomiClock(
     else {
       val player        = players(c)
       val timeUsed      = timestampFor(c).fold(Centis(0))(t =>
-        if (withGrace) (toNow(t) - (player.lag.quota atMost Centis(200))) nonNeg
+        if (withGrace) (toNow(t) - (player.lag.quota.atMost(Centis(200)))) nonNeg
         else toNow(t)
       )
       val timeRemaining = player.remaining + player.periodsLeft * player.byoyomi
@@ -834,7 +833,7 @@ case class ByoyomiClock(
           if (usingByoyomi)
             updatePlayer(player) {
               _.setRemaining(
-                (remaining - moveTime) atLeast (if (!clockActive) Centis(0)
+                (remaining - moveTime).atLeast(if (!clockActive) Centis(0)
                                                 else if (switchClock) competitor.byoyomi
                                                 else timeRemainingAfterMove)
               )
@@ -980,8 +979,8 @@ object ByoyomiClock {
       else Centis(limitSeconds * (100 / 2))
 
     def initTime =
-      if (limitSeconds == 0 && hasByoyomi) byoyomi atLeast Centis(500)
-      else if (limitSeconds == 0) increment atLeast Centis(500)
+      if (limitSeconds == 0 && hasByoyomi) byoyomi.atLeast(Centis(500))
+      else if (limitSeconds == 0) increment.atLeast(Centis(500))
       else limit
 
     def initPeriod = if (startsAtZero) 1 else 0
@@ -1006,12 +1005,12 @@ object ByoyomiClock {
   }
 
   def parseJPTime(str: String): Option[Int] = {
-    if (str contains "時間")
+    if (str.contains("時間"))
       str
         .takeWhile(_ != '時')
         .toIntOption
         .map(_ * 3600 + (parseJPTime(str.reverse.takeWhile(_ != '間').reverse) | 0))
-    else if (str contains "分")
+    else if (str.contains("分"))
       str
         .takeWhile(_ != '分')
         .toIntOption
@@ -1028,9 +1027,9 @@ object ByoyomiClock {
       case KifClkRegex(initStr, byoStr, perStr, incStr) =>
         for {
           init <- parseJPTime(initStr)
-          byo  <- Option(byoStr).fold(0.some)(parseJPTime _)
+          byo  <- Option(byoStr).fold(0.some)(parseJPTime)
           per  <- Option(perStr).fold(1.some)(_ toIntOption)
-          inc  <- Option(incStr).fold(0.some)(parseJPTime _)
+          inc  <- Option(incStr).fold(0.some)(parseJPTime)
         } yield Config(init, inc, byo, per)
       case _                                            => none
     }

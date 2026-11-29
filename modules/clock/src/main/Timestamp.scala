@@ -15,6 +15,6 @@ trait Timestamper {
   def toNow(ts: Timestamp) = now - ts
 }
 
-private[strategygames] object RealTimestamper extends Timestamper {
+private[clock] object RealTimestamper extends Timestamper {
   def now = Timestamp(System.currentTimeMillis)
 }
