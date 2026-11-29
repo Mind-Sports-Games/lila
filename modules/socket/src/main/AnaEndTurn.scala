@@ -19,7 +19,7 @@ case class AnaEndTurn(
 
   def branch: Validated[String, Branch] =
     Game(lib, variant.some, fen.some)
-      .endTurn(MoveMetrics())
+      .endTurn()
       .andThen { case (game, endTurn) =>
         game.actionStrs.flatten.lastOption toValid "EndTurn but no last action!" map { lastAction =>
           val gameRecordNotation =

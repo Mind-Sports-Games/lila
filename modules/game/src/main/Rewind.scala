@@ -59,7 +59,8 @@ object Rewind {
       val newGame                      = game.copy(
         p1Player = rewindPlayer(game.p1Player),
         p2Player = rewindPlayer(game.p2Player),
-        stratGame = rewindedGame.copy(clock = newClock),
+        stratGame = rewindedGame,
+        clock = newClock,
         binaryPlyTimes = game.binaryPlyTimes.map { binary =>
           val plyTimes = BinaryFormat.plyTime.read(binary, game.plies)
           BinaryFormat.plyTime.write(plyTimes.take(rewindedGame.plies))

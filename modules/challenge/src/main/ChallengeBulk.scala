@@ -113,14 +113,14 @@ final class ChallengeBulkApi(
           .make(
             stratGame = strategygames.Game(
               bulk.variant.gameLogic,
-              situation = Situation(bulk.variant.gameLogic, bulk.variant),
-              clock = bulk.clock.toClock.some
+              situation = Situation(bulk.variant.gameLogic, bulk.variant)
             ),
             p1Player = Player.make(P1, p1.some, _(perfType)),
             p2Player = Player.make(P2, p2.some, _(perfType)),
             mode = bulk.mode,
             source = lila.game.Source.Api,
-            pgnImport = None
+            pgnImport = None,
+            clock = bulk.clock.toClock.some
           )
           .withId(id)
           .start

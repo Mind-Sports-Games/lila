@@ -2,7 +2,9 @@ package lila.game
 
 import strategygames.format.{ FEN, Uci }
 import strategygames.variant.Variant
-import strategygames.{ Centis, Clock, ClockBase, Game as StratGame, GameLogic, Mode, P1, P2, Pos }
+import strategygames.{ Game as StratGame, GameLogic, Mode, P1, P2, Pos }
+
+import lila.clock.{ Centis, Clock, ClockBase }
 
 // A draughts multi-capture can arrive one leg at a time. The clock waits for the capture to complete.
 class DraughtsClockTest extends munit.FunSuite {

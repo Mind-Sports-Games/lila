@@ -73,7 +73,6 @@ final private class Biter(
         stratGame = StratGame(
           lib = hook.realVariant.gameLogic,
           situation = stratSit,
-          clock = clock.some,
           // we have to do this to handle Backgammon variable start player
           plies = stratSit.player.fold(0, 1),
           turnCount = stratSit.player.fold(0, 1),
@@ -84,7 +83,8 @@ final private class Biter(
         p2Player = Player.make(strategygames.P2, p2User, perfPicker),
         mode = hook.realMode,
         source = lila.game.Source.Lobby,
-        pgnImport = None
+        pgnImport = None,
+        clock = clock.some
       )
       .start
   }
@@ -97,7 +97,6 @@ final private class Biter(
         stratGame = StratGame(
           lib = seek.realVariant.gameLogic,
           situation = stratSit,
-          clock = none,
           // we have to do this to handle Backgammon variable start player
           plies = stratSit.player.fold(0, 1),
           turnCount = stratSit.player.fold(0, 1),

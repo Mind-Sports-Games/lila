@@ -63,17 +63,28 @@ case class ImportData(pgn: String, analyse: Option[String]) {
 
   private def evenIncomplete(result: Reader.Result): Replay = result.evenIncomplete
 
+  private def stepClock(
+      clock: Option[ClockBase],
+      before: ChessGame,
+      action: ChessAction,
+      after: ChessGame
+  ): Option[ClockBase] =
+    clock.map(
+      Game.clockAfter(_, StratGame.Chess(before), Action.wrap(action), StratGame.Chess(after), MoveMetrics())
+    )
+
   def preprocess(user: Option[String]): Validated[String, Preprocessed] = ImporterForm.catchOverflow { () =>
     Parser.full(pgn) andThen { parsed =>
-      Reader.fullWithSans(
-        GameLogic.Chess(),
+      ChessReader.foldWithSans(
         pgn,
         sans => sans.copy(value = sans.value take maxPlies),
-        Tags.empty
-      ) map evenIncomplete map { case replay: Replay =>
-        val setup = replay.setup
-        val state = replay.state
-        val board = setup.board match {
+        Tags.empty,
+        TimeControlTag.clock(parsed.tags)
+      )(stepClock) map { case (result, clock) =>
+        val replay = evenIncomplete(Reader.Result.wrap(result))
+        val setup  = replay.setup
+        val state  = replay.state
+        val board  = setup.board match {
           case Board.Chess(board) => board
           case _                  => sys.error("Importer doesn't support draughts yet")
         }
@@ -130,7 +141,8 @@ case class ImportData(pgn: String, analyse: Option[String]) {
             ),
             mode = Mode.Casual,
             source = Source.Import,
-            pgnImport = PgnImport.make(user = user, date = date, pgn = pgn).some
+            pgnImport = PgnImport.make(user = user, date = date, pgn = pgn).some,
+            clock = clock
           )
           .sloppy
           .start pipe { dbGame =>

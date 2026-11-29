@@ -91,7 +91,7 @@ final class SgfDump(
           (!isGo && withRatings && !isP1Black).option(Tag(_.BR, rating(game.p2Player))),
           (!isGo && withRatings && !isP1Black).option(Tag(_.WR, rating(game.p1Player))),
           (!isGo && withRatings && isP1Black).option(Tag(_.WR, rating(game.p2Player))),
-          Tag.timeControl(game.clock.map(_.config)).some,
+          TimeControlTag.sgfTag(game.clock.map(_.config)).some,
           teams.flatMap { t => isP1Black.option(Tag("BT", t.p1)) },
           teams.flatMap { t => (!isP1Black).option(Tag("BT", t.p2)) },
           teams.flatMap { t => (!isP1Black).option(Tag("WT", t.p1)) },

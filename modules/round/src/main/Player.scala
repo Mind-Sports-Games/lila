@@ -147,7 +147,8 @@ final private class Player(
   private def playFlaggedActions(game: Game)(implicit proxy: GameProxy): Fu[Events] =
     game.situation.flaggedAction match {
       case Some(action) if game.playable && game.outoftime(withGrace = false) =>
-        val progress = game.update(holdClockAtZero(game, game.stratGame.apply(action)), action)
+        val after    = game.stratGame.apply(action)
+        val progress = game.updateWith(after, holdClockAtZero(game, after, action), action)
         proxy.save(progress) >> {
           notifyMove(action, progress.game)
           if (progress.game.finished) moveFinish(progress.game) dmap { progress.events ::: _ }
@@ -159,13 +160,15 @@ final private class Player(
   // The flagged action takes at least the time left, so the clock step hard-stops the clock. It is
   // restarted here, or the opponent's clock would never run and the stopped clock would read as
   // them being flagged too.
-  private def holdClockAtZero(before: Game, after: StratGame): StratGame =
-    if (round(before.stratGame) != round(after)) after
+  private def holdClockAtZero(before: Game, after: StratGame, action: Action): Option[ClockBase] = {
+    val stepped = before.clockAfter(after, action, MoveMetrics())
+    if (round(before.stratGame) != round(after)) stepped
     else
-      after.clock.fold(after) { clock =>
+      stepped.map { clock =>
         val held = clock.setRemainingTime(before.turnPlayerIndex, Centis(0))
-        after.copy(clock = Some(if (after.situation.status.isEmpty) held.start else held))
+        if (after.situation.status.isEmpty) held.start else held
       }
+  }
 
   private def round(game: StratGame): Int =
     game.situation.board match {
@@ -212,13 +215,10 @@ final private class Player(
       metrics: MoveMetrics,
       finalSquare: Boolean = false
   ): Validated[String, ActionResult] =
-    game.stratGame.applyUci(uci, metrics, finalSquare).map {
-      case (nsg, _) if nsg.clock.exists(_.outOfTime(game.turnPlayerIndex, withGrace = false)) => Flagged
-      case (newStratGame, action)                                                             =>
-        ActionApplied(
-          game.update(newStratGame, action, blur),
-          action
-        )
+    game.stratGame.applyUci(uci, finalSquare).map { case (newStratGame, action) =>
+      val clock = game.clockAfter(newStratGame, action, metrics)
+      if (clock.exists(_.outOfTime(game.turnPlayerIndex, withGrace = false))) Flagged
+      else ActionApplied(game.updateWith(newStratGame, clock, action, blur), action)
     }
 
   private def notifyMove(action: Action, game: Game): Unit = {

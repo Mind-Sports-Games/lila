@@ -156,7 +156,7 @@ final private class ExplorerIndexer(
         val otherTags = List(
           Tag("PlayStrategyID", game.id),
           Tag(_.Variant, VariantKeys.variantName(game.variant)),
-          Tag.timeControl(game.clock.map(_.config)),
+          TimeControlTag.pgnTag(game.clock.map(_.config)),
           Tag(_.P1, username(P1)),
           Tag(_.P2, username(P2)),
           Tag(_.P1Elo, p1Rating),

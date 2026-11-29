@@ -45,7 +45,7 @@ private[setup] trait Config {
   lazy val creatorPlayerIndex = playerIndex.resolve
 
   def makeGame(v: Variant): StratGame =
-    StratGame(v.gameLogic, situation = Situation(v.gameLogic, v), clock = makeClock.map(_.toClock))
+    StratGame(v.gameLogic, situation = Situation(v.gameLogic, v))
 
   def makeGame: StratGame = makeGame(variant)
 
@@ -160,15 +160,14 @@ trait Positional { self: Config =>
           plies = sit.plies,
           turnCount = sit.turnCount,
           startedAtPly = sit.plies,
-          startedAtTurn = sit.turnCount,
-          clock = makeClock.map(_.toClock)
+          startedAtTurn = sit.turnCount
         )
         if (Forsyth.>>(sit.situation.gameLogic, game).initial)
           makeGame(Variant.libStandard(sit.situation.gameLogic)) -> none
         else game                                                -> baseState
       }
     }
-    val game = builder(stratGame)
+    val game = builder(stratGame).copy(clock = makeClock.map(_.toClock))
     state.fold(game) { sit =>
       game.copy(
         stratGame = game.stratGame.copy(

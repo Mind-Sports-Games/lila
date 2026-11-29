@@ -266,13 +266,13 @@ final class SimulApi(
                       .getOrElse(Variant.orDefault(pairing.player.variant.gameLogic, 3))
                 },
                 fen = simul.position
-              )
-              .copy(clock = clock.start.some),
+              ),
             p1Player = lila.game.Player.make(strategygames.P1, p1User.some, perfPicker),
             p2Player = lila.game.Player.make(strategygames.P2, p2User.some, perfPicker),
             mode = strategygames.Mode.Casual,
             source = lila.game.Source.Simul,
-            pgnImport = None
+            pgnImport = None,
+            clock = clock.start.some
           )
           game2 =
             game1

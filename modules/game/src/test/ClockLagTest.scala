@@ -14,8 +14,8 @@ class ClockLagTest extends munit.FunSuite with ClockGolden {
 
   private def received(g: Game, str: String, metrics: MoveMetrics): Game = {
     val uci          = Uci(g.stratGame.situation.board.variant, str).getOrElse(sys.error(s"bad uci $str"))
-    val (sg, action) = g.stratGame.applyUci(uci, metrics).fold(e => fail(e), identity)
-    g.update(sg, action).game
+    val (sg, action) = g.stratGame.applyUci(uci).fold(e => fail(e), identity)
+    g.update(sg, action, metrics = metrics).game
   }
 
   private def lagged(lag: Int)          = MoveMetrics(clientLag = Some(Centis(lag)))

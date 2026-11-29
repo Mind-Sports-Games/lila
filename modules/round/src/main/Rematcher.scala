@@ -198,9 +198,6 @@ final private class Rematcher(
               board = board,
               player = situation.fold[PlayerIndex](P1)(_.situation.player)
             ),
-            clock = game.clock map { c =>
-              c.config.toClock
-            },
             turnCount = situation so (_.turnCount),
             plies = situation so (_.plies),
             startedAtPly = situation so (_.plies),
@@ -212,7 +209,10 @@ final private class Rematcher(
           source = game.source | Source.Lobby,
           daysPerTurn = game.daysPerTurn,
           pgnImport = None,
-          multiMatch = multiMatchEntry(game)
+          multiMatch = multiMatchEntry(game),
+          clock = game.clock map { c =>
+            c.config.toClock
+          }
         )
         .withUniqueId(using idGenerator)
     } yield game

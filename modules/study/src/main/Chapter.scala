@@ -150,7 +150,9 @@ object Chapter {
       tags.resultPlayer.isEmpty &&
         relay.lastMoveAt.isAfter {
           DateTime.now.minusMinutes {
-            tags.clockConfig.fold(40)(c => (c.limitInMinutes.toInt / 2).atLeast(15).atMost(60))
+            TimeControlTag
+              .config(tags)
+              .fold(40)(c => (c.limitInMinutes.toInt / 2).atLeast(15).atMost(60))
           }
         }
 

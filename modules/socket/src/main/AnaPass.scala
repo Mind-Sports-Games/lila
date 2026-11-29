@@ -19,7 +19,7 @@ case class AnaPass(
   private lazy val lib = variant.gameLogic
 
   def branch: Validated[String, Branch] =
-    Game(lib, variant.some, fen.some).pass(MoveMetrics()).andThen { case (game, pass) =>
+    Game(lib, variant.some, fen.some).pass().andThen { case (game, pass) =>
       game.actionStrs.flatten.lastOption toValid "Passed but no last action!" map { lastAction =>
         val gameRecordNotation =
           if (isSgf) strategygames.format.sgf.Dumper(variant, Vector(Vector(lastAction)))

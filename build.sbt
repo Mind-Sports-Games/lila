@@ -210,7 +210,7 @@ lazy val evaluation = module("evaluation",
 
 lazy val clock = smallModule("clock",
   Seq(),
-  Seq(strategyGames, cats, alleycats, scalalib.core, specs2, specs2Cats) ++ tests.bundle
+  Seq(strategyGames, gameFacts, cats, alleycats, scalalib.core, specs2, specs2Cats) ++ tests.bundle
 )
 
 lazy val core = smallModule("core",

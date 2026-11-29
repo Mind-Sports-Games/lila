@@ -194,7 +194,7 @@ object PerfType {
 
   def totalTimeRoughEstimation(pt: PerfType): Centis =
     pt.category match {
-      case Left(Left(s)) => s.totalTimeRoughEstimation
+      case Left(Left(s)) => Centis(s.totalTimeRoughEstimationCentis)
       case _             => Centis(7 * 60 * 100)
     }
 
