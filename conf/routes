@@ -61,7 +61,9 @@ POST  /@/:username/note                controllers.User.writeNote(username: Stri
 POST  /note/delete/:id                 controllers.User.deleteNote(id: String)
 GET   /@/:username/mini                controllers.User.showMini(username: String)
 GET   /@/:username/tv                  controllers.User.tv(username: String)
+GET   /@/:username/perf/all            controllers.User.allPerfs(username: String)
 GET   /@/:username/perf/:perfKey       controllers.User.perfStat(username: String, perfKey: String)
+GET   /@/:username/progress            controllers.User.progress(username: String)
 GET   /@/:username/all                 controllers.User.gamesAll(username: String, page: Int ?= 1)
 GET   /@/:username/:filterName         controllers.User.games(username: String, filterName: String, page: Int ?= 1)
 GET   /@/:username                     controllers.User.show(username: String)
@@ -822,6 +824,11 @@ GET   /library/:key                   controllers.Library.variant(key)
 GET   /$lang<[a-z]{2}|pt-br|pt-pt|zh-cn>/library/:key  controllers.Library.langVariant(lang: String, key: String)
 GET   /$lang<[a-z]{2}|pt-br|pt-pt|zh-cn>/analysis       controllers.UserAnalysis.langIndex(lang: String)
 GET   /$lang<[a-z]{2}|pt-br|pt-pt|zh-cn>/analysis/:key  controllers.UserAnalysis.langLoad(lang: String, key: String)
+
+# Favourites
+GET   /favourites                     controllers.Favourites.index
+POST  /favourites/variant/:key        controllers.Favourites.variant(key)
+POST  /favourites/group/:key          controllers.Favourites.group(key)
 
 # Help
 GET   /help/contribute                 controllers.Page.help
