@@ -236,15 +236,15 @@ object bits {
   def gameList(implicit ctx: Context) =
     div(cls := "lobby__gamelist lobby__box")(
       div(cls := "lobby__box__top")(
-        h2(cls := "title text")(trans.learnHowToPlay()),
-        a(cls := "more", href := "/variant")(trans.more(), " »")
+        h2(cls := "title text")(trans.gameLibrary()),
+        a(cls := "more", href := routes.Library.home)(trans.more(), " »")
       ),
       div(cls := "game-icon-area")(
         div(cls := "arrow", title := "Prev", id := "slideLeft", dataIcon := "I")(),
         div(cls := "game-icon-list", id := "game-icons-container")(
           variantsOrdered
             .map(v =>
-              a(cls := "game-icon color-choice", href := s"/variant/${v.key}")(
+              a(cls := "game-icon color-choice", href := routes.Library.variant(v.key))(
                 i(cls := "img", dataIcon := v.perfIcon),
                 p(cls := "text")(VariantKeys.variantName(v))
               )
