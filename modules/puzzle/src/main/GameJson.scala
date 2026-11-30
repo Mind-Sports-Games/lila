@@ -76,7 +76,7 @@ final private class GameJson(
       game.daysPerTurn
         .map { days =>
           if (days == 1) I18nKeys.oneDay.txt()
-          else I18nKeys.nbDays.pluralSame(days).toString
+          else I18nKeys.nbDays.pluralSameTxt(days)
         }
         .getOrElse { "∞" }
     }
