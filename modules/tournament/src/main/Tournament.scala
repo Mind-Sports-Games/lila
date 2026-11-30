@@ -207,7 +207,8 @@ case class Tournament(
         tourId = id,
         userId = userId,
         tourName = name,
-        date = finishesAt
+        date = finishesAt,
+        variantKeys = medleyVariantsInTournament.fold(List(variant.key))(_.map(_.key))
       )
     }
 

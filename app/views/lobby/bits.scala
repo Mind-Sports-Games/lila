@@ -22,7 +22,8 @@ object bits {
       simuls: List[lila.simul.Simul],
       @annotation.nowarn("msg=unused") leaderboard: List[lila.user.User.LightPerf],
       tournamentWinners: List[lila.tournament.Winner]
-  )(implicit ctx: Context) =
+  )(implicit ctx: Context) = {
+    val favs = favVariants
     frag(
       /*div(cls := "lobby__leaderboard lobby__box")(
         div(cls := "lobby__box__top")(
@@ -57,7 +58,11 @@ object bits {
                 tr(
                   td(userIdLink(w.userId.some)),
                   td(
-                    a(cls := "color-choice", title := w.tourName, href := routes.Tournament.show(w.tourId))(
+                    a(
+                      cls   := List("color-choice" -> true, "fav" -> w.variantKeys.exists(favs)),
+                      title := w.tourName,
+                      href  := routes.Tournament.show(w.tourId)
+                    )(
                       scheduledTournamentNameShortHtml(w.tourName)
                     )
                   )
@@ -89,6 +94,7 @@ object bits {
         )
       )
     )
+  }
 
   private def truncateTournamentList(
       tours: List[lila.tournament.Tournament],
