@@ -7,8 +7,8 @@ import lila.common.paginator.Paginator
 import lila.i18n.VariantKeys
 import lila.tournament.Schedule.Freq
 import lila.tournament.Tournament
-import strategygames.GameGroup
 import strategygames.variant.Variant
+import lila.variantCatalog.{ perfIcon, GameGroup }
 
 object history {
 

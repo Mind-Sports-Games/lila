@@ -2,13 +2,13 @@ package views.html
 package base
 
 import play.api.libs.json.{ JsObject, Json }
-import strategygames.GameGroup
 import strategygames.variant.Variant
 
 import lila.api.Context
 import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
 import lila.i18n.VariantKeys
+import lila.variantCatalog.{ perfIcon, GameGroup }
 
 object gamePicker {
 

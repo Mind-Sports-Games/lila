@@ -15,6 +15,7 @@ import strategygames.format.FEN
 
 import lila.game.Game
 import lila.lobby.PlayerIndex
+import lila.variantCatalog.{ baseVariant, fenVariant, hasFishnet }
 
 private[setup] trait Config {
 

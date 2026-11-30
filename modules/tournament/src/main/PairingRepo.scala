@@ -13,6 +13,7 @@ import lila.game.Game
 import lila.user.User
 
 import strategygames.Player
+import lila.variantCatalog.recalcStartPlayerForStats
 
 final class PairingRepo(coll: Coll)(implicit ec: scala.concurrent.ExecutionContext, mat: Materializer) {
 

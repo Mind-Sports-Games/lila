@@ -11,6 +11,7 @@ import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
 import lila.common.String.html.safeJsonValue
 import views.html.library.bits as libraryBits
+import lila.variantCatalog.hasDetachedPocket
 
 object userAnalysis {
 

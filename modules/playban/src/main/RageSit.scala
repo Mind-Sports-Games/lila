@@ -4,6 +4,7 @@ import strategygames.{ Player as PlayerIndex, Speed }
 import scala.math.{ log10, sqrt }
 
 import lila.game.Game
+import lila.variantCatalog.materialImbalanceVariant
 
 case class RageSit(counter: Int) extends AnyVal {
   def isBad      = counter <= -40

@@ -7,6 +7,7 @@ import strategygames.variant.Variant
 
 import lila.game.{ Game, Player, Pov, Source }
 import lila.user.User
+import lila.variantCatalog.variableInitialFen
 
 final private class ChallengeJoiner(
     gameRepo: lila.game.GameRepo,

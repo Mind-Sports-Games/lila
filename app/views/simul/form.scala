@@ -10,6 +10,7 @@ import lila.hub.LeaderTeam
 import lila.i18n.VariantKeys
 import lila.simul.Simul
 import lila.simul.SimulForm
+import lila.variantCatalog.perfIcon
 
 object form {
 

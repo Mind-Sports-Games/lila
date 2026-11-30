@@ -5,8 +5,9 @@ import lila.game.{ Game, GameRepo, Pov }
 import lila.hub.Trouper
 import lila.i18n.VariantKeys
 import strategygames.variant.Variant
-import strategygames.{ GameGroup, GameLogic }
+import strategygames.GameLogic
 import cats.implicits.*
+import lila.variantCatalog.GameGroup
 
 final class Tv(
     gameRepo: GameRepo,
@@ -101,6 +102,7 @@ object Tv {
   import strategygames.fiveinarow.variant as FIRV
   import strategygames.yonkoma.variant as YV
   import strategygames.{ GameFamily, Speed as S }
+  import lila.variantCatalog.perfIcon
 
   case class Champion(user: LightUser, rating: Int, gameId: Game.ID)
   case class Champions(channels: Map[Channel, Champion]) {

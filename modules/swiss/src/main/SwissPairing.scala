@@ -5,6 +5,7 @@ import strategygames.format.FEN
 import strategygames.variant.Variant
 import lila.game.{ Game, MultiPointState }
 import lila.user.User
+import lila.variantCatalog.recalcStartPlayerForStats
 
 case class SwissPairing(
     id: Game.ID,

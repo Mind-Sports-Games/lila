@@ -16,6 +16,7 @@ import lila.rating.PerfType
 import lila.user.User
 import lila.tournament.Tournament
 import lila.puzzle.{ DailyPuzzle, Puzzle }
+import lila.variantCatalog.{ hasAnalysisBoard, perfIcon }
 
 object show {
 

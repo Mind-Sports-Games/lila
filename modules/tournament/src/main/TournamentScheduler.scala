@@ -5,6 +5,7 @@ import strategygames.variant.Variant
 import org.joda.time.DateTime
 import lila.i18n.VariantKeys
 import scala.concurrent.ExecutionContextExecutor
+import lila.variantCatalog.perfIcon
 
 final private class TournamentScheduler(
     api: TournamentApi,

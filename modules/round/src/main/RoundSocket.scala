@@ -22,6 +22,7 @@ import lila.room.RoomSocket.{ Protocol as RP, * }
 import lila.socket.RemoteSocket.{ Protocol as P, * }
 import lila.socket.Socket.{ makeMessage, SocketVersion }
 import lila.user.User
+import lila.variantCatalog.materialImbalanceVariant
 
 final class RoundSocket(
     remoteSocketApi: lila.socket.RemoteSocket,

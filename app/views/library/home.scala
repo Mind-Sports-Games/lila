@@ -10,7 +10,7 @@ import lila.i18n.{ I18nKeys as trans, VariantKeys }
 import lila.game.MonthlyGameData
 
 import strategygames.variant.Variant
-import strategygames.GameGroup
+import lila.variantCatalog.GameGroup
 
 object home {
 

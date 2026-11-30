@@ -20,6 +20,7 @@ import lila.quote.Quote.quoteWriter
 import lila.socket.Socket.SocketVersion
 import lila.user.{ User, UserRepo }
 import lila.i18n.{ I18nKeys as trans, VariantKeys }
+import lila.variantCatalog.{ perfIcon, playerNames, recalcStartPlayerForStats }
 
 final class SwissJson(
     colls: SwissColls,

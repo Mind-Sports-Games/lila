@@ -22,6 +22,7 @@ import strategygames.variant.Variant
 import lila.common.Json.jodaWrites
 import lila.common.LightUser
 import lila.i18n.VariantKeys
+import lila.variantCatalog.hasAnalysisBoard
 
 final class JsonView(rematches: Rematches) {
 

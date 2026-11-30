@@ -3,7 +3,7 @@ package lila.tournament
 import cats.implicits.*
 import strategygames.format.FEN
 import strategygames.chess.StartingPosition
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, GameGroup, GameLogic, Mode }
+import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, GameLogic, Mode }
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 import play.api.data.*
@@ -17,6 +17,7 @@ import lila.common.LameName
 import lila.hub.LeaderTeam
 import lila.hub.LightTeam.*
 import lila.user.User
+import lila.variantCatalog.{ exoticChessVariant, GameGroup }
 
 final class TournamentForm {
 

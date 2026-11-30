@@ -8,6 +8,7 @@ import lila.api.Context
 import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
 import lila.game.{ Game, Pov }
+import lila.variantCatalog.hasDetachedPocket
 
 object bits {
 
