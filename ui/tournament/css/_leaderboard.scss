@@ -120,6 +120,7 @@ $narrow-user-list-width: 30ch;
 }
 
 .tournament-leaderboards__item h2 {
+  position: relative;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -150,6 +151,22 @@ $narrow-user-list-width: 30ch;
   h2 {
     padding-left: 120px;
   }
+}
+
+// in the header's corner, as on a game picker tile: a long name keeps all its room
+.tournament-leaderboards h2.fav,
+.tournament-shields h2 .fav,
+.medley-shields h2 .fav {
+  &::after {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.4rem;
+    margin: 0;
+  }
+}
+
+.medley-shields h2 .fav::after {
+  font-size: 0.5em;
 }
 
 .shield-trophy,
