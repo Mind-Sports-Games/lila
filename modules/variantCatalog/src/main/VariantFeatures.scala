@@ -35,6 +35,9 @@ object VariantFeatures {
   def playerNames(variant: Variant): Map[Player, String] =
     playerNamesByVariant.getOrElse(variant, GameFamilyFeatures(variant.gameFamily).playerNames)
 
+  def playerColors(variant: Variant): Map[Player, String] =
+    playerColorsByVariant.getOrElse(variant, GameFamilyFeatures(variant.gameFamily).playerColors)
+
   private val byVariant: Map[Variant, VariantFeatures] = Map(
     Variant.Chess(chess.variant.Standard) -> VariantFeatures(
       perfId = 5,
@@ -920,5 +923,9 @@ object VariantFeatures {
 
   private val playerNamesByVariant: Map[Variant, Map[Player, String]] = Map(
     Variant.Draughts(draughts.variant.English) -> Map(P1 -> "Black", P2 -> "White")
+  )
+
+  private val playerColorsByVariant: Map[Variant, Map[Player, String]] = Map(
+    Variant.Draughts(draughts.variant.English) -> Map(P1 -> "black", P2 -> "white")
   )
 }

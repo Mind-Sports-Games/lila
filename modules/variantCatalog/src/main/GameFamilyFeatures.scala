@@ -10,6 +10,7 @@ final case class GameFamilyFeatures(
     boardThemes: List[String],
     boardThemeDefault: String,
     playerNames: Map[Player, String],
+    playerColors: Map[Player, String],
     analysisBoard: Boolean,
     fishnet: Boolean
 )
@@ -100,6 +101,7 @@ object GameFamilyFeatures {
         boardThemes = chessBoardThemes,
         boardThemeDefault = "maple",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = true
       )
@@ -112,6 +114,7 @@ object GameFamilyFeatures {
         boardThemes = coreBoardThemes,
         boardThemeDefault = "blue3",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = false,
         fishnet = false
       )
@@ -124,6 +127,7 @@ object GameFamilyFeatures {
         boardThemes = chessBoardThemes,
         boardThemeDefault = "marble",
         playerNames = Map(P1 -> "Black", P2 -> "White"),
+        playerColors = Map(P1 -> "black", P2 -> "white"),
         analysisBoard = true,
         fishnet = false
       )
@@ -136,6 +140,7 @@ object GameFamilyFeatures {
         boardThemes = List("wood", "clear"),
         boardThemeDefault = "wood",
         playerNames = Map(P1 -> "Sente", P2 -> "Gote"),
+        playerColors = Map(P1 -> "black", P2 -> "white"),
         analysisBoard = true,
         fishnet = true
       )
@@ -148,6 +153,7 @@ object GameFamilyFeatures {
         boardThemes = List("grey", "green"),
         boardThemeDefault = "green",
         playerNames = Map(P1 -> "Red", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = true
       )
@@ -167,6 +173,7 @@ object GameFamilyFeatures {
         boardThemes = List("green", "dark-green", "green-marble", "wood"),
         boardThemeDefault = "green",
         playerNames = Map(P1 -> "Black", P2 -> "White"),
+        playerColors = Map(P1 -> "black", P2 -> "white"),
         analysisBoard = true,
         fishnet = true
       )
@@ -179,6 +186,7 @@ object GameFamilyFeatures {
         boardThemes = coreBoardThemes,
         boardThemeDefault = "leather",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = false
       )
@@ -191,6 +199,7 @@ object GameFamilyFeatures {
         boardThemes = List("light-wood", "dark-wood"),
         boardThemeDefault = "light-wood",
         playerNames = Map(P1 -> "South", P2 -> "North"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = false
       )
@@ -203,6 +212,7 @@ object GameFamilyFeatures {
         boardThemes = List("blue", "wood"),
         boardThemeDefault = "blue",
         playerNames = Map(P1 -> "Bastaushi", P2 -> "Kostaushi"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = false
       )
@@ -215,6 +225,7 @@ object GameFamilyFeatures {
         boardThemes = List("light-wood", "dark-wood", "yellow-wood"),
         boardThemeDefault = "light-wood",
         playerNames = Map(P1 -> "Black", P2 -> "White"),
+        playerColors = Map(P1 -> "black", P2 -> "white"),
         analysisBoard = true,
         fishnet = false
       )
@@ -227,6 +238,7 @@ object GameFamilyFeatures {
         boardThemes = List("classic", "contemporary"),
         boardThemeDefault = "classic",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = false,
         fishnet = false
       )
@@ -239,6 +251,7 @@ object GameFamilyFeatures {
         boardThemes = List("purple-diag", "maple"),
         boardThemeDefault = "purple-diag",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = true
       )
@@ -251,6 +264,7 @@ object GameFamilyFeatures {
         boardThemes = List("classic", "dark", "yellow"),
         boardThemeDefault = "classic",
         playerNames = Map(P1 -> "Black", P2 -> "White"),
+        playerColors = Map(P1 -> "black", P2 -> "white"),
         analysisBoard = true,
         fishnet = false
       )
@@ -263,6 +277,7 @@ object GameFamilyFeatures {
         boardThemes = coreBoardThemes,
         boardThemeDefault = "blue3",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = false,
         fishnet = false
       )
@@ -275,6 +290,7 @@ object GameFamilyFeatures {
         boardThemes = List("wood"),
         boardThemeDefault = "wood",
         playerNames = Map(P1 -> "Player 1", P2 -> "Player 2"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = false
       )
@@ -287,6 +303,7 @@ object GameFamilyFeatures {
         boardThemes = List("wood"),
         boardThemeDefault = "wood",
         playerNames = Map(P1 -> "Player 1", P2 -> "Player 2"),
+        playerColors = Map(P1 -> "black", P2 -> "white"),
         analysisBoard = true,
         fishnet = false
       )
@@ -299,6 +316,7 @@ object GameFamilyFeatures {
         boardThemes = List("marble", "oak", "green", "grey"),
         boardThemeDefault = "marble",
         playerNames = Map(P1 -> "White", P2 -> "Black"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,
         fishnet = false
       )
