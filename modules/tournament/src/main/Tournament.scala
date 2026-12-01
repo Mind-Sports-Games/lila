@@ -150,6 +150,8 @@ case class Tournament(
     medleyVariants
       .map(v => v.take(medleyNumIntervals.getOrElse(medleyVariants.map(_.size).getOrElse(0))))
 
+  def variantsInTournament: List[Variant] = medleyVariantsInTournament.getOrElse(List(variant))
+
   def isRecentlyFinished = isFinished && (nowSeconds - finishesAt.getSeconds) < 30 * 60
 
   def isRecentlyStarted = isStarted && (nowSeconds - startsAt.getSeconds) < 15
@@ -208,7 +210,7 @@ case class Tournament(
         userId = userId,
         tourName = name,
         date = finishesAt,
-        variantKeys = medleyVariantsInTournament.fold(List(variant.key))(_.map(_.key))
+        variantKeys = variantsInTournament.map(_.key)
       )
     }
 

@@ -59,7 +59,7 @@ object bits {
                   td(userIdLink(w.userId.some)),
                   td(
                     a(
-                      cls   := List("color-choice" -> true, "fav" -> w.variantKeys.exists(favs)),
+                      cls   := ("color-choice" -> true) :: favKeysMark(w.variantKeys, favs),
                       title := w.tourName,
                       href  := routes.Tournament.show(w.tourId)
                     )(

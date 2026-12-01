@@ -15,5 +15,10 @@ interface TournamentGames {
   medleyVariantKeys?: string[];
 }
 
+const tournamentGames = (tour: TournamentGames): string[] => tour.medleyVariantKeys || [tour.variant.key];
+
 export const isFavTournament = (tour: TournamentGames, favs: Set<string>): boolean =>
-  (tour.medleyVariantKeys || [tour.variant.key]).some(k => favs.has(k));
+  tournamentGames(tour).some(k => favs.has(k));
+
+export const favTournamentMark = (tour: TournamentGames, favs: Set<string>): Record<string, boolean> =>
+  favMark(tournamentGames(tour), favs);
