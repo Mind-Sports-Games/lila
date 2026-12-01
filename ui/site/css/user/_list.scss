@@ -71,6 +71,20 @@ $user-list-width: 30ch;
         a {
           color: #fff;
         }
+
+        // in the header's corner, as on a game picker tile: a long name keeps all its room
+        &.fav {
+          position: relative;
+
+          &::after {
+            position: absolute;
+            top: 0.2rem;
+            right: 0.25rem;
+            margin: 0;
+            font-size: 0.55em;
+            color: inherit;
+          }
+        }
       }
 
       li {

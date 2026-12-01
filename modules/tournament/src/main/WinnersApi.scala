@@ -14,7 +14,8 @@ case class Winner(
     tourId: String,
     userId: String,
     tourName: String,
-    date: DateTime
+    date: DateTime,
+    variantKeys: List[String]
 )
 
 case class FreqWinners(

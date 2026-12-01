@@ -1,5 +1,5 @@
 import { h, VNode } from 'snabbdom';
-import { isFavTournament } from 'common/favourites';
+import { favTournamentMark } from 'common/favourites';
 
 const scale = 8;
 let now: number, startTime: number, stopTime: number;
@@ -181,7 +181,7 @@ function renderTournament(ctrl: any, tour: any) {
   return h(
     'a.tsht',
     {
-      class: { ...tournamentClass(tour), fav: isFavTournament(tour, ctrl.favs) },
+      class: { ...tournamentClass(tour), ...favTournamentMark(tour, ctrl.favs) },
       attrs: {
         href: '/tournament/' + tour.id,
         style: 'width: ' + width + 'px; left: ' + left + 'px; padding-left: ' + paddingLeft + 'px',

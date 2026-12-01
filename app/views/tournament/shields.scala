@@ -12,7 +12,8 @@ object shields {
 
   private val section = st.section(cls := "tournament-shields__item")
 
-  def apply(history: TournamentShield.History)(implicit ctx: Context) =
+  def apply(history: TournamentShield.History)(implicit ctx: Context) = {
+    val favs = favVariants
     views.html.base.layout(
       title = trans.shieldsTitle.txt(),
       moreCss = frag(cssTag("tournament.leaderboard"), cssTag("slist")),
@@ -52,7 +53,10 @@ object shields {
             TournamentShield.MedleyShield.all.map { medley =>
               section(
                 h2(
-                  a(href := routes.Tournament.medleyShield(medley.key))(
+                  a(
+                    href := routes.Tournament.medleyShield(medley.key),
+                    cls  := favMark(medley.eligibleVariants, favs)
+                  )(
                     span(cls := "medley-shield-trophy")(
                       img(cls := "medley-trophy", src := staticAssetUrl(s"images/trophy/${medley.key}.png"))
                     ),
@@ -68,7 +72,10 @@ object shields {
             history.sorted.map { case (categ, awards) =>
               section(
                 h2(
-                  a(href := routes.Tournament.categShields(categ.key))(
+                  a(
+                    href := routes.Tournament.categShields(categ.key),
+                    cls  := favMark(List(categ.variant), favs)
+                  )(
                     span(cls := "shield-trophy")(categ.iconChar.toString),
                     categ.name
                   )
@@ -85,6 +92,7 @@ object shields {
         )
       )
     }
+  }
 
   def streaks(history: TournamentShield.History, upcoming: List[Tournament])(implicit ctx: Context) = {
     val bounties = history.sorted

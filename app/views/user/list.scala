@@ -1,8 +1,6 @@
 package views.html
 package user
 
-import play.api.i18n.Lang
-
 import lila.api.Context
 import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
@@ -129,9 +127,12 @@ object list {
 */
 
 
-  private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit lang: Lang) =
+  private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit ctx: Context) =
     st.section(cls := "user-top")(
-      h2(cls := "text", dataIcon := perfType.iconChar)(
+      h2(
+        cls      := ("text" -> true) :: favMark(List(PerfType.variantOf(perfType)), favVariants),
+        dataIcon := perfType.iconChar
+      )(
         perfType.trans
           // a(href := routes.User.topNb(200, perfType.key))(perfType.trans)
       ),

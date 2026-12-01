@@ -20,11 +20,14 @@ object leaderboard {
 
   private val section = st.section(cls := "tournament-leaderboards__item")
 
-  private def freqWinners(fws: lila.tournament.FreqWinners, perfIcon: Char, name: String)(implicit
-      lang: Lang
-  ) =
+  private def freqWinners(
+      fws: lila.tournament.FreqWinners,
+      perfIcon: Char,
+      name: String,
+      fav: List[(String, Boolean)]
+  )(implicit lang: Lang) =
     section(
-      h2(cls := "text", dataIcon := perfIcon)(name),
+      h2(cls := ("text" -> true) :: fav, dataIcon := perfIcon)(name),
       ul(
         fws.yearly.map { w =>
           freqWinner(w, "Yearly")
@@ -56,7 +59,8 @@ object leaderboard {
       )
     )
 
-  def apply(winners: lila.tournament.AllWinners)(implicit ctx: Context) =
+  def apply(winners: lila.tournament.AllWinners)(implicit ctx: Context) = {
+    val favs = favVariants
     views.html.base.layout(
       title = "Tournament leaderboard",
       moreCss = cssTag("tournament.leaderboard"),
@@ -102,18 +106,19 @@ object leaderboard {
             freqWinners(winners.rapid, PerfType.orDefaultSpeed("rapid"), "Rapid"),
             marathonWinners,*/
             Variant.all.map { v =>
+              val fav = favMark(List(v), favs)
               v.key match {
                 case "standard" =>
                   winners.variants
                     .get("standard")
                     .map { w =>
-                      freqWinners(w, v.perfIcon, VariantKeys.variantName(v))
+                      freqWinners(w, v.perfIcon, VariantKeys.variantName(v), fav)
                     }
                     .some
                 case _ =>
                   PerfType.byVariant(v).map { pt =>
                     winners.variants.get(pt.key).map { w =>
-                      freqWinners(w, pt.iconChar, VariantKeys.variantName(v))
+                      freqWinners(w, pt.iconChar, VariantKeys.variantName(v), fav)
                     }
                   }
               }
@@ -122,4 +127,5 @@ object leaderboard {
         )
       )
     }
+  }
 }
