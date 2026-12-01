@@ -8,6 +8,7 @@ import strategygames.variant.Variant
 import org.joda.time.format.DateTimeFormat
 
 import lila.common.String.slugify
+import lila.variantCatalog.playerColors
 
 final class SgfDump(
     chapterRepo: ChapterRepo,

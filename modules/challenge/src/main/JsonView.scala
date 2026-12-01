@@ -6,6 +6,7 @@ import play.api.i18n.Lang
 import lila.i18n.I18nKeys as trans
 import lila.socket.Socket.SocketVersion
 import lila.socket.UserLagCache
+import lila.variantCatalog.playerColors
 
 import strategygames.{ GameFamily, P1, P2 }
 

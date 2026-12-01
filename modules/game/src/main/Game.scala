@@ -45,7 +45,7 @@ import org.joda.time.DateTime
 import lila.db.ByteArray
 import lila.rating.PerfType
 import lila.user.User
-import lila.variantCatalog.{ blindModeVariant, hasFishnet, p1IsBetterVariant }
+import lila.variantCatalog.{ blindModeVariant, hasFishnet, p1IsBetterVariant, playerColors }
 import play.api.i18n.Lang
 
 case class Game(

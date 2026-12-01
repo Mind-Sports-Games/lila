@@ -11,6 +11,7 @@ import lila.rating.RatingRange
 import lila.socket.Socket.Sri
 import lila.user.User
 import lila.i18n.VariantKeys
+import lila.variantCatalog.playerColors
 
 // realtime chess, volatile
 case class Hook(

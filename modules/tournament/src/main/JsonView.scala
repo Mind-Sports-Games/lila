@@ -18,7 +18,7 @@ import lila.rating.PerfType
 import lila.socket.Socket.SocketVersion
 import lila.user.{ LightUserApi, User }
 import lila.i18n.{ I18nKeys as trans, VariantKeys }
-import lila.variantCatalog.{ perfIcon, playerNames, recalcStartPlayerForStats }
+import lila.variantCatalog.{ perfIcon, playerColors, playerNames, recalcStartPlayerForStats }
 
 final class JsonView(
     lightUserApi: LightUserApi,

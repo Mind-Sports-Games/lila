@@ -6,9 +6,10 @@ import strategygames.{ GameFamily, Player }
 import strategygames.variant.Variant
 
 extension (variant: Variant) {
-  def perfId: Int                      = VariantFeatures(variant).perfId
-  def perfIcon: Char                   = VariantFeatures(variant).perfIcon
-  def playerNames: Map[Player, String] = VariantFeatures.playerNames(variant)
+  def perfId: Int                       = VariantFeatures(variant).perfId
+  def perfIcon: Char                    = VariantFeatures(variant).perfIcon
+  def playerNames: Map[Player, String]  = VariantFeatures.playerNames(variant)
+  def playerColors: Map[Player, String] = VariantFeatures.playerColors(variant)
 
   def hasAnalysisBoard: Boolean          = VariantFeatures(variant).analysisBoard
   def hasFishnet: Boolean                = VariantFeatures(variant).fishnet
@@ -73,13 +74,14 @@ extension (variant: yonkoma.variant.Variant) {
 }
 
 extension (family: GameFamily) {
-  def name: String                     = GameFamilyFeatures(family).name
-  def displayPiece: String             = GameFamilyFeatures(family).displayPiece
-  def pieceSetThemes: List[String]     = GameFamilyFeatures(family).pieceSetThemes
-  def pieceSetDefault: String          = GameFamilyFeatures(family).pieceSetDefault
-  def boardThemes: List[String]        = GameFamilyFeatures(family).boardThemes
-  def boardThemeDefault: String        = GameFamilyFeatures(family).boardThemeDefault
-  def playerNames: Map[Player, String] = GameFamilyFeatures(family).playerNames
+  def name: String                      = GameFamilyFeatures(family).name
+  def displayPiece: String              = GameFamilyFeatures(family).displayPiece
+  def pieceSetThemes: List[String]      = GameFamilyFeatures(family).pieceSetThemes
+  def pieceSetDefault: String           = GameFamilyFeatures(family).pieceSetDefault
+  def boardThemes: List[String]         = GameFamilyFeatures(family).boardThemes
+  def boardThemeDefault: String         = GameFamilyFeatures(family).boardThemeDefault
+  def playerNames: Map[Player, String]  = GameFamilyFeatures(family).playerNames
+  def playerColors: Map[Player, String] = GameFamilyFeatures(family).playerColors
 
   def hasAnalysisBoard: Boolean = GameFamilyFeatures(family).analysisBoard
   def hasFishnet: Boolean       = GameFamilyFeatures(family).fishnet

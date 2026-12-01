@@ -6,6 +6,7 @@ import strategygames.{ GameFamily, P1, Player as PlayerIndex, Status }
 
 import lila.common.config.BaseUrl
 import lila.common.LightUser
+import lila.variantCatalog.playerColors
 
 final class SgfDump(
     baseUrl: BaseUrl,
