@@ -78,9 +78,10 @@ $user-list-width: 30ch;
 
           &::after {
             position: absolute;
-            top: 0.3rem;
-            right: 0.4rem;
+            top: 0.2rem;
+            right: 0.25rem;
             margin: 0;
+            font-size: 0.55em;
             color: inherit;
           }
         }
