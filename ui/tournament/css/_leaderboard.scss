@@ -138,6 +138,15 @@ $narrow-user-list-width: 30ch;
 .tournament-shields {
   h2 {
     padding-left: 95px;
+
+    // a name too long for its column wraps rather than being cut
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 2.5em;
+      line-height: 1.1;
+      white-space: normal;
+    }
   }
 }
 
