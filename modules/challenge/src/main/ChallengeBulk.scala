@@ -6,7 +6,7 @@ import org.joda.time.DateTime
 import reactivemongo.api.bson.Macros
 import scala.concurrent.duration.*
 
-import strategygames.{ GameLogic, Situation, Speed }
+import strategygames.Situation
 import strategygames.Player.{ P1, P2 }
 
 import lila.common.Bus
@@ -22,7 +22,7 @@ import lila.user.User
 import reactivemongo.api.bson.{ BSONDocumentHandler, BSONHandler }
 import strategygames.chess.variant.Variant
 import strategygames.variant
-import strategygames.ClockConfig
+import lila.clock.{ ClockConfig, ClockSpeed }
 
 final class ChallengeBulkApi(
     colls: ChallengeColls,
@@ -100,7 +100,7 @@ final class ChallengeBulkApi(
   }
 
   private def makePairings(bulk: ScheduledBulk): Funit = {
-    val perfType = PerfType(bulk.variant, Speed(bulk.clock))
+    val perfType = PerfType(bulk.variant, ClockSpeed(bulk.clock))
     Source(bulk.games)
       .mapAsyncUnordered(8) { game =>
         userRepo.pair(game.p1, game.p2) map2 { case (p1, p2) =>
@@ -113,14 +113,14 @@ final class ChallengeBulkApi(
           .make(
             stratGame = strategygames.Game(
               bulk.variant.gameLogic,
-              situation = Situation(bulk.variant.gameLogic, bulk.variant),
-              clock = bulk.clock.toClock.some
+              situation = Situation(bulk.variant.gameLogic, bulk.variant)
             ),
             p1Player = Player.make(P1, p1.some, _(perfType)),
             p2Player = Player.make(P2, p2.some, _(perfType)),
             mode = bulk.mode,
             source = lila.game.Source.Api,
-            pgnImport = None
+            pgnImport = None,
+            clock = bulk.clock.toClock.some
           )
           .withId(id)
           .start

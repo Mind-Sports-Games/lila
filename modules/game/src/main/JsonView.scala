@@ -4,20 +4,8 @@ import play.api.libs.json.*
 
 import strategygames.format.{ FEN, Forsyth }
 import strategygames.opening.FullOpening
-import strategygames.{
-  ByoyomiClock,
-  Clock,
-  ClockBase,
-  Division,
-  GameLogic,
-  P1,
-  P2,
-  Player as PlayerIndex,
-  Pocket,
-  PocketData,
-  Role,
-  Status
-}
+import strategygames.{ Division, GameLogic, P1, P2, Player as PlayerIndex, Pocket, PocketData, Role, Status }
+import lila.clock.{ ByoyomiClock, Clock, ClockBase }
 import strategygames.variant.Variant
 import lila.common.Json.jodaWrites
 import lila.common.LightUser

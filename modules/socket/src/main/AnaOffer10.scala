@@ -3,7 +3,7 @@ package lila.socket
 import cats.data.Validated
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.variant.Variant
-import strategygames.{ Game, GameLogic, MoveMetrics }
+import strategygames.{ Game, GameLogic }
 import play.api.libs.json.JsObject
 
 import lila.tree.Branch
@@ -19,7 +19,7 @@ case class AnaOffer10(
   private lazy val lib = variant.gameLogic
 
   def branch: Validated[String, Branch] =
-    Game(lib, variant.some, fen.some).offer10(MoveMetrics()).map { case (game, offer10) =>
+    Game(lib, variant.some, fen.some).offer10().map { case (game, offer10) =>
       val uci     = offer10.toUci
       val sit     = game.situation
       val movable = sit.playable(false)

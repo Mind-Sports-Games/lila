@@ -2,7 +2,7 @@ package lila.tournament
 
 import strategygames.format.FEN
 import strategygames.variant.Variant
-import strategygames.{ ByoyomiClock, Clock, ClockConfig }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 import org.joda.time.DateTime
 import play.api.i18n.Lang
 

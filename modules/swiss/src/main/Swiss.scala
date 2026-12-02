@@ -4,7 +4,8 @@ import alleycats.Zero
 import lila.base.IntValue
 
 import strategygames.format.FEN
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, Speed }
+import strategygames.GameFamily
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed }
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 import scala.concurrent.duration.*
@@ -73,7 +74,7 @@ case class Swiss(
       nextRoundAt = none
     )
 
-  def speed = Speed(clock)
+  def speed = ClockSpeed(clock)
 
   def perfType: PerfType = PerfType(variant, speed)
 

@@ -235,7 +235,7 @@ final class AssessApi(
 
     val shouldAnalyse: Fu[Option[AutoAnalysis.Reason]] =
       if (!game.analysable) fuccess(none)
-      else if (game.speed >= strategygames.Speed.Blitz && (p1.hasTitle || p2.hasTitle))
+      else if (game.speed >= gamefacts.Speed.Blitz && (p1.hasTitle || p2.hasTitle))
         fuccess(TitledPlayer.some)
       else if (!isEligibleForAssessment) fuccess(none)
       // stop here for long games
@@ -250,7 +250,7 @@ final class AssessApi(
         gameRepo.holdAlert.game(game) map { holdAlerts =>
           if (Player.HoldAlert.suspicious(holdAlerts)) HoldAlert.some
           // don't analyse most of other bullet games
-          else if (game.speed == strategygames.Speed.Bullet && randomPercent(70)) none
+          else if (game.speed == gamefacts.Speed.Bullet && randomPercent(70)) none
           // someone blurs a lot
           else if (game.players exists manyBlurs) Blurs.some
           // the winner shows a great rating progress

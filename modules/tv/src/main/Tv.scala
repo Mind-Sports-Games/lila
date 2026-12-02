@@ -101,7 +101,8 @@ object Tv {
   import strategygames.entropy.variant as EV
   import strategygames.fiveinarow.variant as FIRV
   import strategygames.yonkoma.variant as YV
-  import strategygames.{ GameFamily, Speed as S }
+  import strategygames.GameFamily
+  import gamefacts.{ Speed as S }
   import lila.variantCatalog.perfIcon
 
   case class Champion(user: LightUser, rating: Int, gameId: Game.ID)
@@ -918,7 +919,7 @@ object Tv {
   }
 
   // private def rated(min: Int)                           = (c: Candidate) => c.game.rated && hasMinRating(c.game, min)
-  private def speed(speed: strategygames.Speed)      = (c: Candidate) => c.game.speed == speed
+  private def speed(speed: gamefacts.Speed) = (c: Candidate) => c.game.speed == speed
   private case class VariantFilter(variants: List[Variant]) extends (Candidate => Boolean) {
     def apply(c: Candidate) = variants.contains(c.game.variant)
   }

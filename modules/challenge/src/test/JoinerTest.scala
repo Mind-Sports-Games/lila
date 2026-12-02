@@ -2,7 +2,8 @@ package lila.challenge
 
 import strategygames.variant.Variant
 import strategygames.format.FEN
-import strategygames.{ Clock, GameLogic, Mode }
+import strategygames.{ GameLogic, Mode }
+import lila.clock.Clock
 import strategygames.chess.variant.{ FromPosition, Standard }
 
 class JoinerTest extends munit.FunSuite {

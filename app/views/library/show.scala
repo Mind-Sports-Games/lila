@@ -4,7 +4,7 @@ import play.api.i18n.Lang
 import play.api.libs.json.Json
 
 import strategygames.variant.Variant
-import strategygames.Speed
+import gamefacts.Speed
 
 import lila.api.Context
 import lila.app.templating.Environment.*

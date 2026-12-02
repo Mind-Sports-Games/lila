@@ -3,7 +3,7 @@ package lila.setup
 import strategygames.format.FEN
 import strategygames.{ GameFamily, GameLogic }
 import strategygames.variant.Variant
-import strategygames.Centis
+import lila.clock.Centis
 import play.api.data.*
 import play.api.data.Forms.*
 
@@ -123,7 +123,7 @@ object SetupForm {
       mapping(
         "limit"     -> number.verifying(ApiConfig.clockLimitSeconds.contains),
         "increment" -> increment
-      )(strategygames.Clock.Config.apply)(unapply)
+      )(lila.clock.Clock.Config.apply)(unapply)
         .verifying("Invalid clock", c => c.estimateTotalTime > Centis(0))
 
     lazy val fischerClock = "clock" -> optional(fischerClockMapping)
@@ -132,7 +132,7 @@ object SetupForm {
       mapping(
         "limit" -> number.verifying(ApiConfig.clockLimitSeconds.contains),
         "delay" -> increment
-      )(strategygames.Clock.BronsteinConfig.apply)(unapply)
+      )(lila.clock.Clock.BronsteinConfig.apply)(unapply)
         .verifying("Invalid clock", c => c.estimateTotalTime > Centis(0))
     lazy val bronsteinDelayClock = "clock" -> optional(bronsteinDelayClockMapping)
 
@@ -140,7 +140,7 @@ object SetupForm {
       mapping(
         "limit" -> number.verifying(ApiConfig.clockLimitSeconds.contains),
         "delay" -> increment
-      )(strategygames.Clock.SimpleDelayConfig.apply)(unapply)
+      )(lila.clock.Clock.SimpleDelayConfig.apply)(unapply)
         .verifying("Invalid clock", c => c.estimateTotalTime > Centis(0))
     lazy val simpleDelayClock = "clock" -> optional(simpleDelayMapping)
 
@@ -150,7 +150,7 @@ object SetupForm {
         "increment" -> increment,
         "byoyomi"   -> byoyomi,
         "periods"   -> periods
-      )(strategygames.ByoyomiClock.Config.apply)(unapply)
+      )(lila.clock.ByoyomiClock.Config.apply)(unapply)
         .verifying("Invalid clock", c => c.estimateTotalTime > Centis(0))
     lazy val byoyomiClock = "clock" -> optional(byoyomiClockMapping)
 

@@ -1,6 +1,6 @@
 package lila.swiss
 
-import strategygames.{ ByoyomiClock, Clock, ClockConfig }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 import strategygames.format.FEN
 import strategygames.variant.Variant
 import strategygames.{ GameFamily, GameLogic }
@@ -432,8 +432,8 @@ object SwissForm {
     def realRoundInterval = {
       (roundInterval | Swiss.RoundInterval.auto) match {
         case Swiss.RoundInterval.auto =>
-          import strategygames.Speed.*
-          strategygames.Speed(clock) match {
+          import gamefacts.Speed.*
+          lila.clock.ClockSpeed(clock) match {
             case UltraBullet                               => 5
             case Bullet                                    => 10
             case Blitz if clock.estimateTotalSeconds < 300 => 20

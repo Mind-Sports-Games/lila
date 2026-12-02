@@ -7,11 +7,7 @@ import strategygames.chess.format.Uci as ChessUci
 import strategygames.{
   Action,
   ActionStrs,
-  ByoyomiClock,
-  Centis,
-  Clock,
-  ClockBase,
-  ClockConfig,
+  Board,
   CubeAction,
   DiceRoll,
   DrawCounter,
@@ -32,13 +28,14 @@ import strategygames.{
   Score,
   SelectSquares,
   Situation,
-  Speed,
   Status,
   Offer10,
   Swap,
   Swap2,
   Undo
 }
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase, ClockConfig, ClockSpeed, MoveMetrics }
+import gamefacts.Speed
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 
@@ -53,6 +50,7 @@ case class Game(
     p1Player: Player,
     p2Player: Player,
     stratGame: StratGame,
+    clock: Option[ClockBase] = None,
     loadClockHistory: ClockBase => Option[ClockHistory] = Game.someEmptyClockHistory,
     status: Status,
     daysPerTurn: Option[Int],
@@ -65,7 +63,7 @@ case class Game(
     metadata: Metadata
 ) {
 
-  lazy val clockHistory = stratGame.clock.flatMap(loadClockHistory)
+  lazy val clockHistory = clock.flatMap(loadClockHistory)
 
   def situation    = stratGame.situation
   def board        = stratGame.situation.board
@@ -79,7 +77,6 @@ case class Game(
   }
   def turnCount    = stratGame.turnCount
   def plies        = stratGame.plies
-  def clock        = stratGame.clock
   def actionStrs   = stratGame.actionStrs
 
   def grandAbaloneTurns: ActionStrs = {
@@ -246,7 +243,7 @@ case class Game(
         // from the stored clock state. For ongoing games, the clock is still running so
         // remainingTime() includes in-flight elapsed — we must not use it.
         case dch: DelayClockHistory if finished =>
-          stratGame.clock.fold(result) { clk =>
+          clock.fold(result) { clk =>
             // remainingTime is the internal remaining (SimpleDelay includes the delay credit);
             // strip the same offset bothClockStates applies so the override stays on the
             // displayed scale.
@@ -306,9 +303,22 @@ case class Game(
     }
   }
 
-  // apply an action
+  // apply an action, stepping the clock with the metrics the action arrived with
   def update(
       game: StratGame, // new sg game position
+      action: Action,
+      blur: Boolean = false,
+      metrics: MoveMetrics = MoveMetrics()
+  ): Progress = updateWith(game, clockAfter(game, action, metrics), action, blur)
+
+  // The clock once `action` has taken this game to `after`.
+  def clockAfter(after: StratGame, action: Action, metrics: MoveMetrics): Option[ClockBase] =
+    clock.map(Game.clockAfter(_, stratGame, action, after, metrics))
+
+  // apply an action whose clock has already been stepped
+  def updateWith(
+      game: StratGame,
+      newClock: Option[ClockBase],
       action: Action,
       blur: Boolean = false
   ): Progress = {
@@ -329,7 +339,7 @@ case class Game(
     // This must be computed eagerly
     // because it depends on the current time
     val newClockHistory = for {
-      clk <- game.clock
+      clk <- newClock
       ch  <- clockHistory
     } yield ch.record(turnPlayerIndex, clk, stratGame.fullTurnCount)
 
@@ -344,7 +354,8 @@ case class Game(
       p1Player = copyPlayer(p1Player),
       p2Player = copyPlayer(p2Player),
       stratGame = game,
-      binaryPlyTimes = (!isPgnImport && stratGame.clock.isEmpty).option {
+      clock = newClock,
+      binaryPlyTimes = (!isPgnImport && clock.isEmpty).option {
         BinaryFormat.plyTime.write {
           binaryPlyTimes.so { t =>
             BinaryFormat.plyTime.read(t, playedPlies)
@@ -374,7 +385,7 @@ case class Game(
       p2OffersSelectSquares = p2Player.isOfferingSelectSquares
     )
 
-    val clockEvent = updated.stratGame.clock map Event.Clock.apply orElse {
+    val clockEvent = updated.clock map Event.Clock.apply orElse {
       updated.playableCorrespondenceClock map Event.CorrespondenceClock.apply
     }
 
@@ -550,7 +561,7 @@ case class Game(
   def playableCorrespondenceClock: Option[CorrespondenceClock] =
     playable so correspondenceClock
 
-  def speed = Speed(stratGame.clock.map(_.config))
+  def speed = ClockSpeed(clock.map(_.config))
 
   def perfKey  = PerfPicker.key(this)
   def perfType = PerfType(perfKey)
@@ -695,7 +706,7 @@ case class Game(
 
   def acceptSelectSquares(playerIndex: PlayerIndex) =
     copy(
-      stratGame = stratGame.copy(clock = clock.map(_.start)),
+      clock = clock.map(_.start),
       updatedAt = DateTime.now,
       metadata = metadata.copy(
         deadStoneOfferState = metadata.deadStoneOfferState match {
@@ -712,7 +723,7 @@ case class Game(
 
   def declineSelectSquares(playerIndex: PlayerIndex) =
     copy(
-      stratGame = stratGame.copy(clock = clock.map(_.start)),
+      clock = clock.map(_.start),
       updatedAt = DateTime.now,
       metadata = metadata.copy(
         selectedSquares = None,
@@ -786,7 +797,7 @@ case class Game(
       Progress(
         this,
         copy(
-          stratGame = stratGame.copy(clock = Some(newClock)),
+          clock = Some(newClock),
           loadClockHistory = _ =>
             clockHistory.map(history => {
               if (history(playerIndex).isEmpty) history
@@ -814,7 +825,7 @@ case class Game(
         status = status,
         p1Player = p1Player.finish(winner contains P1),
         p2Player = p2Player.finish(winner contains P2),
-        stratGame = stratGame.copy(clock = newClock),
+        clock = newClock,
         loadClockHistory = clk =>
           clockHistory map { history =>
             // If not already finished, we're ending due to an event
@@ -944,7 +955,7 @@ case class Game(
 
   def isClockRunning = clock so (_.isRunning)
 
-  def withClock(c: ClockBase) = Progress(this, copy(stratGame = stratGame.copy(clock = Some(c))))
+  def withClock(c: ClockBase) = Progress(this, copy(clock = Some(c)))
 
   def correspondenceGiveTime = Progress(this, copy(updatedAt = DateTime.now))
 
@@ -1244,7 +1255,7 @@ object Game {
     }
 
   def isBoardCompatible(clock: ClockConfig): Boolean =
-    Speed(clock) >= Speed.Rapid
+    ClockSpeed(clock) >= Speed.Rapid
 
   def isBotCompatible(game: Game): Boolean = {
     game.hasAi || game.fromFriend || game.fromApi || game.hasPSBot
@@ -1280,7 +1291,8 @@ object Game {
       daysPerTurn: Option[Int] = None,
       drawLimit: Option[Int] = None,
       multiMatch: Option[String] = None,
-      backgammonPoints: Option[Int] = None
+      backgammonPoints: Option[Int] = None,
+      clock: Option[ClockBase] = None
   ): NewGame = {
     val createdAt = DateTime.now
     NewGame(
@@ -1289,6 +1301,7 @@ object Game {
         p1Player = p1Player,
         p2Player = p2Player,
         stratGame = stratGame,
+        clock = clock,
         status = Status.Created,
         daysPerTurn = daysPerTurn,
         mode = mode,
@@ -1304,6 +1317,48 @@ object Game {
       ).withMultiPointState(MultiPointState(backgammonPoints))
     )
   }
+
+  // The clock once `action` has taken `before` to `after`. Each rule here reproduces how the
+  // game logics stepped their own clock before the clocks moved out of strategygames.
+  def clockAfter(
+      clock: ClockBase,
+      before: StratGame,
+      action: Action,
+      after: StratGame,
+      metrics: MoveMetrics
+  ): ClockBase = {
+    val isDraughts = before.situation.board.variant.gameLogic == GameLogic.Draughts()
+    val switch     = action match {
+      case _: Undo => false
+      case _       => before.situation.player != after.situation.player
+    }
+    val gameActive   = after.situation.status.isEmpty
+    val roundChanged = round(before) != round(after)
+    after.situation match {
+      case Situation.Draughts(s) if s.ghosts != 0 => clock
+      case _                                      =>
+        val stepped    = clock.step(if isDraughts then MoveMetrics() else metrics, gameActive, switch)
+        val secondTurn = before.turnCount - before.startedAtTurn == 1
+        val started    =
+          if pausesForDeadStones(action, after) then stepped.pause
+          else if secondTurn && (switch || isDraughts) then stepped.start
+          else stepped
+        if roundChanged && gameActive then started.resetToStart(after.situation.player).start
+        else started
+    }
+  }
+
+  private def round(game: StratGame): Int =
+    game.situation.board match {
+      case Board.Entropy(board) => board.round
+      case _                    => 0
+    }
+
+  private def pausesForDeadStones(action: Action, after: StratGame) =
+    (action, after.situation) match {
+      case (_: Pass, Situation.Go(s)) => s.canSelectSquares
+      case _                          => false
+    }
 
   def metadata(source: Source) =
     Metadata(

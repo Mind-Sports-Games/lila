@@ -10,7 +10,8 @@ import lila.db.dsl.*
 import lila.db.paginator.Adapter
 import lila.user.User
 
-import strategygames.{ Clock, GameLogic, Mode }
+import strategygames.{ GameLogic, Mode }
+import lila.clock.Clock
 import strategygames.variant.Variant
 
 final class CrudApi(tournamentRepo: TournamentRepo) {

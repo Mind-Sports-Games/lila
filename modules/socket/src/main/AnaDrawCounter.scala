@@ -3,7 +3,7 @@ package lila.socket
 import cats.data.Validated
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.variant.Variant
-import strategygames.{ Game, GameLogic, MoveMetrics, Role }
+import strategygames.{ Game, GameLogic, Role }
 import play.api.libs.json.JsObject
 
 import lila.tree.Branch
@@ -21,7 +21,7 @@ case class AnaDrawCounter(
   private lazy val lib = variant.gameLogic
 
   def branch: Validated[String, Branch] =
-    Game(lib, variant.some, fen.some).drawCounter(role, MoveMetrics()).andThen { case (game, drawCounter) =>
+    Game(lib, variant.some, fen.some).drawCounter(role).andThen { case (game, drawCounter) =>
       game.actionStrs.flatten.lastOption toValid "Drew but no last action!" map { lastAction =>
         val uci     = Uci(lib, drawCounter)
         val sit     = game.situation

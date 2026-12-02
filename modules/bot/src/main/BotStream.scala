@@ -1,7 +1,7 @@
 package lila.bot
 
 import org.joda.time.DateTime
-import strategygames.ClockConfig
+import lila.clock.ClockConfig
 import strategygames.variant.Variant
 
 import lila.common.LightUser

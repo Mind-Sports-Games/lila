@@ -3,7 +3,7 @@ package lila.common
 import play.api.data.*
 import play.api.data.Forms.*
 
-import strategygames.{ ByoyomiClock, Clock as StratClock, ClockConfig }
+import lila.clock.{ ByoyomiClock, Clock as StratClock, ClockConfig }
 import lila.common.Form.*
 
 // Some helpers for dealing with clocks

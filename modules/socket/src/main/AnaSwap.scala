@@ -3,7 +3,7 @@ package lila.socket
 import cats.data.Validated
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.variant.Variant
-import strategygames.{ Game, GameLogic, MoveMetrics }
+import strategygames.{ Game, GameLogic }
 import play.api.libs.json.JsObject
 
 import lila.tree.Branch
@@ -20,8 +20,8 @@ case class AnaSwap(
   private lazy val lib = variant.gameLogic
 
   private def play(game: Game): Validated[String, (Game, Uci)] =
-    if (swap2) game.swap2(MoveMetrics()).map { case (g, s) => (g, s.toUci) }
-    else game.swap(MoveMetrics()).map { case (g, s) => (g, s.toUci) }
+    if (swap2) game.swap2().map { case (g, s) => (g, s.toUci) }
+    else game.swap().map { case (g, s) => (g, s.toUci) }
 
   def branch: Validated[String, Branch] =
     play(Game(lib, variant.some, fen.some)).map { case (game, uci) =>

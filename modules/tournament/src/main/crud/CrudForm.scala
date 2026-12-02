@@ -7,7 +7,8 @@ import play.api.data.Forms.*
 
 import strategygames.variant.Variant
 import strategygames.format.FEN
-import strategygames.{ Clock, ClockConfig, GameFamily, GameLogic }
+import strategygames.{ GameFamily, GameLogic }
+import lila.clock.{ Clock, ClockConfig }
 
 import lila.common.Form.*
 import lila.common.Clock.*

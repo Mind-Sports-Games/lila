@@ -1,6 +1,7 @@
 package lila.simul
 
-import strategygames.{ Player as PlayerIndex, Speed }
+import strategygames.{ Player as PlayerIndex }
+import lila.clock.ClockSpeed
 import strategygames.format.FEN
 import strategygames.variant.Variant
 import org.joda.time.DateTime
@@ -113,7 +114,7 @@ case class Simul(
   def perfTypes: List[lila.rating.PerfType] =
     variants.flatMap { variant =>
       lila.game.PerfPicker.perfType(
-        speed = Speed(clock.config.some),
+        speed = ClockSpeed(clock.config.some),
         variant = variant,
         daysPerTurn = none
       )
@@ -168,7 +169,7 @@ object Simul {
       hostRating = host.perfs.bestRatingIn {
         variants.flatMap { variant =>
           lila.game.PerfPicker.perfType(
-            speed = Speed(clock.config.some),
+            speed = ClockSpeed(clock.config.some),
             variant = variant,
             daysPerTurn = none
           )

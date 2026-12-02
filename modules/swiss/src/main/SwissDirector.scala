@@ -1,6 +1,7 @@
 package lila.swiss
 
-import strategygames.{ Centis, GameFamily, GameLogic, P1, P2, Player as PlayerIndex, Status }
+import strategygames.{ GameFamily, GameLogic, P1, P2, Player as PlayerIndex, Status }
+import lila.clock.Centis
 import strategygames.variant.Variant
 import strategygames.format.FEN
 import org.joda.time.DateTime
@@ -191,7 +192,6 @@ final private class SwissDirector(
         ) pipe { g =>
           val turns = g.player.fold(0, 1)
           g.copy(
-            clock = makeClock(swiss, prevGame),
             // Its ok to set all of these to turns - we're just saying we're starting at a non standard
             // place (if 1) and its all normal if 0. We don't necessarily know about how many turns/plies
             // made up the history of a position but it doesnt really matter
@@ -233,7 +233,8 @@ final private class SwissDirector(
             s"${pairing.multiMatchGameIds.fold(1)(ids => ids.size + 1)}:${pairing.id}".some // link to first mm game
           else if (swiss.settings.nbGamesPerRound > 1 || swiss.settings.backgammonPoints.getOrElse(1) > 1)
             s"1:${pairing.id}".some
-          else none
+          else none,
+        clock = makeClock(swiss, prevGame)
       )
       .withId(
         if (prevGame.nonEmpty) pairing.multiMatchGameIds.fold(pairing.gameId)(l => l.last) else pairing.id

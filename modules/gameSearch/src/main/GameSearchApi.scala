@@ -2,7 +2,7 @@ package lila.gameSearch
 
 import play.api.libs.json.*
 
-import strategygames.{ ByoyomiClock, Clock }
+import lila.clock.{ ByoyomiClock, Clock }
 
 import lila.game.{ Game, GameRepo }
 import lila.search.*

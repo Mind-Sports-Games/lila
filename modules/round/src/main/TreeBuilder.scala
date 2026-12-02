@@ -1,6 +1,7 @@
 package lila.round
 
-import strategygames.{ Centis, Game, Player as PlayerIndex, Replay, Situation }
+import strategygames.{ Game, Player as PlayerIndex, Replay, Situation }
+import lila.clock.Centis
 import strategygames.format.pgn.Glyphs
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.opening.{ FullOpening, FullOpeningDB }

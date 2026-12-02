@@ -1,6 +1,8 @@
 package lila.rating
 
-import strategygames.{ Centis, GameFamily, GameLogic, Speed }
+import strategygames.{ GameFamily, GameLogic }
+import lila.clock.Centis
+import gamefacts.Speed
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 
@@ -192,7 +194,7 @@ object PerfType {
 
   def totalTimeRoughEstimation(pt: PerfType): Centis =
     pt.category match {
-      case Left(Left(s)) => s.totalTimeRoughEstimation
+      case Left(Left(s)) => Centis(s.totalTimeRoughEstimationCentis)
       case _             => Centis(7 * 60 * 100)
     }
 

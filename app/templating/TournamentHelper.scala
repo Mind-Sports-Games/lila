@@ -6,7 +6,7 @@ import play.api.libs.json.Json
 
 import lila.app.ui.ScalatagsTemplate.*
 import lila.rating.PerfType
-import strategygames.Speed
+import gamefacts.Speed
 import lila.tournament.{ Schedule, Tournament }
 import lila.user.User
 import lila.variantCatalog.perfIcon
