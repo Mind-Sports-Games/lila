@@ -8,7 +8,6 @@ import strategygames.variant.Variant
 import org.joda.time.format.DateTimeFormat
 
 import lila.common.String.slugify
-import lila.variantCatalog.playerColors
 
 final class SgfDump(
     chapterRepo: ChapterRepo,
@@ -152,7 +151,7 @@ object SgfDump {
   // the variant assigns colours. An absent name is dropped: a chapter made from a FEN or
   // a blank board has no players, and gnubg tolerates their absence.
   def playerTags(variant: Variant, p1: Option[String], p2: Option[String]): List[Tag] = {
-    val isP1Black = variant.gameFamily.playerColors.get(P1) == Some("black")
+    val isP1Black = variant.gameFamily.playerSgfChars(P1) == 'B'
     List(
       (if (isP1Black) p1 else p2).map(name => Tag(_.PB, name)),
       (if (isP1Black) p2 else p1).map(name => Tag(_.PW, name))

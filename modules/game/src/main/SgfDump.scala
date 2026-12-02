@@ -6,7 +6,6 @@ import strategygames.{ GameFamily, P1, Player as PlayerIndex, Status }
 
 import lila.common.config.BaseUrl
 import lila.common.LightUser
-import lila.variantCatalog.playerColors
 
 final class SgfDump(
     baseUrl: BaseUrl,
@@ -69,7 +68,7 @@ final class SgfDump(
       @annotation.nowarn("msg=unused") _withProfileName: Boolean = false,
       withRatings: Boolean = true
   ): Fu[Tags] = {
-    val isP1Black    = game.variant.gameFamily.playerColors.get(P1) == Some("black")
+    val isP1Black    = game.variant.gameFamily.playerSgfChars(P1) == 'B'
     val isGo         = game.variant.gameFamily == GameFamily.Go()
     val isBackgammon = game.variant.gameFamily == GameFamily.Backgammon()
     gameLightUsers(game) map { case (p1, p2) =>
