@@ -15,8 +15,8 @@ importers:
         specifier: github:Mind-Sports-Games/chessground#v7.11.1-pstrat3.43
         version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6
       stratops:
-        specifier: github:Mind-Sports-Games/stratops#v0.8.1-pstrat5.36
-        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/f4986f7f957d9e1d3e2db05a29ace42eb1fce9cc
+        specifier: github:Mind-Sports-Games/stratops#pla-1777-assess-dependabot-vulnerabilities-github
+        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/dd8d4b4614f758fe944cfd2126b93d33be4f74bd
       xml2js:
         specifier: ^0.6.2
         version: 0.6.2
@@ -47,7 +47,7 @@ importers:
         version: 7.1.0
       prettier:
         specifier: ^3.9.6
-        version: 3.10.1
+        version: 3.10.2
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -601,8 +601,8 @@ importers:
 
 packages:
 
-  '@babel/runtime@7.29.16':
-    resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
+  '@babel/runtime@7.29.17':
+    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
   '@badrap/result@0.2.13':
@@ -1041,8 +1041,8 @@ packages:
   flatpickr@4.6.13:
     resolution: {integrity: sha512-97PMG/aywoYpB4IvbvUJi0RQi8vearvU0oov1WW3k0WZPBMrTQVqekSX5CjSG/M4Q3i6A/0FKXC7RyAoAUUSPw==}
 
-  flatted@3.5.0:
-    resolution: {integrity: sha512-H1rcmGe7Uf0PeYcuqKoc+/0+b1QX5QEya1kPyJhx4JnZcQateq0R0MGBi6aHSPuptJ/EtnnP94/saw0M3pOJTw==}
+  flatted@3.5.1:
+    resolution: {integrity: sha512-qzp88St5qssOkS6hnWEvsFqE6SGoQtamMc6ghNo2s2idGn3rvHl/mdmLKQr5egZeVcqHfVCXtPoY+DP0flzPTg==}
 
   fs.realpath@1.0.0:
     resolution: {integrity: sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==}
@@ -1332,8 +1332,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -1432,9 +1432,9 @@ packages:
     resolution: {integrity: sha512-wHMNIOjkm/YNE5EM3RCbr/+DVgPg6AqQAX1eOxO46zYNvCXjKP5Y865tqQj3EXnaMBjkxmQA5jFuDpDK/dbfiA==}
     engines: {node: '>=8.3.0'}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/f4986f7f957d9e1d3e2db05a29ace42eb1fce9cc:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/f4986f7f957d9e1d3e2db05a29ace42eb1fce9cc}
-    version: 0.8.1-pstrat5.36
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/dd8d4b4614f758fe944cfd2126b93d33be4f74bd:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/dd8d4b4614f758fe944cfd2126b93d33be4f74bd}
+    version: 0.8.1-pstrat5.37
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
   string-argv@0.3.2:
@@ -1553,7 +1553,7 @@ packages:
 
 snapshots:
 
-  '@babel/runtime@7.29.16': {}
+  '@babel/runtime@7.29.17': {}
 
   '@badrap/result@0.2.13': {}
 
@@ -1863,7 +1863,7 @@ snapshots:
 
   date-fns@2.30.0:
     dependencies:
-      '@babel/runtime': 7.29.16
+      '@babel/runtime': 7.29.17
 
   dayjs@1.11.23: {}
 
@@ -2010,13 +2010,13 @@ snapshots:
 
   flat-cache@3.2.0:
     dependencies:
-      flatted: 3.5.0
+      flatted: 3.5.1
       keyv: 4.5.4
       rimraf: 3.0.2
 
   flatpickr@4.6.13: {}
 
-  flatted@3.5.0: {}
+  flatted@3.5.1: {}
 
   fs.realpath@1.0.0: {}
 
@@ -2283,7 +2283,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   prop-types@15.8.1:
     dependencies:
@@ -2359,7 +2359,7 @@ snapshots:
 
   snabbdom@3.5.1: {}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/f4986f7f957d9e1d3e2db05a29ace42eb1fce9cc:
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/dd8d4b4614f758fe944cfd2126b93d33be4f74bd:
     dependencies:
       '@badrap/result': 0.2.13
 
