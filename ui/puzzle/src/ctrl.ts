@@ -10,20 +10,22 @@ import throttle from 'common/throttle';
 import { Api as CgApi } from 'chessground/api';
 import { build as treeBuild, ops as treeOps, path as treePath, TreeWrapper } from 'tree';
 import { Position } from 'stratops/chess';
-import { chessgroundDests, scalachessCharPair } from 'stratops/compat';
+import { chessgroundDests, chessgroundMove, scalachessCharPair } from 'stratops/compat';
 import * as cg from 'chessground/types';
 import { Config as CgConfig } from 'chessground/config';
+import { cancelDropMode } from 'chessground/drop';
 import { ctrl as cevalCtrl, CevalCtrl } from 'ceval';
 import { allowedForVariant as allowClientEvalForVariant } from 'ceval/src/util';
 import { defer } from 'common/defer';
 import { defined, prop, Prop } from 'common';
 import { makeSanAndPlay } from 'stratops/san';
-import { parseFen, makeFen } from 'stratops/fen';
+import { parseFen } from 'stratops/fen';
 import { parseSquare, parseUci, makeSquare, makeUci } from 'stratops/util';
 import { variantClassFromKey, variantKeyToRules } from 'stratops/variants/util';
 import { actionStrsToTree, mergeSolution } from './moveTree';
 import { Redraw, Vm, Controller, PuzzleOpts, PuzzleData, PuzzleResult, MoveTest, ThemeKey } from './interfaces';
 import { Role, Move, Outcome, Rules } from 'stratops/types';
+import { Material } from 'stratops/setup';
 import { storedProp } from 'common/storage';
 
 export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
@@ -121,9 +123,13 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     return variantClassFromKey(vm.variant.key).fromSetup(setup).unwrap();
   }
 
+  function turnPlayerIndex(): PlayerIndex {
+    return vm.node.ply % 2 === 0 ? 'p1' : 'p2';
+  }
+
   function makeCgOpts(): CgConfig {
     const node = vm.node;
-    const playerIndex: PlayerIndex = node.ply % 2 === 0 ? 'p1' : 'p2'; //node.playerIndex;
+    const playerIndex = turnPlayerIndex();
     const dests = chessgroundDests(rules)(position());
     const nextNode = vm.node.children[0];
     const canMove = vm.mode === 'view' || (playerIndex === vm.pov && (!nextNode || nextNode.puzzle == 'fail'));
@@ -170,6 +176,18 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     if (!promotion.start(orig, dest, playUserMove)) playUserMove(orig, dest);
   }
 
+  function userDrop(piece: cg.Piece, dest: Key): void {
+    withGround(g => cancelDropMode(g.state));
+    const drop: Move = { role: piece.role as Role, to: parseSquare(rules)(dest)! };
+    if (position().isLegal(drop)) {
+      vm.justPlayed = dest;
+      sendMove(drop);
+    } else {
+      jump(vm.path);
+      redraw();
+    }
+  }
+
   function playUci(uci: Uci): void {
     sendMove(parseUci(rules)(uci)!);
   }
@@ -196,7 +214,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
         turnCount: 2 * (pos.fullmoves - 1) + (pos.turn == 'p1' ? 0 : 1), //TODO fix for multiaction
         playedPlayerIndex: pos.turn === 'p1' ? 'p2' : 'p1', //TODO fix for multiaction
         playerIndex: pos.turn,
-        fen: makeFen(rules)(pos.toSetup()),
+        fen: variantClassFromKey(vm.variant.key).toFen(pos.toSetup()),
         id: scalachessCharPair(rules)(move),
         uci: makeUci(rules)(move),
         san,
@@ -207,9 +225,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     );
   }
 
-  function uciToLastMove(uci: string | undefined): [Key, Key] | undefined {
-    // assuming standard chess
-    return defined(uci) ? [uci.substr(0, 2) as Key, uci.substr(2, 2) as Key] : undefined;
+  function uciToLastMove(uci: string | undefined): Key[] | undefined {
+    const move = defined(uci) ? parseUci(rules)(uci) : undefined;
+    return move && (chessgroundMove(rules)(move) as Key[]);
   }
 
   function addNode(node: Tree.Node, path: Tree.Path): void {
@@ -355,6 +373,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           vm: vm,
           ceval: ceval,
           ground: g,
+          turn: turnPlayerIndex(),
           threatMode: threatMode(),
           nextNodeBest: nextNodeBest(),
         }),
@@ -555,6 +574,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     },
     nextNodeBest,
     userMove,
+    userDrop,
+    pockets: (): Material | undefined => position().pockets,
+    turnPlayerIndex,
     playUci,
     showEvalGauge() {
       return vm.showComputer() && ceval.enabled();
