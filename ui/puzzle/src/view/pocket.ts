@@ -21,7 +21,7 @@ export default function renderPockets(ctrl: Controller): VNode[] {
       bottomPlayerIndex: bottom,
       count: role => pockets[playerIndex][role as Role] || 0,
       selectedRole: dropmode?.active && dropmode.piece?.playerIndex === playerIndex ? dropmode.piece.role : undefined,
-      usable: playerIndex === bottom && playerIndex === turn,
+      usable: playerIndex === turn && (playerIndex === bottom || ctrl.vm.mode === 'view'),
       hook: onInsert(el => {
         ['mousedown', 'touchmove'].forEach(name =>
           el.addEventListener(name, e => drag(ctrl, playerIndex, e as cg.MouchEvent)),

@@ -17,9 +17,9 @@ export function drag(ctrl: Controller, playerIndex: PlayerIndex, e: cg.MouchEven
   const role = pocketRole(ctrl, playerIndex, e),
     ground = ctrl.ground();
   if (!role || !ground) return;
-  e.stopPropagation();
   e.preventDefault();
   if (ground.state.draggable.current?.newPiece) return;
+  e.stopPropagation();
   ground.selectSquare(null);
   const dropmode = ground.state.dropmode;
   if (!dropmode.active || dropmode.piece?.role !== role) {
@@ -46,5 +46,6 @@ export function selectToDrop(ctrl: Controller, playerIndex: PlayerIndex, e: cg.M
   if (dropmode.active && dropmode.piece?.role === role && dropmode.piece?.playerIndex === playerIndex)
     cancelDropMode(ground.state);
   else setDropMode(ground.state, { playerIndex, role });
+  ground.state.dom.redraw();
   ctrl.redraw();
 }

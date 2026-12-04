@@ -26,6 +26,8 @@ import { actionStrsToTree, mergeSolution } from './moveTree';
 import { Redraw, Vm, Controller, PuzzleOpts, PuzzleData, PuzzleResult, MoveTest, ThemeKey } from './interfaces';
 import { Role, Move, Outcome, Rules } from 'stratops/types';
 import { Material } from 'stratops/setup';
+import { SquareSet } from 'stratops/squareSet';
+import { pocket as stratPocket } from 'stratutils';
 import { storedProp } from 'common/storage';
 
 export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
@@ -127,10 +129,27 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     return vm.node.ply % 2 === 0 ? 'p1' : 'p2';
   }
 
+  function chessgroundDropDests(pos: Position): cg.DropDests {
+    const dropDests: cg.DropDests = new Map();
+    const pocket = pos.pockets?.[pos.turn];
+    if (!pocket) return dropDests;
+    const squares = pos.dropDests();
+    for (const role of stratPocket.pocketRoles(vm.variant.key)) {
+      if (!pocket[role as Role]) continue;
+      const roleSquares = role === 'p-piece' ? squares.diff64(SquareSet.backranks64()) : squares;
+      dropDests.set(
+        role,
+        [...roleSquares].map(sq => makeSquare(rules)(sq) as Key),
+      );
+    }
+    return dropDests;
+  }
+
   function makeCgOpts(): CgConfig {
     const node = vm.node;
     const playerIndex = turnPlayerIndex();
-    const dests = chessgroundDests(rules)(position());
+    const pos = position();
+    const dests = chessgroundDests(rules)(pos);
     const nextNode = vm.node.children[0];
     const canMove = vm.mode === 'view' || (playerIndex === vm.pov && (!nextNode || nextNode.puzzle == 'fail'));
     const movable = canMove
@@ -142,12 +161,14 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           playerIndex: undefined,
           dests: new Map(),
         };
+    const dropmode = { dropDests: canMove ? chessgroundDropDests(pos) : new Map() };
     const config = {
       fen: node.fen,
       orientation: boardOrientation(vm.pov, vm.variant.key),
       myPlayerIndex: vm.pov,
       turnPlayerIndex: playerIndex,
       movable: movable,
+      dropmode,
       premovable: {
         enabled: false,
       },
