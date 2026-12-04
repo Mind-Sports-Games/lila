@@ -39,6 +39,7 @@ object PlayerAssessment {
     (GameFamily.Go().variants ++
       GameFamily.Oware().variants ++
       GameFamily.Togyzkumalak().variants ++
+      GameFamily.Mangala().variants ++
       GameFamily.Flipello().variants).toSet
 
   private def fastActionVariantAndFastMoves(pov: Pov): Boolean =

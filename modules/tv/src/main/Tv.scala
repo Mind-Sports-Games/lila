@@ -675,6 +675,15 @@ object Tv {
           familyChannel = false,
           gameFamily = "mancala"
         )
+    case object Mangala
+        extends Channel(
+          name = VariantKeys.variantName(Variant.wrap(MTV.Mangala)),
+          icon = MTV.Mangala.perfIcon.toString,
+          secondsSinceLastMove = freshBlitz,
+          filters = Seq(variant(Variant.wrap(MTV.Mangala)), noBot),
+          familyChannel = false,
+          gameFamily = "mancala"
+        )
     case object Go9x9
         extends Channel(
           name = VariantKeys.variantName(Variant.wrap(GV.Go9x9)),
@@ -882,6 +891,7 @@ object Tv {
       Oware,
       Togyzkumalak,
       Bestemshe,
+      Mangala,
       GoFamily,
       Go19x19,
       Go13x13,

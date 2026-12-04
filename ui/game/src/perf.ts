@@ -57,5 +57,6 @@ export const perf = {
     renju: '\ue93C',
     yonkoma10x10: '\ue947',
     yonkoma12x12: '\ue948',
+    mangala: '\ue93d',
   },
 };

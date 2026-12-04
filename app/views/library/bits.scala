@@ -189,7 +189,7 @@ object bits {
     List("dameo", "frisian"),
     List("antidraughts", "breakthrough"),
     List("fiveCheck", "threeCheck"),
-    List("oware", "togyzkumalak"),
+    List("oware", "togyzkumalak", "mangala"),
     List("gomoku", "pente", "renju")
   )
 

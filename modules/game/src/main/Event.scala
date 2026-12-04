@@ -255,8 +255,8 @@ object Event {
         possibleDrops = situation.drops,
         possibleDropsByRole = situation.dropsByRole,
         possibleLifts = situation match {
-          case (Situation.Backgammon(_)) => Some(situation.lifts.map(_.pos))
-          case _                         => None
+          case Situation.Backgammon(_) | Situation.Togyzkumalak(_) => Some(situation.lifts.map(_.pos))
+          case _                                                   => None
         },
         possibleCubeActions = situation match {
           case (Situation.Backgammon(_)) => Some(situation.cubeActions.map(_.interaction))
@@ -480,8 +480,8 @@ object Event {
           case _ => None
         },
         possibleLifts = situation match {
-          case (Situation.Backgammon(_)) => Some(situation.lifts.map(_.pos))
-          case _                         => None
+          case Situation.Backgammon(_) | Situation.Togyzkumalak(_) => Some(situation.lifts.map(_.pos))
+          case _                                                   => None
         },
         possibleCubeActions = situation match {
           case (Situation.Backgammon(_)) => Some(situation.cubeActions.map(_.interaction))
