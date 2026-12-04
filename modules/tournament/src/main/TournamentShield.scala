@@ -998,6 +998,13 @@ object TournamentShield {
           10,
           1
         )
+    case object Mangala
+        extends Category(
+          Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Mangala),
+          Blitz32,
+          5,
+          1
+        )
     case object Go9x9
         extends Category(
           Variant.Go(strategygames.go.variant.Go9x9),
@@ -1137,6 +1144,7 @@ object TournamentShield {
       Oware,
       Togyzkumalak,
       Bestemshe,
+      Mangala,
       Go9x9,
       Go13x13,
       Go19x19,

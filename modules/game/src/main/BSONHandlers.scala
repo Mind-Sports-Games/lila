@@ -540,7 +540,7 @@ object BSONHandlers {
                 history = togyzkumalak.History(
                   lastTurn = turnUcis(r.strO(F.historyLastTurn)),
                   currentTurn = turnUcis(r.strO(F.historyCurrentTurn)),
-                  // we can flatten as togyzkumalak does not have any multiaction games
+                  // we can flatten because halfMoveClock doesn't depend on where each turn ends
                   // TODO: Is halfMoveClock even doing anything for togyzkumalak?
                   halfMoveClock = actionStrs.flatten.reverse
                     .indexWhere(san => san.contains("x") || san.headOption.exists(_.isLower))

@@ -44,6 +44,7 @@ case class History(
     oware: RatingsMap,
     togyzkumalak: RatingsMap,
     bestemshe: RatingsMap,
+    mangala: RatingsMap,
     go9x9: RatingsMap,
     go13x13: RatingsMap,
     go19x19: RatingsMap,
@@ -119,6 +120,7 @@ case class History(
       case "oware"                  => oware
       case "togyzkumalak"           => togyzkumalak
       case "bestemshe"              => bestemshe
+      case "mangala"                => mangala
       case "go9x9"                  => go9x9
       case "go13x13"                => go13x13
       case "go19x19"                => go19x19
@@ -208,6 +210,7 @@ object History {
             oware = ratingsMap("oware"),
             togyzkumalak = ratingsMap("togyzkumalak"),
             bestemshe = ratingsMap("bestemshe"),
+            mangala = ratingsMap("mangala"),
             go9x9 = ratingsMap("go9x9"),
             go13x13 = ratingsMap("go13x13"),
             go19x19 = ratingsMap("go19x19"),
