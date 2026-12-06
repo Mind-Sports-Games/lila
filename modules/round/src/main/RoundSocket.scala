@@ -6,7 +6,7 @@ import akka.actor.{ ActorSystem, Cancellable, CoordinatedShutdown, Scheduler }
 import strategygames.format.Uci
 import strategygames.{ GameFamily, P1, P2, Player as PlayerIndex, Pos }
 import lila.clock.{ Centis, MoveMetrics }
-import gamefacts.Speed
+import lila.clock.Speed
 import play.api.libs.json.*
 import scala.concurrent.duration.*
 import scala.concurrent.ExecutionContext
@@ -381,7 +381,7 @@ object RoundSocket {
         s"r/ver $roomId $version $flags ${e.typ} ${e.data}"
       }
 
-      def tvSelect(gameId: Game.ID, speed: gamefacts.Speed, data: JsObject) =
+      def tvSelect(gameId: Game.ID, speed: lila.clock.Speed, data: JsObject) =
         s"tv/select $gameId ${speed.id} ${Json stringify data}"
 
       def botConnected(gameId: Game.ID, playerIndex: PlayerIndex, v: Boolean) =

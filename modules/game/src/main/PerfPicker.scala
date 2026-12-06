@@ -1,6 +1,6 @@
 package lila.game
 
-import gamefacts.Speed
+import lila.clock.Speed
 import strategygames.variant.Variant
 import strategygames.chess.variant.{ FromPosition, Standard }
 import lila.rating.{ Perf, PerfType }

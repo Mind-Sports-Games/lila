@@ -12,6 +12,6 @@ final class RecentTvGames(
 
   def put(game: Game) = {
     gameRepo.setTv(game.id)
-    (if (game.speed <= gamefacts.Speed.Bullet) fast else slow).put(game.id)
+    (if (game.speed <= lila.clock.Speed.Bullet) fast else slow).put(game.id)
   }
 }

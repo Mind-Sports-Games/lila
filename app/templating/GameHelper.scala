@@ -37,7 +37,7 @@ trait GameHelper { self: I18nHelper & UserHelper & AiHelper & StringHelper & Che
     val speedAndClock =
       if (game.imported) "imported"
       else
-        game.clock.fold(gamefacts.Speed.Correspondence.name) { c =>
+        game.clock.fold(lila.clock.Speed.Correspondence.name) { c =>
           s"${lila.clock.ClockSpeed(c.config).name} (${c.config.show})"
         }
     val mode    = game.mode.name
@@ -383,7 +383,7 @@ trait GameHelper { self: I18nHelper & UserHelper & AiHelper & StringHelper & Che
   def gameLink(pov: Pov)(implicit ctx: Context): String = gameLink(pov.game, pov.playerIndex)
 
   def challengeTitle(c: lila.challenge.Challenge)(implicit lang: Lang) = {
-    val speed = c.clock.map(_.config).fold(gamefacts.Speed.Correspondence.name) { clock =>
+    val speed = c.clock.map(_.config).fold(lila.clock.Speed.Correspondence.name) { clock =>
       s"${lila.clock.ClockSpeed(clock).name} (${clock.show})"
     }
     val challenger = c.challengerUser.fold(trans.anonymous.txt()) { reg =>

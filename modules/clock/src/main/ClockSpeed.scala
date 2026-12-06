@@ -1,7 +1,5 @@
 package lila.clock
 
-import gamefacts.Speed
-
 object ClockSpeed {
 
   def apply(clock: ClockConfig): Speed = Speed.byTime(clock.estimateTotalSeconds)

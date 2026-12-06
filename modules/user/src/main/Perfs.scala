@@ -1,6 +1,6 @@
 package lila.user
 
-import gamefacts.Speed
+import lila.clock.Speed
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 

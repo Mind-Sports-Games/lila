@@ -1,7 +1,7 @@
 package lila.playban
 
 import strategygames.{ Player as PlayerIndex }
-import gamefacts.Speed
+import lila.clock.Speed
 import scala.math.{ log10, sqrt }
 
 import lila.game.Game

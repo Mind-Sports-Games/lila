@@ -1,7 +1,7 @@
 package lila.lobby
 
 import strategygames.{ GameLogic, Mode }
-import gamefacts.Speed
+import lila.clock.Speed
 import org.joda.time.DateTime
 import play.api.libs.json.*
 import play.api.i18n.Lang

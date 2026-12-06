@@ -7,7 +7,7 @@ import lila.game.{ Game, Player, Pov }
 import lila.user.User
 
 import strategygames.{ GameFamily, Player as PlayerIndex }
-import gamefacts.Speed
+import lila.clock.Speed
 
 case class PlayerAssessment(
     _id: String,

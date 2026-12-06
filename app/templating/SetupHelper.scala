@@ -3,7 +3,7 @@ package templating
 
 import strategygames.{ GameFamily, Mode }
 import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
-import gamefacts.Speed
+import lila.clock.Speed
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 

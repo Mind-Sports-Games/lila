@@ -432,7 +432,7 @@ object SwissForm {
     def realRoundInterval = {
       (roundInterval | Swiss.RoundInterval.auto) match {
         case Swiss.RoundInterval.auto =>
-          import gamefacts.Speed.*
+          import lila.clock.Speed.*
           lila.clock.ClockSpeed(clock) match {
             case UltraBullet                               => 5
             case Bullet                                    => 10

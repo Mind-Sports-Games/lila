@@ -102,7 +102,7 @@ final class JsonView(
       "text"       -> simul.text
     )
 
-  private def variantJson(speed: gamefacts.Speed)(v: strategygames.variant.Variant) =
+  private def variantJson(speed: lila.clock.Speed)(v: strategygames.variant.Variant) =
     Json.obj(
       "key"  -> v.key,
       "icon" -> lila.game.PerfPicker.perfType(speed, v, none).map(_.iconChar.toString),

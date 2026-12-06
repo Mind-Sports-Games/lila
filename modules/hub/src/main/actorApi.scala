@@ -206,7 +206,7 @@ package timeline {
 }
 
 package tv {
-  case class TvSelect(gameId: String, speed: gamefacts.Speed, data: JsObject)
+  case class TvSelect(gameId: String, speed: lila.clock.Speed, data: JsObject)
 }
 
 package notify {
