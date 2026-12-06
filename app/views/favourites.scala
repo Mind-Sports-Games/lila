@@ -39,31 +39,27 @@ object favourites {
         p(cls := "favourites__intro")(trans.favouriteGamesIntro()),
         groups.map {
           case (g, v :: Nil) =>
+            val on = favs(v.key)
             div(cls := "favourites__group")(
               div(cls := "favourites__head")(
-                starButton(favs(v.key), some = false, group = false)(
+                starButton(on, some = false, group = false)(
                   dataUrl := routes.Favourites.variant(v.key).url,
                   dataKey := v.key
                 ),
                 groupName(g),
-                span(cls := "favourites__count")(trans.oneGame())
+                count(if (on) 1 else 0, 1)
               )
             )
           case (g, variants) =>
             val nb    = variants.count(v => favs(v.key))
             val total = variants.size
-            val all   = trans.allNbGames.pluralSameTxt(total)
             detailsTag(cls := "favourites__group", (nb > 0).option(attr("open").empty))(
               summaryTag(cls := "favourites__head")(
                 starButton(nb == total, some = nb > 0 && nb < total, group = true)(
                   dataUrl := routes.Favourites.group(g.key).url
                 ),
                 groupName(g),
-                span(
-                  cls              := "favourites__count",
-                  attr("data-of")  := trans.nbOfNbGames.pluralTxt(total, "%s", total),
-                  attr("data-all") := all
-                )(if (nb == total) all else trans.nbOfNbGames.pluralTxt(total, nb, total))
+                count(nb, total)
               ),
               div(cls := "series-links")(variants.map { v =>
                 val on = favs(v.key)
@@ -80,6 +76,16 @@ object favourites {
         }
       )
     }
+
+  private def count(nb: Int, total: Int)(implicit ctx: Context) = {
+    def of(n: Any) = trans.nbOfNbGames.pluralTxt(total, n, total)
+    val all        = if (total == 1) of(1) else trans.allNbGames.pluralSameTxt(total)
+    span(
+      cls              := "favourites__count",
+      attr("data-of")  := of("%s"),
+      attr("data-all") := all
+    )(if (nb == total) all else of(nb))
+  }
 
   private def groupName(g: GameGroup)(implicit ctx: Context) =
     span(cls := "favourites__name text", dataIcon := gameGroupIcon(g))(VariantKeys.gameGroupName(g))

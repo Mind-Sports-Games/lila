@@ -16,7 +16,8 @@ object home {
       finished: List[Tournament],
       winners: lila.tournament.AllWinners,
       json: play.api.libs.json.JsObject
-  )(implicit ctx: Context) =
+  )(implicit ctx: Context) = {
+    val favs = favVariants
     views.html.base.layout(
       title = trans.tournamentHomeTitle.txt(),
       moreCss = cssTag("tournament.home"),
@@ -63,7 +64,11 @@ object home {
             winners.top20.map { w =>
               li(
                 userIdLink(w.userId.some),
-                a(title := w.tourName, href := routes.Tournament.show(w.tourId))(
+                a(
+                  cls   := favKeysMark(w.variantKeys, favs),
+                  title := w.tourName,
+                  href  := routes.Tournament.show(w.tourId)
+                )(
                   scheduledTournamentNameShortHtml(w.tourName)
                 )
               )
@@ -74,7 +79,7 @@ object home {
             scheduled.map { tour =>
               tour.schedule.filter(s => s.freq != lila.tournament.Schedule.Freq.Hourly) map { s =>
                 a(href := routes.Tournament.show(tour.id), dataIcon := tournamentIconChar(tour))(
-                  strong(tour.name(full = false)),
+                  strong(cls := favMark(tour.variantsInTournament, favs))(tour.name(full = false)),
                   momentFromNow(s.at)
                 )
               }
@@ -111,4 +116,5 @@ object home {
         )
       )
     }
+  }
 }

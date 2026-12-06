@@ -20,6 +20,11 @@ playstrategy.load.then(() => {
     star?.classList.toggle('some', some);
   };
 
+  const setCount = (star: HTMLElement, nb: number, total: number) => {
+    const count = star.parentElement?.querySelector<HTMLElement>('.favourites__count');
+    if (count) count.textContent = nb === total ? count.dataset.all! : count.dataset.of!.replace('%s', `${nb}`);
+  };
+
   const render = (set: Set<string>) => {
     favs = set;
     root.querySelectorAll<HTMLElement>('.series-links [data-key]').forEach(chip => {
@@ -28,14 +33,15 @@ playstrategy.load.then(() => {
       chip.setAttribute('aria-pressed', String(on));
     });
     root.querySelectorAll<HTMLElement>('.favourites__star[data-key]').forEach(star => {
-      setStar(star, set.has(star.dataset.key!), false);
+      const on = set.has(star.dataset.key!);
+      setStar(star, on, false);
+      setCount(star, on ? 1 : 0, 1);
     });
     root.querySelectorAll<HTMLElement>('.favourites__group-star').forEach(star => {
       const keys = groupKeys(star);
       const nb = keys.filter(k => set.has(k)).length;
       setStar(star, nb === keys.length, nb > 0 && nb < keys.length);
-      const count = star.parentElement?.querySelector<HTMLElement>('.favourites__count');
-      if (count) count.textContent = nb === keys.length ? count.dataset.all! : count.dataset.of!.replace('%s', `${nb}`);
+      setCount(star, nb, keys.length);
     });
     setFavourites(set);
   };

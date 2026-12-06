@@ -64,38 +64,53 @@ ThisBuild / dependencyOverrides += "com.fasterxml.jackson.module" %% "jackson-mo
 ThisBuild / dependencyOverrides += "org.lz4"     % "lz4-java" % "1.8.1"
 ThisBuild / dependencyOverrides += "at.yawk.lz4" % "lz4-java" % "1.10.1"
 
-// Force netty epoll transport to 4.2.15.Final to fix two CVEs:
+// All netty 4.2.x modules are pinned to one version: a patch-level override on a single module
+// (e.g. netty-handler) against older netty-common/netty-buffer risks NoSuchMethodError at boot.
+// netty-codec-dns 4.2.16.Final+ also fixes a memory leak in the DNS record decoder on malformed names.
+val netty42Version = "4.2.17.Final"
+ThisBuild / dependencyOverrides ++= Seq(
+  "netty-buffer", "netty-common", "netty-codec-base", "netty-codec-dns", "netty-resolver",
+  "netty-transport", "netty-transport-classes-epoll", "netty-transport-native-unix-common"
+).map("io.netty" % _ % netty42Version)
+
+// Force netty epoll transport to 4.2.15.Final+ to fix two CVEs:
 //   - Stale channels + CPU busy-loop when a TCP connection receives RST after half-close (< 4.2.13)
 //   - netty_unix_socket_recvFd allocates a 24-byte control buffer; a peer sending SCM_RIGHTS with two
 //     fds fits exactly (no MSG_CTRUNC), so the kernel installs both fds but the cmsg_len check
 //     (expects 20 bytes) skips reading them — leaking two fds per recvmsg call until EAGAIN.
 //     Reachable only via DomainSocketReadMode.FILE_DESCRIPTORS (non-default). (< 4.2.15)
-ThisBuild / dependencyOverrides += "io.netty" % "netty-transport-native-epoll" % "4.2.15.Final"
+ThisBuild / dependencyOverrides += "io.netty" % "netty-transport-native-epoll" % netty42Version
 
-// Force netty-codec to 4.1.133.Final to fix CVE: Lz4FrameDecoder trusts untrusted decompressedLength
+// Force netty-codec to 4.1.133.Final+ to fix CVE: Lz4FrameDecoder trusts untrusted decompressedLength
 // header field and pre-allocates up to 32 MB per block before decompressing — 21-byte payload
 // triggers full allocation, enabling memory exhaustion DoS.
-ThisBuild / dependencyOverrides += "io.netty" % "netty-codec" % "4.1.133.Final"
+// 4.1.136.Final fixes an infinite loop in the Bzip2Decoder RLE state machine.
+ThisBuild / dependencyOverrides += "io.netty" % "netty-codec" % "4.1.137.Final"
 
-// Force netty-codec-http to 4.1.133.Final to fix two CVEs:
+// Force netty-codec-http to 4.1.133.Final+ to fix two CVEs:
 //   - Request-smuggling: misparses quoted strings in chunked transfer encoding extensions (< 4.1.132)
 //   - Decompression bomb: HttpContentDecompressor.maxAllocation limit silently ignored for Brotli/
 //     zstd/snappy, allowing unbounded memory allocation via Content-Encoding: br (< 4.1.133).
 //     DelegatingDecompressorFrameListener (HTTP/2) has the same gap.
+// 4.1.135-4.1.137 fix HttpObjectDecoder skipping arbitrary leading control characters before the
+// request line (reachable: play-netty-server uses HttpRequestDecoder), plus SPDY, CORS,
+// HttpContentEncoder, WebSocket V07/V08 and HttpPostRequestEncoder issues that Play does not use.
 // Staying on 4.1.x intentionally — play-netty-server 2.8.18 was built against 4.1.x codec APIs.
-ThisBuild / dependencyOverrides += "io.netty" % "netty-codec-http" % "4.1.133.Final"
+ThisBuild / dependencyOverrides += "io.netty" % "netty-codec-http" % "4.1.137.Final"
 
-// Force netty-handler to 4.2.15.Final to fix CVE: IpSubnetFilterRule.compareTo() masks with
+// Force netty-handler to 4.2.15.Final+ to fix CVE: IpSubnetFilterRule.compareTo() masks with
 // networkAddress instead of subnetMask, allowing valid public IPv6 addresses to bypass subnet
 // access-control rules. The lichess upstream modules resolve handler to 4.2.13.Final (highest
 // transitive version wins), so we must patch on the 4.2.x line. We don't use IpSubnetFilterRule.
-ThisBuild / dependencyOverrides += "io.netty" % "netty-handler" % "4.2.15.Final"
+// 4.2.17.Final fixes SniHandler falling back to the default SslContext on a fragmented ClientHello,
+// and its quadratic reassembly of one. We don't use SniHandler (nginx terminates TLS).
+ThisBuild / dependencyOverrides += "io.netty" % "netty-handler" % netty42Version
 
-// Force netty-resolver-dns to 4.2.15.Final to fix CVE: DnsResolveContext accepts NS records from
+// Force netty-resolver-dns to 4.2.15.Final+ to fix CVE: DnsResolveContext accepts NS records from
 // the AUTHORITY section for parent domains (e.g. co.uk) when resolving a subdomain (e.g. evil.co.uk),
 // violating bailiwick rules and allowing DNS cache poisoning. Lichess upstream modules all pull in
 // 4.2.13.Final transitively, so we override on the 4.2.x line.
-ThisBuild / dependencyOverrides += "io.netty" % "netty-resolver-dns" % "4.2.15.Final"
+ThisBuild / dependencyOverrides += "io.netty" % "netty-resolver-dns" % netty42Version
 
 // Force commons-lang3 to 3.18.0 to fix CVE: ClassUtils.getClass() uncontrolled recursion on long
 // inputs throws StackOverflowError (uncaught Error) — DoS if user-controlled input reaches it.
@@ -130,7 +145,7 @@ lazy val modules = Seq(
   playban, insight, perfStat, irc, quote, challenge,
   study, studySearch, fishnet, explorer, learn, plan,
   event, coach, practice, evalCache, irwin,
-  activity, relay, streamer, bot, clas, swiss, storm, racer, web, ui
+  activity, progress, relay, streamer, bot, clas, swiss, storm, racer, web, ui
 )
 
 lazy val moduleRefs = modules map projectToRef
@@ -327,6 +342,11 @@ lazy val pool = module("pool",
 
 lazy val activity = module("activity",
   Seq(common, game, analyse, user, forum, study, pool, puzzle, tournament, swiss, practice, team),
+  reactivemongo.bundle
+)
+
+lazy val progress = module("progress",
+  Seq(common, db, memo, hub, i18n, user, rating, game, notifyModule, puzzle, forum, study),
   reactivemongo.bundle
 )
 
