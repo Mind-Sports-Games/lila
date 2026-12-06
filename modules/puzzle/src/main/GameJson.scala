@@ -77,7 +77,7 @@ final private class GameJson(
       game.daysPerTurn
         .map { days =>
           if (days == 1) I18nKeys.oneDay.txt()
-          else I18nKeys.nbDays.pluralSame(days).toString
+          else I18nKeys.nbDays.pluralSameTxt(days)
         }
         .getOrElse { "∞" }
     }
@@ -98,7 +98,8 @@ final private class GameJson(
     "lib"              -> game.variant.gameLogic.id,
     "boardSize"        -> boardSize(game.variant),
     "clientEval"       -> lila.game.BrowserEngine.has(game.variant),
-    "hasAnalysisBoard" -> game.variant.hasAnalysisBoard
+    "hasAnalysisBoard" -> game.variant.hasAnalysisBoard,
+    "hasGameScore"     -> game.variant.hasGameScore
   )
 
   def boardSize(variant: Variant) = variant match {

@@ -24,9 +24,6 @@ object bits {
       )
     }
 
-  private def isFav(tour: Tournament, favs: Set[String]) =
-    tour.medleyVariants.fold(favs(tour.variant.key))(_.exists(v => favs(v.key)))
-
   def enterable(tours: List[Tournament], markFavourites: Boolean = true)(implicit ctx: Context) = {
     val favs = if (markFavourites) favVariants else Set.empty[String]
     table(cls := "tournaments")(
@@ -41,7 +38,9 @@ object bits {
             td(momentFromNow(s.at))
           },
           td(tour.durationString),
-          td(dataIcon := "r", cls := List("text" -> true, "fav" -> isFav(tour, favs)))(tour.nbPlayers)
+          td(dataIcon := "r", cls := ("text" -> true) :: favMark(tour.variantsInTournament, favs))(
+            tour.nbPlayers
+          )
         )
       }
     )

@@ -23,8 +23,21 @@
 
     justify-content: center;
     align-items: center;
+    position: relative;
     cursor: pointer;
     border: $border;
+
+    // a long game name fills the top of the tile: the corner by the clock is always free
+    &.fav::after {
+      position: absolute;
+      bottom: 0.4em;
+      right: 0.4em;
+      margin: 0;
+    }
+
+    &.fav:hover::after {
+      color: inherit;
+    }
 
     @if $theme-light {
       background: fade-out($c-bg-box, 0.5);

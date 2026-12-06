@@ -637,10 +637,12 @@ trait SetupHelper { self: I18nHelper =>
 
   def variantKey(id: String): String = variantKeyByValue.getOrElse(id, "standard")
 
-  def favMark(variants: List[Variant], favs: Set[String]): List[(String, Boolean)] = {
-    val games = variants.filterNot(_.fromPositionVariant)
-    val nb    = games.count(v => favs(v.key))
-    List("fav" -> (nb > 0), "fav-some" -> (nb > 0 && nb < games.size))
+  def favMark(variants: List[Variant], favs: Set[String]): List[(String, Boolean)] =
+    favKeysMark(variants.filterNot(_.fromPositionVariant).map(_.key), favs)
+
+  def favKeysMark(keys: List[String], favs: Set[String]): List[(String, Boolean)] = {
+    val nb = keys.count(favs)
+    List("fav" -> (nb > 0), "fav-some" -> (nb > 0 && nb < keys.size))
   }
 
   def favVariantMark(favs: Set[String])(value: String): List[(String, Boolean)] =

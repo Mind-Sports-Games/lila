@@ -2,6 +2,7 @@ import { h, Hooks } from 'snabbdom';
 import LobbyController from '../ctrl';
 import { bind, spinner, perfIcons } from './util';
 import { Pool } from '../interfaces';
+import { favourites } from 'common/favourites';
 
 function renderRange(range: string) {
   return h('div.range', range.replace('-', '–'));
@@ -32,7 +33,8 @@ function displayClockTime(pool: Pool) {
 }
 
 export function render(ctrl: LobbyController) {
-  const member = ctrl.poolMember;
+  const member = ctrl.poolMember,
+    favs = favourites();
   return ctrl.pools
     .map(pool => {
       const active = !!member && member.id === pool.id,
@@ -43,6 +45,7 @@ export function render(ctrl: LobbyController) {
           class: {
             active,
             transp: !active && transp,
+            fav: favs.has(pool.variant),
           },
           attrs: { 'data-id': pool.id },
         },
