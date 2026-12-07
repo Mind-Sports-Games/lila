@@ -15,8 +15,8 @@ importers:
         specifier: github:Mind-Sports-Games/chessground#v7.11.1-pstrat3.43
         version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6
       stratops:
-        specifier: github:Mind-Sports-Games/stratops#pla-1510-add-crazyhouse-puzzles
-        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e9dfe9364b30c6b907bb3b48717939343809ebeb
+        specifier: github:Mind-Sports-Games/stratops#v0.8.1-pstrat5.38
+        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3
       xml2js:
         specifier: ^0.6.2
         version: 0.6.2
@@ -140,16 +140,16 @@ importers:
     dependencies:
       chart.js:
         specifier: ^4.4.8
-        version: 4.6.2
+        version: 4.6.3
       chartjs-adapter-dayjs-4:
         specifier: ^1.0.4
-        version: 1.0.4(chart.js@4.6.2)(dayjs@1.11.23)
+        version: 1.0.4(chart.js@4.6.3)(dayjs@1.11.23)
       chartjs-plugin-datalabels:
         specifier: ^2.2.0
-        version: 2.2.0(chart.js@4.6.2)
+        version: 2.2.0(chart.js@4.6.3)
       chartjs-plugin-zoom:
         specifier: ^2.2.0
-        version: 2.2.0(chart.js@4.6.2)
+        version: 2.2.0(chart.js@4.6.3)
       common:
         specifier: workspace:*
         version: link:../common
@@ -365,7 +365,7 @@ importers:
         version: link:../chart
       chart.js:
         specifier: ^4.4.8
-        version: 4.6.2
+        version: 4.6.3
       common:
         specifier: workspace:*
         version: link:../common
@@ -849,8 +849,8 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  chart.js@4.6.2:
-    resolution: {integrity: sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==}
+  chart.js@4.6.3:
+    resolution: {integrity: sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==}
     engines: {pnpm: '>=12'}
 
   chartjs-adapter-dayjs-4@1.0.4:
@@ -1041,8 +1041,8 @@ packages:
   flatpickr@4.6.13:
     resolution: {integrity: sha512-97PMG/aywoYpB4IvbvUJi0RQi8vearvU0oov1WW3k0WZPBMrTQVqekSX5CjSG/M4Q3i6A/0FKXC7RyAoAUUSPw==}
 
-  flatted@3.5.1:
-    resolution: {integrity: sha512-qzp88St5qssOkS6hnWEvsFqE6SGoQtamMc6ghNo2s2idGn3rvHl/mdmLKQr5egZeVcqHfVCXtPoY+DP0flzPTg==}
+  flatted@3.6.1:
+    resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
   fs.realpath@1.0.0:
     resolution: {integrity: sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==}
@@ -1158,8 +1158,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   json-buffer@3.0.1:
@@ -1432,8 +1432,8 @@ packages:
     resolution: {integrity: sha512-wHMNIOjkm/YNE5EM3RCbr/+DVgPg6AqQAX1eOxO46zYNvCXjKP5Y865tqQj3EXnaMBjkxmQA5jFuDpDK/dbfiA==}
     engines: {node: '>=8.3.0'}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e9dfe9364b30c6b907bb3b48717939343809ebeb:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e9dfe9364b30c6b907bb3b48717939343809ebeb}
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3}
     version: 0.8.1-pstrat5.38
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
@@ -1576,7 +1576,7 @@ snapshots:
       globals: 13.24.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -1797,23 +1797,23 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  chart.js@4.6.2:
+  chart.js@4.6.3:
     dependencies:
       '@kurkle/color': 0.6.6
 
-  chartjs-adapter-dayjs-4@1.0.4(chart.js@4.6.2)(dayjs@1.11.23):
+  chartjs-adapter-dayjs-4@1.0.4(chart.js@4.6.3)(dayjs@1.11.23):
     dependencies:
-      chart.js: 4.6.2
+      chart.js: 4.6.3
       dayjs: 1.11.23
 
-  chartjs-plugin-datalabels@2.2.0(chart.js@4.6.2):
+  chartjs-plugin-datalabels@2.2.0(chart.js@4.6.3):
     dependencies:
-      chart.js: 4.6.2
+      chart.js: 4.6.3
 
-  chartjs-plugin-zoom@2.2.0(chart.js@4.6.2):
+  chartjs-plugin-zoom@2.2.0(chart.js@4.6.3):
     dependencies:
       '@types/hammerjs': 2.0.46
-      chart.js: 4.6.2
+      chart.js: 4.6.3
       hammerjs: 2.0.10
 
   chess.js@https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249: {}
@@ -1929,7 +1929,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       is-path-inside: 3.0.3
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       json-stable-stringify-without-jsonify: 1.0.1
       levn: 0.4.1
       lodash.merge: 4.6.2
@@ -2010,13 +2010,13 @@ snapshots:
 
   flat-cache@3.2.0:
     dependencies:
-      flatted: 3.5.1
+      flatted: 3.6.1
       keyv: 4.5.4
       rimraf: 3.0.2
 
   flatpickr@4.6.13: {}
 
-  flatted@3.5.1: {}
+  flatted@3.6.1: {}
 
   fs.realpath@1.0.0: {}
 
@@ -2113,7 +2113,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -2359,7 +2359,7 @@ snapshots:
 
   snabbdom@3.5.1: {}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e9dfe9364b30c6b907bb3b48717939343809ebeb:
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3:
     dependencies:
       '@badrap/result': 0.2.13
 
