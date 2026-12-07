@@ -1,8 +1,8 @@
-import { makeFen, parseFen } from 'stratops/fen';
+import { parseFen } from 'stratops/fen';
 import { makeSan, parseSan } from 'stratops/san';
 import { makeSquare, makeUci, parseUci } from 'stratops/util';
 import { Position } from 'stratops/chess';
-import { variantClassFromKey, variantKeyToRules } from 'stratops/variants/util';
+import { variantClass, variantClassFromKey, variantKeyToRules } from 'stratops/variants/util';
 import { scalachessCharPair } from 'stratops/compat';
 import { TreeWrapper } from 'tree';
 import { Move, Rules } from 'stratops/types';
@@ -58,7 +58,7 @@ const makeNode = (rules: Rules, pos: Position, move: Move, ply: number, san: San
   playedPlayerIndex: pos.turn === 'p1' ? 'p2' : 'p1', //todo fix for multiaction
   playerIndex: ply % 2 == 1 ? 'p1' : 'p2', // fix for multiaciton (expand stratops to include playedplayer on pos?)
   san,
-  fen: makeFen(rules)(pos.toSetup()),
+  fen: variantClass(rules).toFen(pos.toSetup()),
   id: scalachessCharPair(rules)(move),
   uci: makeUci(rules)(move),
   check: pos.isCheck() ? makeSquare(rules)(pos.toSetup().board.kingOf(pos.turn)!) : undefined,

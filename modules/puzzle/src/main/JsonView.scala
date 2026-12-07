@@ -3,7 +3,7 @@ package lila.puzzle
 import play.api.i18n.Lang
 import play.api.libs.json.*
 
-import strategygames.Game
+import strategygames.{ Game, MoveMetrics }
 
 import lila.common.Json.*
 import lila.game.GameRepo
@@ -197,25 +197,26 @@ final class JsonView(
       import strategygames.format.*
       val init =
         // TODO: Do we need to set turns through withTurnsAndPlies can the fen not decode this?
-        Game(puzzle.variant.gameLogic, none, puzzle.fenAfterInitialMove.some).withTurnsAndPlies(
+        Game(puzzle.variant.gameLogic, puzzle.variant.some, puzzle.fenAfterInitialMove.some).withTurnsAndPlies(
           // TODO multiaction. For now plies and turns are the same whilst puzzle deals with just standard chess
           puzzle.initialPly + 1,
           puzzle.initialPly + 1
         )
       val (_, branchList) = puzzle.line.tail.foldLeft[(Game, List[tree.Branch])]((init, Nil)) {
         case ((prev, branches), uci) =>
-          val (game, move) =
-            prev(uci.orig, uci.dest, uci.promotion)
+          val (game, action) =
+            prev
+              .applyUci(uci, MoveMetrics())
               .fold(err => sys error s"puzzle ${puzzle.id} $err", identity)
           val branch = tree.Branch(
-            id = UciCharPair(game.situation.board.variant.gameLogic, move.toUci),
+            id = UciCharPair(game.situation.board.variant.gameLogic, action.toUci),
             ply = game.plies,
             turnCount = game.turnCount,
             playedPlayerIndex = if (game.board.history.currentTurn.nonEmpty) game.player else !game.player,
             variant = game.situation.board.variant,
             // TODO multiaction. For now we can flatten actionStrs as we are dealing with just Chess
             move =
-              Uci.WithSan(game.situation.board.variant.gameLogic, move.toUci, game.actionStrs.flatten.last),
+              Uci.WithSan(game.situation.board.variant.gameLogic, action.toUci, game.actionStrs.flatten.last),
             fen = Forsyth.>>(game.situation.board.variant.gameLogic, game),
             check = game.situation.check,
             pocketData = none

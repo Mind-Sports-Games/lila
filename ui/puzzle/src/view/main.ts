@@ -11,6 +11,7 @@ import { onInsert, bind, bindMobileMousedown } from '../util';
 import { render as treeView } from './tree';
 import { view as cevalView } from 'ceval';
 import renderScore from './score';
+import renderPockets from './pocket';
 
 function renderAnalyse(ctrl: Controller): VNode {
   return h('div.puzzle__moves.areplay', [treeView(ctrl)]);
@@ -127,6 +128,7 @@ export default function (ctrl: Controller): VNode {
       ),
       cevalView.renderGauge(ctrl),
       ...renderScore(ctrl),
+      ...renderPockets(ctrl),
       h('div.puzzle__tools', [
         // we need the wrapping div here
         // so the siblings are only updated when ceval is added

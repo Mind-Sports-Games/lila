@@ -2,9 +2,10 @@ import PuzzleSession from './session';
 import { Api as CgApi } from 'chessground/api';
 import { CevalCtrl, NodeEvals } from 'ceval';
 import { Config as CgConfig } from 'chessground/config';
-import { Coords as CgCoords } from 'chessground/types';
+import { Coords as CgCoords, Piece as CgPiece } from 'chessground/types';
 import { Deferred } from 'common/defer';
 import { Outcome, Role, Move } from 'stratops/types';
+import { Material } from 'stratops/setup';
 import { Prop } from 'common';
 import { StoredBooleanProp } from 'common/storage';
 import { TreeWrapper } from 'tree';
@@ -60,6 +61,9 @@ export interface Controller extends KeyboardController {
   pref: PuzzlePrefs;
   difficulty?: PuzzleDifficulty;
   userMove(orig: Key, dest: Key): void;
+  userDrop(piece: CgPiece, dest: Key): void;
+  pockets(): Material | undefined;
+  turnPlayerIndex(): PlayerIndex;
   promotion: Promotion;
   autoNext: StoredBooleanProp;
   autoNexting: () => boolean;
@@ -88,6 +92,7 @@ export interface Vm {
     clientEval: boolean;
     hasAnalysisBoard: boolean;
     hasGameScore: boolean;
+    hasDetachedPocket: boolean;
     boardSize: {
       width: number;
       height: number;
@@ -173,6 +178,7 @@ export interface PuzzleGame {
     clientEval: boolean;
     hasAnalysisBoard: boolean;
     hasGameScore: boolean;
+    hasDetachedPocket: boolean;
     boardSize: {
       width: number;
       height: number;
