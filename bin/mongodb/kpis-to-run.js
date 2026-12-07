@@ -155,5 +155,53 @@ db.plan_charge.aggregate([
   },
 ]);
 
+//badges completed per month (not a running total), bots excluded (TAB - users)
+const ONBOARDING_CORE_KEYS = ['completeProfile', 'kidMode', 'chooseGames', 'playHuman', 'joinTeam', 'playTournament'];
+db.progress.aggregate([
+  { $match: { badges: { $exists: true, $ne: {} } } },
+  { $lookup: { from: 'user4', localField: '_id', foreignField: '_id', as: 'user' } },
+  { $match: { 'user.title': { $ne: 'BOT' } } },
+  {
+    $project: {
+      completed: {
+        $filter: {
+          input: [
+            {
+              badge: 'onboarded',
+              at: {
+                $cond: [
+                  { $gte: ['$badges.onboarded.level', 1] },
+                  { $max: ONBOARDING_CORE_KEYS.map(k => `$steps.${k}`) },
+                  null,
+                ],
+              },
+            },
+            {
+              badge: 'fullyOnboarded',
+              at: { $cond: [{ $gte: ['$badges.onboarded.level', 2] }, '$badges.onboarded.at', null] },
+            },
+            { badge: 'allVariants', at: '$badges.allVariants.at' },
+          ],
+          cond: { $eq: [{ $type: '$$this.at' }, 'date'] },
+        },
+      },
+    },
+  },
+  { $unwind: '$completed' },
+  {
+    $group: {
+      _id: {
+        date: {
+          month: { $month: '$completed.at' },
+          year: { $year: '$completed.at' },
+        },
+        badge: '$completed.badge',
+      },
+      count: { $sum: 1 },
+    },
+  },
+  { $sort: { '_id.date.year': -1, '_id.date.month': -1, '_id.badge': 1 } },
+]);
+
 //Shield stats are in shield-stats.js (change dates before running)
 //WIG data is output on file in server wigdata/wigdata.log
