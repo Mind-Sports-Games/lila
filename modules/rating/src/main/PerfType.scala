@@ -73,6 +73,15 @@ object PuzzlePerf {
         title = "Racing Kings tactics trainer",
         iconChar = Variant.orDefault(GameLogic.Chess(), "racingKings").perfIcon
       )
+  case object CrazyhousePuzzle
+      extends PuzzlePerf(
+        GameFamily.Chess(),
+        1000018,
+        key = "puzzle_crazyhouse",
+        name = "Crazyhouse Training",
+        title = "Crazyhouse tactics trainer",
+        iconChar = Variant.orDefault(GameLogic.Chess(), "crazyhouse").perfIcon
+      )
   case object LinesOfActionPuzzle
       extends PuzzlePerf(
         GameFamily.LinesOfAction(),
@@ -141,6 +150,7 @@ object PerfType {
       new PerfType(Right(PuzzlePerf.AtomicPuzzle)),
       new PerfType(Right(PuzzlePerf.HordePuzzle)),
       new PerfType(Right(PuzzlePerf.RacingKingsPuzzle)),
+      new PerfType(Right(PuzzlePerf.CrazyhousePuzzle)),
       new PerfType(Right(PuzzlePerf.LinesOfActionPuzzle))
     )
 

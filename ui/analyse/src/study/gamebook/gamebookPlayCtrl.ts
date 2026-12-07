@@ -1,6 +1,6 @@
 import AnalyseCtrl from '../../ctrl';
 import { path as treePath, ops as treeOps } from 'tree';
-import { makeShapesFromUci } from '../../autoShape';
+import { shapes } from 'stratutils';
 
 export type Feedback = 'play' | 'good' | 'bad' | 'end';
 
@@ -105,7 +105,7 @@ export default class GamebookPlayCtrl {
 
   solution = () => {
     this.root.chessground.setShapes(
-      makeShapesFromUci(
+      shapes.makeShapesFromUci(
         this.root.turnPlayerIndex(),
         this.root.node.children[0].uci!,
         'green',

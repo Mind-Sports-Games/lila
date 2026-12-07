@@ -44,6 +44,7 @@ function makeConfig(ctrl: Controller): CgConfig {
     },
     events: {
       move: ctrl.userMove,
+      dropNewPiece: ctrl.userDrop,
       insert(elements) {
         resizeHandle(elements, Prefs.ShowResizeHandle.Always, ctrl.vm.node.ply, _ => true);
         if (ctrl.pref.coords === CgCoords.Inside) changeColorHandle();

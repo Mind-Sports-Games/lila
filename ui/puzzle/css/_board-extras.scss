@@ -1,0 +1,43 @@
+$puzzle-board-extras-variants: join($pocket-variants, $puzzle-score-variants);
+
+@each $variant in $puzzle-board-extras-variants {
+  .puzzle.variant-#{$variant} {
+    // as in analysis, pockets and scores sit flush against the board and the move list, so the row gap
+    // becomes margins on everything else, each keeping the spacing it had with the gap
+    grid-row-gap: 0;
+
+    .puzzle__controls {
+      margin-top: 0;
+    }
+
+    .puzzle__session {
+      margin-top: calc(#{$block-gap} - 0.4em);
+    }
+
+    .puzzle__tools,
+    .puzzle__side {
+      margin-top: $block-gap;
+    }
+
+    // on one column the pockets or score already push the tools below the fold, so the feedback goes first
+    .puzzle__tools .ceval-wrap {
+      order: 1;
+    }
+
+    @include breakpoint($mq-col2) {
+      .puzzle__tools {
+        margin-top: 0;
+      }
+
+      .puzzle__tools .ceval-wrap {
+        order: 0;
+      }
+    }
+
+    @include breakpoint($mq-col3) {
+      .puzzle__side {
+        margin-top: 0;
+      }
+    }
+  }
+}

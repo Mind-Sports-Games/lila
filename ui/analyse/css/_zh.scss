@@ -19,7 +19,9 @@
   }
 }
 
-@each $variant in ('crazyhouse', 'shogi', 'minishogi', 'entropy') {
+$pocket-variants: ('crazyhouse', 'shogi', 'minishogi', 'entropy');
+
+@each $variant in $pocket-variants {
   .analyse.variant-#{$variant} {
     grid-template-rows: $pocket-col1-height auto $pocket-col1-height auto 50vh;
     grid-template-areas: 'pocket-top' 'board' 'pocket-bot' 'controls' 'tools' 'side' 'acpl' 'under' 'chat' 'uchat';

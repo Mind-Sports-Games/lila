@@ -13,6 +13,8 @@ export * as entropy from './entropy';
 export * as fiveInARow from './fiveInARow';
 export * as yonkoma from './yonkoma';
 export * as score from './score';
+export * as shapes from './shapes';
+export * as pocket from './pocket';
 import {
   isFiveInARow,
   isOpeningAction as isFiveInARowOpeningAction,
