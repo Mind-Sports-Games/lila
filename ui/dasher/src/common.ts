@@ -17,4 +17,5 @@ export const gameFamily: GameFamilyKey[] = [
   'entropy',
   'fiveinarow',
   'yonkoma',
+  'mangala',
 ];

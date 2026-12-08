@@ -1,0 +1,77 @@
+// Mangala: six pits a side between two stores. The board is eight units wide: cg-container carries
+// the whole board image, and cg-board, where chessground places the pits, is the middle six units,
+// so every key, square and piece keeps chessground's own 6x2 geometry.
+
+$mangala-board-files: (
+  'light-wood': 'mangala_light_wood_board.webp',
+  'dark-wood': 'mangala_dark_wood_board.webp',
+);
+
+// a store's width, and the pits' offset from the board's edge, as a share of the board
+$mangala-store-width: calc(100% / 8);
+$mangala-pits-width: calc(100% * 6 / 8);
+
+@each $color, $file in $mangala-board-files {
+  .mangala-#{$color} .variant-mangala.is2d cg-container,
+  .mangala-#{$color} .is2d .variant-mangala cg-container {
+    background-image: url(../images/board/mangala/#{$file});
+    background-size: cover;
+  }
+}
+
+.variant-mangala {
+  cg-helper {
+    width: calc(100% / 8);
+    padding-bottom: calc(100% / 8);
+  }
+
+  cg-container {
+    width: calc(100% * 8);
+    height: calc(100% * 2);
+  }
+
+  cg-board,
+  cg-coords-container,
+  cg-container .cg-shapes,
+  cg-container .cg-custom-svgs {
+    position: absolute;
+    top: 0;
+    left: $mangala-store-width;
+    width: $mangala-pits-width;
+    height: 100%;
+  }
+
+  // the coordinates lie over the pits, so they must let clicks through to cg-board
+  cg-coords-container {
+    pointer-events: none;
+  }
+
+  cg-board {
+    box-shadow: none;
+    background: none;
+  }
+
+  square,
+  piece {
+    width: calc(100% / 6);
+    height: calc(100% / 2);
+  }
+
+  // each store's stones are chessground's store piece for that player, drawn in cg-board and moved
+  // out past its ends: a player's store is on their right, so the ally's is on the right
+  piece.store {
+    width: calc(100% / 6);
+    height: 100%;
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &.ally {
+      left: 100%;
+    }
+
+    &.enemy {
+      left: calc(-100% / 6);
+    }
+  }
+}

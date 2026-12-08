@@ -23,7 +23,9 @@ case class AnaLift(
       .lift(pos, strategygames.MoveMetrics())
       .andThen { case (game, lift) =>
         game.actionStrs.flatten.lastOption toValid "Lifted but no last action!" map { lastAction =>
-          val gameRecordNotation = strategygames.format.sgf.Dumper(variant, Vector(Vector(lastAction)))
+          val gameRecordNotation =
+            if (isSgf) strategygames.format.sgf.Dumper(variant, Vector(Vector(lastAction)))
+            else lastAction
           val uci                = Uci(lib, lift)
           val sit                = game.situation
           val movable            = sit.playable(false)
@@ -45,6 +47,9 @@ case class AnaLift(
           )
         }
       }
+
+  private def isSgf: Boolean =
+    lib == GameLogic.FairySF() || lib == GameLogic.Go() || lib == GameLogic.Backgammon()
 }
 
 object AnaLift {

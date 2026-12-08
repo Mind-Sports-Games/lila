@@ -134,6 +134,8 @@ export function convertVariantKeyToGameFamily(variantKey: VariantKey | DraughtsV
     case 'yonkoma10x10':
     case 'yonkoma12x12':
       return 'yonkoma';
+    case 'mangala':
+      return 'mangala';
     default:
       return 'chess';
   }

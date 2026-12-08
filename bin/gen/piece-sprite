@@ -127,6 +127,14 @@ oware_themes = [
 togyzkumalak_themes = [
   ['black_gloss', 'svg'],
 ]
+mangala_themes = [
+  ['red_mangala', 'svg'],
+  ['green_mangala', 'svg'],
+  ['blue_mangala', 'svg'],
+  ['grey_mangala', 'svg'],
+  ['green_numbers_mangala', 'svg'],
+  ['green_seed_mangala', 'svg'],
+]
 go_themes = [
   ['classic_stone', 'svg'],
   ['cross', 'svg']
@@ -741,6 +749,34 @@ oware_themes.map { |theme|
         "background-image:url('/assets/piece/" + 'oware/' + name + "/" + count + "." + ext + "')}"
   }.flatten
   File.open(dest_dir + 'oware-' + name + '.external.css', 'w') { |f| f.puts merge_rules(classes_oware).join("\n") }
+}
+
+# inline SVG mangala (stones as oware's, pits and stores share the role names)
+mangala_themes.map { |theme|
+  name = theme[0]
+  ext = theme[1]
+  classes_mangala = oware_roles.map { |role|
+    count = role.split('-')[0][1..-1]
+      file = source_dir + 'mangala/' + name + '/' + count + '.' + ext
+      File.open(file, 'r') do|image_file|
+        image = image_file.read
+        base64 = Base64.strict_encode64(image)
+        '.mangala.is2d .' + role + ', ' + '.is2d .variant-mangala' + ' .' + role + ' {' +
+          "background-image:url('data:image/" + types[ext] + base64 + "')}"
+      end
+  }.flatten
+  File.open(dest_dir + 'mangala-' + name + '.css', 'w') { |f| f.puts merge_rules(classes_mangala).join("\n") }
+}
+# external SVG mangala
+mangala_themes.map { |theme|
+  name = theme[0]
+  ext = theme[1]
+  classes_mangala = oware_roles.map { |role|
+    count = role.split('-')[0][1..-1]
+      '.mangala.is2d .' + role + ', ' + '.is2d .variant-mangala' + ' .' + role + ' {' +
+        "background-image:url('/assets/piece/" + 'mangala/' + name + "/" + count + "." + ext + "')}"
+  }.flatten
+  File.open(dest_dir + 'mangala-' + name + '.external.css', 'w') { |f| f.puts merge_rules(classes_mangala).join("\n") }
 }
 
 # inline SVG togyzkumalak

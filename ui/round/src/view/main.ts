@@ -278,6 +278,7 @@ export function main(ctrl: RoundController): VNode {
     'oware',
     'togyzkumalak',
     'bestemshe',
+    'mangala',
     'go9x9',
     'go13x13',
     'go19x19',
@@ -293,7 +294,8 @@ export function main(ctrl: RoundController): VNode {
     ? '.piece-letter'
     : '';
 
-  const showScoreBox = ctrl.data.hasGameScore && variantKey !== 'entropy';
+  // entropy shows its score on the pocket, and mangala in the stores on the board
+  const showScoreBox = ctrl.data.hasGameScore && !['entropy', 'mangala'].includes(variantKey);
 
   return ctrl.nvui
     ? ctrl.nvui.render(ctrl)

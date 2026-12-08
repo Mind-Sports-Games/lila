@@ -146,7 +146,7 @@ export function fenPlayerIndex(variant: VariantKey, fen: string) {
     return fen.split(':')[0] === 'W' ? 'p1' : 'p2';
   }
   if (isFiveInARow(variant)) return fiveInARowSeatToMove(fen);
-  const p2String = ['oware', 'togyzkumalak', 'bestemshe'].includes(variant) ? ' N' : ' b';
+  const p2String = ['oware', 'togyzkumalak', 'bestemshe', 'mangala'].includes(variant) ? ' N' : ' b';
   return fen.indexOf(p2String) > 0 ? 'p2' : 'p1';
 }
 
@@ -192,6 +192,7 @@ const noFishnetVariants: VariantKey[] = [
   'oware',
   'togyzkumalak',
   'bestemshe',
+  'mangala',
   'go9x9',
   'go13x13',
   'go19x19',

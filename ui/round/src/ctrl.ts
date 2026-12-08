@@ -327,6 +327,7 @@ export default class RoundController {
         'oware',
         'togyzkumalak',
         'bestemshe',
+        'mangala',
         'amazons',
         'breakthroughtroyka',
         'minibreakthroughtroyka',
@@ -720,7 +721,14 @@ export default class RoundController {
         this.ply++;
       }
       this.turnCount = o.turnCount;
-      const variantCanStillHavePieceAtActionKey = ['togyzkumalak', 'bestemshe', 'backgammon', 'hyper', 'nackgammon'];
+      const variantCanStillHavePieceAtActionKey = [
+        'togyzkumalak',
+        'bestemshe',
+        'mangala',
+        'backgammon',
+        'hyper',
+        'nackgammon',
+      ];
       const allowChessgroundAction =
         !(
           variantCanStillHavePieceAtActionKey.includes(d.game.variant.key) && playedPlayerIndex === d.player.playerIndex
@@ -735,6 +743,7 @@ export default class RoundController {
           stratUtils.uci2move(o.uci)![1] as cg.Key,
         );
       } else if (o.uci.includes('^') && allowChessgroundAction) {
+        if (d.game.variant.key === 'mangala') sound.move();
         this.chessground.liftNoAnim(o.uci.slice(1) as cg.Key);
       } else {
         // This block needs to be idempotent, even for castling moves in
@@ -749,7 +758,9 @@ export default class RoundController {
             allowChessgroundAction
           ) {
             if (
-              ['oware', 'togyzkumalak', 'bestemshe', 'backgammon', 'hyper', 'nackgammon'].includes(d.game.variant.key)
+              ['oware', 'togyzkumalak', 'bestemshe', 'mangala', 'backgammon', 'hyper', 'nackgammon'].includes(
+                d.game.variant.key,
+              )
             ) {
               this.chessground.moveNoAnim(keys[0], keys[1]);
             } else {
@@ -831,6 +842,8 @@ export default class RoundController {
           this.chessground.redrawAll();
         }
       }
+      // the stores are only in the fen's scores, so the board always takes the server's position
+      if (d.game.variant.key === 'mangala') this.chessground.set({ fen: o.fen });
       if (['backgammon', 'hyper', 'nackgammon'].includes(d.game.variant.key)) {
         this.chessground.redrawAll(); //dice, extra button updates etc.
       }
