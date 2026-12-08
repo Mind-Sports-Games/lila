@@ -90,6 +90,13 @@ final class Library(env: Env) extends LilaController(env) {
               .so(me => env.team.cached.teamIds(me.id).dmap(_.contains(id)))
               .dmap(joined => libraryBits.OfficialTeam(id, joined).some)
           }
+          favCount <- env.user.cached.favVariantCount(variant.key)
+          active   <- env.game.libraryStats.mostActive(variant.key)
+          latest   <- env.user.favVariantLatest.get(variant.key)
+          winners  <- env.tournament.winners.all.dmap(_.variants.get(variant.key))
+          _ <- env.user.lightUserApi.preloadMany(
+            winners.so(_.userIds) ::: latest.map(_.u).toList ::: active.map(_.userId)
+          )
         } yield Ok(
           views.html.library
             .show(
@@ -97,6 +104,8 @@ final class Library(env: Env) extends LilaController(env) {
               monthlyGameData,
               winRates,
               leaderboard,
+              libraryBits.Community(favCount, active, latest),
+              winners,
               filteredTours,
               featuredGame,
               dailyPuzzle,

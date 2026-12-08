@@ -410,6 +410,9 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       (favs.isEmpty so coll.unsetField($id(id), F.favVariants).void) inject favs.toSet
     }
 
+  private[user] def countFavVariant(key: String): Fu[Int] =
+    coll.countSel($doc(F.favVariants -> key) ++ enabledSelect)
+
   def setKid(user: User, v: Boolean) = coll.updateField($id(user.id), F.kid, v).void
 
   def isKid(id: ID) = coll.exists($id(id) ++ $doc(F.kid -> true))
@@ -650,6 +653,13 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def filterEnabled(userIds: Seq[User.ID]): Fu[Set[User.ID]] =
     coll.distinctEasy[String, Set](F.id, $inIds(userIds) ++ enabledSelect, ReadPreference.secondaryPreferred)
+
+  def filterNotLameNoBot(userIds: Seq[User.ID]): Fu[Set[User.ID]] =
+    coll.distinctEasy[String, Set](
+      F.id,
+      $inIds(userIds) ++ enabledNoBotSelect ++ notLame,
+      ReadPreference.secondaryPreferred
+    )
 
   def userIdsWithRoles(roles: List[String]): Fu[Set[User.ID]] =
     coll.distinctEasy[String, Set]("_id", $doc("roles".$in(roles)))

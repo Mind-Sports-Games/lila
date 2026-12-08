@@ -1,5 +1,20 @@
 @import '../../analyse/css/study/list-widget';
 
+@mixin library-studies-beside {
+  display: flex;
+  flex-flow: column;
+
+  .studies {
+    flex: 1 1 16em;
+    min-height: 0;
+    max-height: max-content;
+    overflow-y: auto;
+    // the tiles hide their overflow, so without this the rows shrink to fit instead of scrolling
+    grid-auto-rows: max-content;
+    align-content: start;
+  }
+}
+
 .library-all {
   display: flex;
   flex-flow: column;
@@ -538,7 +553,7 @@
     }
 
     @include breakpoint($mq-small) {
-      max-width: 950px;
+      max-width: 1100px;
 
       .start {
         text-align: center;
@@ -585,23 +600,106 @@
         }
       }
 
-      .library__studies--beside-leaderboard {
-        display: flex;
-        flex-flow: column;
-
-        .studies {
-          flex: 1 1 0;
-          min-height: 0;
-          overflow-y: auto;
-          // the tiles hide their overflow, so without this the rows shrink to fit instead of scrolling
-          grid-auto-rows: max-content;
-          align-content: start;
+      // the studies come last: beside another block they take its height and scroll, alone on their
+      // row they run full width at their own height
+      @include breakpoint($mq-not-x-large) {
+        .library__studies:nth-child(even) {
+          @include library-studies-beside;
         }
       }
 
       .library-stats-table,
       #library_chart_area {
         max-width: 100%;
+      }
+    }
+
+    // three columns: the page takes the whole main column
+    @include breakpoint($mq-x-large) {
+      max-width: none;
+
+      .library__blocks > div {
+        flex-basis: calc((100% - 2em) / 3);
+        min-width: 0;
+      }
+
+      // a third of the row is narrower than the longest tournament line: the name gives way
+      .tournaments td.name {
+        width: 100%;
+        max-width: 0;
+      }
+
+      .library__studies:not(:nth-child(3n + 1)) {
+        @include library-studies-beside;
+      }
+    }
+
+    .library-title {
+      @include fluid-size('font-size', 20px, 40px);
+
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+
+      h1 {
+        margin: 0;
+        font-size: inherit;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .library-back {
+        justify-self: start;
+      }
+
+      &__icon {
+        justify-self: end;
+      }
+    }
+
+    .library-header__fav {
+      display: flex;
+      justify-content: center;
+      padding: 0 1em;
+      margin-bottom: 0.7em;
+    }
+
+    .library-fav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.3em 1.1em;
+      border: 1px solid fade-out($c-color-choice-font-default, 0.4);
+      border-radius: 999px;
+      background: none;
+      color: $c-color-choice-font-default;
+      font-weight: normal;
+      cursor: pointer;
+
+      @include transition(background);
+
+      .fav-star {
+        color: inherit;
+
+        &::before {
+          font-size: 1.2em;
+        }
+      }
+
+      // a touch screen keeps :hover after a tap, so only a real pointer gets it
+      @media (hover: hover) {
+        &:hover {
+          background: fade-out($c-color-choice-font-default, 0.9);
+        }
+      }
+
+      &[aria-pressed='true'] {
+        background: fade-out($c-color-choice-font-default, 0.82);
+      }
+
+      &__count:not(:empty)::before {
+        content: '·';
+        margin-right: 0.4em;
+        font-size: 1em;
       }
     }
   }
@@ -641,12 +739,10 @@
     }
 
     li {
-      ::before {
-        font-size: unset;
-      }
       width: 100%;
       display: flex;
       justify-content: space-between;
+      gap: 1em;
       white-space: nowrap;
       padding: 0.7rem 1.2rem 0.7rem 0.5rem;
       background: $c-bg-zebra;
@@ -658,6 +754,10 @@
 
     .user-link {
       @extend %ellipsis;
+
+      ::before {
+        font-size: unset;
+      }
     }
 
     &__team {
@@ -665,5 +765,11 @@
       justify-content: center;
       padding: 1em;
     }
+  }
+
+  .library__active__latest {
+    padding: 0.7em 1em;
+    border-top: $border;
+    color: $c-font-dim;
   }
 }

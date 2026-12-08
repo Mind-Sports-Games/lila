@@ -36,9 +36,13 @@ final class Favourites(env: Env) extends LilaController(env) {
 
   private def toggle(me: UserModel, keys: List[String])(implicit ctx: Context) =
     ToggleLimitPerUser(me.id) {
-      env.user.repo.setFavVariants(me.id, keys, getBool("v")) map { favs =>
+      val on = getBool("v")
+      env.user.repo.setFavVariants(me.id, keys, on) flatMap { favs =>
         if (favs.nonEmpty) tickProgress(me.id, lila.progress.Step.ChooseGames)
-        JsonOk(Json.obj("favourites" -> favs.toList.sorted))
+        val changed = keys.filter(k => me.favVariants(k) != on)
+        env.user.cached.favVariantsChanged(changed)
+        env.user.favVariantLatest.starred(me, changed, on).recoverDefault(()) inject
+          JsonOk(Json.obj("favourites" -> favs.toList.sorted))
       }
     }(rateLimitedFu)
 }

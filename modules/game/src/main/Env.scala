@@ -63,7 +63,7 @@ final class Env(
 
   lazy val favoriteOpponents = wire[FavoriteOpponents]
 
-  lazy val libraryStats = new LibraryStats(db(config.gameColl), userRepo, cacheApi)
+  lazy val libraryStats = new LibraryStats(db(config.gameColl), userRepo, cacheApi, mongoCache)
 
   lazy val rematches = Rematches(
     lila.memo.CacheApi.scaffeineNoScheduler

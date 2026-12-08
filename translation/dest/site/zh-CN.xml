@@ -881,4 +881,12 @@
   <string name="signUpDescription">注册免费的 PlayStrategy 账号，在线玩国际象棋、跳棋、围棋、双陆棋、黑白棋等 40 多种桌游：积分对局、锦标赛、谜题和分析，无广告。</string>
   <string name="officialTeam">官方团队</string>
   <string name="joinTheOfficialTeam">加入官方团队</string>
+  <string name="addToFavourites">添加到收藏</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="other">%s 位玩家收藏了这个游戏</item>
+  </plurals>
+  <string name="inYourFavourites">已在收藏中</string>
+  <string name="latestToFavouriteIt">最近收藏的玩家：%s</string>
+  <string name="mostActiveInThePastYear">最活跃（近一年）</string>
+  <string name="recentTournamentWinners">近期锦标赛赢家</string>
 </resources>

@@ -62,6 +62,7 @@ Play fast and return to the lobby to play more games and win more points.</strin
   <string name="wildcard">Wildcard</string>
   <string name="shield">Shield</string>
   <string name="yearly">Yearly</string>
+  <string name="introductory">Introductory</string>
   <string name="cycleDescription">Hourly arenas at set times of day. Each slot belongs to a game group and rotates through its variants.</string>
   <string name="wildcardDescription">Fills the hours no other tournament is using, in the same format as Cycle but with a random variant.</string>
   <string name="shieldDescription">Held monthly for each variant, and monthly or weekly for some medleys. The winner holds the shield until the next one.</string>

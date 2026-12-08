@@ -18,6 +18,8 @@ db.f_topic.createIndex({ categId: 1, updatedAt: -1, troll: 1 });
 db.f_topic.createIndex({ categId: 1, slug: 1 });
 db.f_topic.createIndex({ categId: 1 }, { partialFilterExpression: { sticky: true } });
 
+db.fav_variant_latest.createIndex({ v: 1, at: -1 }, { partialFilterExpression: { on: true } });
+
 db.game5.createIndex({ ca: -1 });
 db.game5.createIndex({ us: 1, ca: -1 });
 db.game5.createIndex({ 'pgni.user': 1, 'pgni.ca': -1 }, { sparse: 1 });
@@ -142,6 +144,7 @@ db.user4.createIndex({ title: 1 }, { partialFilterExpression: { title: { $exists
 db.user4.createIndex({ email: 1 }, { unique: true, partialFilterExpression: { email: { $exists: 1 } } });
 db.user4.createIndex({ roles: 1 }, { partialFilterExpression: { roles: { $exists: 1 } } });
 db.user4.createIndex({ prevEmail: 1 }, { sparse: 1 });
+db.user4.createIndex({ favVariants: 1 }, { partialFilterExpression: { favVariants: { $exists: true } } });
 db.user4.createIndex(
   { mustConfirmEmail: 1 },
   { partialFilterExpression: { mustConfirmEmail: { $exists: 1 } }, expireAfterSeconds: 3600 * 24 * 3 },

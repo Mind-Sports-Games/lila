@@ -62,6 +62,8 @@ final class Env(
 
   lazy val cached: Cached = wire[Cached]
 
+  lazy val favVariantLatest = new FavVariantLatest(db(CollName("fav_variant_latest")), cacheApi)
+
   private lazy val passHasher = new PasswordHasher(
     secret = config.passwordBPassSecret,
     logRounds = 10,
