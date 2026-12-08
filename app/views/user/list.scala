@@ -18,6 +18,7 @@ object list {
     views.html.base.layout(
       title = trans.players.txt(),
       moreCss = cssTag("user.list"),
+      moreJs = frag(ctx.isAuth.option(jsModule("favHighlight"))),
       wrapClass = "full-screen-force",
       openGraph = lila.app.ui
         .OpenGraph(
@@ -42,7 +43,10 @@ object list {
             })
           ),
           div(cls := "community__leaders")(
-            h2(trans.leaderboard()),
+            div(cls := "fav-highlight-head")(
+              h2(trans.leaderboard()),
+              views.html.tournament.bits.favHighlight
+            ),
             div(cls := "leaderboards")(
               userTopActive(nbAllTime, trans.activePlayers(), icon = 'U'.some),
               userTopPerf(leaderboards.bullet, PerfType.orDefault("bullet")),
@@ -127,12 +131,10 @@ object list {
 */
 
 
-  private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit ctx: Context) =
-    st.section(cls := "user-top")(
-      h2(
-        cls      := ("text" -> true) :: favMark(List(PerfType.variantOf(perfType)), favVariants),
-        dataIcon := perfType.iconChar
-      )(
+  private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit ctx: Context) = {
+    val fav = favMark(List(PerfType.variantOf(perfType)), favVariants)
+    st.section(cls := List("user-top fav-item" -> true, "favourite" -> fav.contains("fav" -> true)))(
+      h2(cls := ("text" -> true) :: fav, dataIcon := perfType.iconChar)(
         perfType.trans
           // a(href := routes.User.topNb(200, perfType.key))(perfType.trans)
       ),
@@ -143,6 +145,7 @@ object list {
         )
       })
     )
+  }
 
   private def userTopActive(users: List[User.LightCount], hTitle: Frag, icon: Option[Char])(implicit
       ctx: Context

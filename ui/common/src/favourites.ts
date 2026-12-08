@@ -22,3 +22,11 @@ export const isFavTournament = (tour: TournamentGames, favs: Set<string>): boole
 
 export const favTournamentMark = (tour: TournamentGames, favs: Set<string>): Record<string, boolean> =>
   favMark(tournamentGames(tour), favs);
+
+export const bindFavHighlight = (page: HTMLElement, toggle: HTMLElement): void =>
+  toggle.addEventListener('click', () => {
+    const on = toggle.getAttribute('aria-pressed') !== 'true';
+    page.classList.toggle('fav-only', on);
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.querySelector('.fav-star')?.classList.toggle('on', on);
+  });

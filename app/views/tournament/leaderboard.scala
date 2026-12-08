@@ -19,15 +19,15 @@ object leaderboard {
       a(title := w.tourName, href := routes.Tournament.show(w.tourId))(freq)
     )
 
-  private val section = st.section(cls := "tournament-leaderboards__item")
-
   private def freqWinners(
       fws: lila.tournament.FreqWinners,
       perfIcon: Char,
       name: String,
       fav: List[(String, Boolean)]
   )(implicit lang: Lang) =
-    section(
+    st.section(
+      cls := List("tournament-leaderboards__item fav-item" -> true, "favourite" -> fav.contains("fav" -> true))
+    )(
       h2(cls := ("text" -> true) :: fav, dataIcon := perfIcon)(name),
       ul(
         fws.yearly.map { w =>
@@ -65,6 +65,7 @@ object leaderboard {
     views.html.base.layout(
       title = "Tournament leaderboard",
       moreCss = cssTag("tournament.leaderboard"),
+      moreJs = frag(ctx.isAuth.option(jsModule("favHighlight"))),
       wrapClass = "full-screen-force"
     ) {
       /*def eliteWinners =
@@ -97,7 +98,7 @@ object leaderboard {
       main(cls := "page-menu")(
         views.html.user.bits.communityMenu("tournament"),
         div(cls := "page-menu__content box box-pad")(
-          h1("Tournament winners"),
+          div(cls := "fav-highlight-head")(h1("Tournament winners"), bits.favHighlight),
           div(cls := "tournament-leaderboards")(
             /*eliteWinners,
             freqWinners(winners.hyperbullet, PerfType.orDefaultSpeed("bullet"), "HyperBullet"),
