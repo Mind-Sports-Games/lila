@@ -84,6 +84,15 @@ final class Cached(
     }
   }
 
+  private val favVariantCountCache = cacheApi[String, Int](128, "user.favVariants.count") {
+    _.expireAfterWrite(1 hour)
+      .buildAsyncFuture(userRepo.countFavVariant)
+  }
+
+  def favVariantCount(variantKey: String): Fu[Int] = favVariantCountCache.get(variantKey)
+
+  def favVariantsChanged(keys: List[String]): Unit = keys foreach favVariantCountCache.invalidate
+
   private val first50OnlineCache = cacheApi.unit[List[User]] {
     _.refreshAfterWrite(1 minute)
       .buildAsyncFuture { _ =>

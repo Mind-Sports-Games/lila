@@ -1010,4 +1010,15 @@
   <string name="signUpDescription">Создайте бесплатный аккаунт на PlayStrategy и играйте онлайн в шахматы, шашки, го, нарды, отелло и более 40 настольных игр. Рейтинговые партии, турниры, задачи и анализ, без рекламы.</string>
   <string name="officialTeam">Официальный клуб</string>
   <string name="joinTheOfficialTeam">Вступить в официальный клуб</string>
+  <string name="addToFavourites">Добавить в избранное</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="one">%s игрок добавил эту игру в избранное</item>
+    <item quantity="few">%s игрока добавили эту игру в избранное</item>
+    <item quantity="many">%s игроков добавили эту игру в избранное</item>
+    <item quantity="other">%s игроков добавили эту игру в избранное</item>
+  </plurals>
+  <string name="inYourFavourites">В вашем избранном</string>
+  <string name="latestToFavouriteIt">Последним добавил в избранное: %s</string>
+  <string name="mostActiveInThePastYear">Самые активные (за год)</string>
+  <string name="recentTournamentWinners">Недавние победители турниров</string>
 </resources>

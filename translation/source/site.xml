@@ -1210,4 +1210,12 @@ computer analysis, game chat and shareable URL.</string>
   <string name="notSupportedYet">Not supported yet</string>
   <string name="officialTeam">Official team</string>
   <string name="joinTheOfficialTeam">Join the official team</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="one">%s player favourites this game</item>
+    <item quantity="other">%s players favourite this game</item>
+  </plurals>
+  <string name="inYourFavourites">In your favourites</string>
+  <string name="latestToFavouriteIt">Latest to favourite it: %s</string>
+  <string name="mostActiveInThePastYear">Most active (past year)</string>
+  <string name="recentTournamentWinners">Recent tournament winners</string>
 </resources>

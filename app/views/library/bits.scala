@@ -86,6 +86,12 @@ object bits {
 
   case class OfficialTeam(id: String, joined: Boolean)
 
+  case class Community(
+      favCount: Int,
+      active: List[lila.game.LibraryStats.ActivePlayer],
+      latest: Option[lila.user.FavVariantLatest.Entry]
+  )
+
   def officialTeamName(variant: Variant): Option[String] =
     displayedGameGroups.find(_.variants.contains(variant)).map {
       case GameGroup.Chess() if !variant.standardVariant => "PlayStrategy Chess Variants"

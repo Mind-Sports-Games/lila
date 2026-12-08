@@ -936,4 +936,13 @@
   <string name="signUpDescription">Crea una cuenta gratuita en PlayStrategy para jugar al ajedrez, las damas, el go, el backgammon, Othello y más de 40 juegos de mesa online. Partidas clasificadas, torneos, problemas y análisis, sin anuncios.</string>
   <string name="officialTeam">Equipo oficial</string>
   <string name="joinTheOfficialTeam">Unirse al equipo oficial</string>
+  <string name="addToFavourites">Añadir a favoritos</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="one">%s jugador tiene este juego en favoritos</item>
+    <item quantity="other">%s jugadores tienen este juego en favoritos</item>
+  </plurals>
+  <string name="inYourFavourites">En tus favoritos</string>
+  <string name="latestToFavouriteIt">Último en añadirlo a favoritos: %s</string>
+  <string name="mostActiveInThePastYear">Más activos (último año)</string>
+  <string name="recentTournamentWinners">Ganadores recientes de torneos</string>
 </resources>
