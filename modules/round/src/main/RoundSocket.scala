@@ -5,8 +5,7 @@ import actorApi.round.*
 import akka.actor.{ ActorSystem, Cancellable, CoordinatedShutdown, Scheduler }
 import strategygames.format.Uci
 import strategygames.{ GameFamily, P1, P2, Player as PlayerIndex, Pos }
-import lila.clock.{ Centis, MoveMetrics }
-import lila.clock.Speed
+import lila.clock.{ Centis, MoveMetrics, Speed }
 import play.api.libs.json.*
 import scala.concurrent.duration.*
 import scala.concurrent.ExecutionContext

@@ -4,8 +4,7 @@ import strategygames.format.FEN
 import strategygames.variant.Variant
 import strategygames.chess.variant.Chess960
 import strategygames.{ GameFamily, Mode, P1, P2, Player as PlayerIndex }
-import lila.clock.ClockSpeed
-import lila.clock.Speed
+import lila.clock.{ ClockSpeed, Speed }
 
 import org.joda.time.DateTime
 import scala.util.Random

@@ -1,8 +1,7 @@
 package lila.setup
 
 import strategygames.{ Game as StratGame, GameFamily, GameLogic, Situation }
-import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed }
-import lila.clock.Speed
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed, Speed }
 import strategygames.variant.Variant
 import strategygames.format.FEN
 

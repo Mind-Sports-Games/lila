@@ -5,8 +5,7 @@ import strategygames.variant.Variant
 import lila.i18n.VariantKeys
 import lila.rating.PerfType
 
-import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed }
-import lila.clock.Speed
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed, Speed }
 
 case class PoolConfig(
     clock: ClockConfig,

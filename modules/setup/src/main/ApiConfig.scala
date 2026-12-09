@@ -4,8 +4,7 @@ import strategygames.variant.Variant
 import strategygames.chess.variant.{ Chess960, FromPosition, Standard }
 import strategygames.format.{ FEN, Forsyth }
 import strategygames.Mode
-import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed }
-import lila.clock.Speed
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed, Speed }
 
 import lila.game.PerfPicker
 import lila.lobby.PlayerIndex

@@ -34,8 +34,7 @@ import strategygames.{
   Swap2,
   Undo
 }
-import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase, ClockConfig, ClockSpeed, MoveMetrics }
-import lila.clock.Speed
+import lila.clock.{ ByoyomiClock, Centis, Clock, ClockBase, ClockConfig, ClockSpeed, MoveMetrics, Speed }
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 
