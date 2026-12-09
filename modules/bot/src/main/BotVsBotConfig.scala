@@ -1,8 +1,10 @@
 package lila.bot
 
-import strategygames.{ ClockConfig, GameLogic }
+import strategygames.GameLogic
+import lila.clock.ClockConfig
 import strategygames.variant.Variant
 import lila.common.LightUser
+import lila.variantCatalog.hasFishnet
 
 case class BotVsBotGame(
     p1: LightUser,

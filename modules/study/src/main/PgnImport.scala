@@ -1,7 +1,7 @@
 package lila.study
 
 import cats.data.Validated
-import strategygames.Centis
+import lila.clock.{ Centis, TimeControlTag }
 import strategygames.format.pgn.{ Dumper, Glyphs, ParsedPgn, San, Tags }
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.variant.Variant
@@ -47,7 +47,7 @@ object PgnImport {
               shapes = shapes,
               comments = comments,
               glyphs = Glyphs.empty,
-              clock = parsedPgn.tags.clockConfig.map(_.limit),
+              clock = TimeControlTag.config(parsedPgn.tags).map(_.limit),
               pocketData = replay.setup.situation.board.pocketData,
               children = Node.Children {
                 val variations = makeVariations(parsedPgn.sans.value, replay.setup, annotator)

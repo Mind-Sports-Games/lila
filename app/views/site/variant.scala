@@ -8,6 +8,7 @@ import lila.i18n.VariantKeys
 
 import strategygames.variant.Variant
 import views.html.library.bits as libraryBits
+import lila.variantCatalog.perfIcon
 
 object variant {
 

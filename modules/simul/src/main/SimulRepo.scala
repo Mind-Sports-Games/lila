@@ -27,7 +27,7 @@ final private[simul] class SimulRepo(val coll: Coll)(implicit ec: scala.concurre
     def writes(w: Writer, v: Variant) = $doc("gl" -> v.gameLogic.id, "v" -> v.id)
   }
 
-  import strategygames.ClockConfig
+  import lila.clock.ClockConfig
   implicit private val clockHandler: BSONHandler[ClockConfig]                    = clockConfigHandler
   implicit private val ClockBSONHandler: BSONDocumentHandler[SimulClock]         = Macros.handler[SimulClock]
   implicit private val PlayerBSONHandler: BSONDocumentHandler[SimulPlayer]       = Macros.handler[SimulPlayer]

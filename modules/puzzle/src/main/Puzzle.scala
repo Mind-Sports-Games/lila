@@ -2,7 +2,7 @@ package lila.puzzle
 
 import cats.data.NonEmptyList
 import strategygames.format.{ FEN, Forsyth, Uci }
-import strategygames.{ GameLogic, Player as PlayerIndex }
+import strategygames.{ Game, GameLogic, Player as PlayerIndex }
 import strategygames.variant.Variant
 
 import lila.rating.{ Glicko, PerfType }
@@ -16,7 +16,7 @@ case class Puzzle(
     lib: Int,
     variantId: Int,
     fen: FEN,
-    line: NonEmptyList[Uci.Move],
+    line: NonEmptyList[Uci],
     glicko: Glicko,
     plays: Int,
     vote: Float, // denormalized ratio of voteUp/voteDown
@@ -34,13 +34,12 @@ case class Puzzle(
       fm * 2 - playerIndex.fold(1, 2)
     }
 
-  // TODO suport all actions when adding more variants
-  lazy val fenAfterInitialMove: FEN = {
-    for {
-      sit1 <- Forsyth.<<<@(variant.gameLogic, variant, fen)
-      sit2 <- sit1.situation.move(line.head).toOption.map(_.situationAfter)
-    } yield Forsyth.>>(variant.gameLogic, sit2)
-  }.err(s"Can't apply puzzle $id first move")
+  lazy val fenAfterInitialMove: FEN =
+    Game(variant.gameLogic, variant.some, fen.some)
+      .applyUci(line.head)
+      .toOption
+      .map { case (game, _) => Forsyth.>>(variant.gameLogic, game) }
+      .err(s"Can't apply puzzle $id first move")
 
   def playerIndex = fen.player.fold[PlayerIndex](PlayerIndex.P1)(!_)
 }
@@ -60,6 +59,7 @@ object Puzzle {
     Variant.orDefault(GameLogic.Chess(), 7), // Atomic
     Variant.orDefault(GameLogic.Chess(), 8), // Horde
     Variant.orDefault(GameLogic.Chess(), 9), // Racing Kings
+    Variant.orDefault(GameLogic.Chess(), 10), // Crazyhouse
     Variant.orDefault(GameLogic.Chess(), 11) // Lines of Action
   )
 

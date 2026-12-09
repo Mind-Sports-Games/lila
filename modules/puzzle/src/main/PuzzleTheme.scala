@@ -266,6 +266,8 @@ object PuzzleTheme {
 
   val categorizedThreeCheckVariant = categorizedChessVariantBase ::: categorizedThreeCheck
 
+  val categorizedCrazyhouseVariant = categorizedChessVariantBase ::: categorizedMateIn2
+
   val categorizedXiangqi = categorizedMix ::: categorizedPhases ::: List[(I18nKey, List[PuzzleTheme])](
     trans.puzzle.motifs -> List(
       advancedPawn,
@@ -289,6 +291,7 @@ object PuzzleTheme {
     "atomic"        -> categorizedAtomicVariant,
     "horde"         -> categorizedHordeVariant,
     "racingKings"   -> categorizedRacingKingsVariant,
+    "crazyhouse"    -> categorizedCrazyhouseVariant,
     "linesOfAction" -> categorizedLinesOfAction
   )
 

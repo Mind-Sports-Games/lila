@@ -2,6 +2,7 @@ package lila.tournament
 
 import strategygames.variant.Variant
 import strategygames.GameFamily
+import lila.variantCatalog.exoticChessVariant
 
 object TournamentMedleyUtil {
 

@@ -76,7 +76,6 @@ final private class GameStarter(
         stratGame = strategygames.Game(
           pool.variant.gameLogic,
           situation = stratSit,
-          clock = pool.clock.toClock.some,
           // we have to do this to handle Backgammon variable start player
           plies = stratSit.player.fold(0, 1),
           turnCount = stratSit.player.fold(0, 1),
@@ -88,7 +87,8 @@ final private class GameStarter(
         mode = strategygames.Mode.Rated,
         source = Source.Pool,
         daysPerTurn = None,
-        pgnImport = None
+        pgnImport = None,
+        clock = pool.clock.toClock.some
       )
       .withId(id)
   }
@@ -173,7 +173,6 @@ final private class BotGameStarter(
         stratGame = strategygames.Game(
           pool.variant.gameLogic,
           situation = stratSit,
-          clock = pool.clock.toClock.some,
           // we have to do this to handle Backgammon variable start player
           plies = stratSit.player.fold(0, 1),
           turnCount = stratSit.player.fold(0, 1),
@@ -185,7 +184,8 @@ final private class BotGameStarter(
         mode = strategygames.Mode.Rated,
         source = Source.Pool,
         daysPerTurn = None,
-        pgnImport = None
+        pgnImport = None,
+        clock = pool.clock.toClock.some
       )
       .withId(id)
   }

@@ -124,7 +124,7 @@ final class BotJsonView(
   private def millisOf(pov: Pov): Int =
     pov.game.clock
       .map(_ match {
-        case bc: strategygames.ByoyomiClock =>
+        case bc: lila.clock.ByoyomiClock =>
           bc.remainingTime(pov.playerIndex).millis.toInt + (bc
             .players(pov.playerIndex)
             .byoyomi
@@ -138,33 +138,33 @@ final class BotJsonView(
   private def incOf(pov: Pov): Int =
     pov.game.clock
       .fold(0)(_ match {
-        case bc: strategygames.ByoyomiClock =>
+        case bc: lila.clock.ByoyomiClock =>
           if (bc.spentPeriodsOf(pov.playerIndex) == 0) bc.config.graceSeconds.seconds.toMillis.toInt
           else bc.config.byoyomi.millis.toInt
         case c => c.config.graceSeconds.seconds.toMillis.toInt
       })
 
-  implicit private val clockConfigWriter: OWrites[strategygames.ClockConfig] = OWrites { c =>
+  implicit private val clockConfigWriter: OWrites[lila.clock.ClockConfig] = OWrites { c =>
     c match {
-      case c: strategygames.Clock.Config =>
+      case c: lila.clock.Clock.Config =>
         Json.obj(
           "initial"   -> c.limit.millis,
           "increment" -> c.increment.millis,
           "clockType" -> "fischer"
         )
-      case c: strategygames.Clock.BronsteinConfig =>
+      case c: lila.clock.Clock.BronsteinConfig =>
         Json.obj(
           "initial"   -> c.limit.millis,
           "delay"     -> c.delay.millis,
           "clockType" -> "bronstein"
         )
-      case c: strategygames.Clock.SimpleDelayConfig =>
+      case c: lila.clock.Clock.SimpleDelayConfig =>
         Json.obj(
           "initial"   -> c.limit.millis,
           "delay"     -> c.delay.millis,
           "clockType" -> "usdelay"
         )
-      case c: strategygames.ByoyomiClock.Config =>
+      case c: lila.clock.ByoyomiClock.Config =>
         Json.obj(
           "initial"   -> c.limit.millis,
           "increment" -> c.increment.millis,

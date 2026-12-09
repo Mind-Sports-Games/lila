@@ -6,9 +6,10 @@ import play.api.libs.json.Json
 
 import lila.app.ui.ScalatagsTemplate.*
 import lila.rating.PerfType
-import strategygames.Speed
+import lila.clock.Speed
 import lila.tournament.{ Schedule, Tournament }
 import lila.user.User
+import lila.variantCatalog.perfIcon
 
 trait TournamentHelper { self: I18nHelper & DateHelper & UserHelper =>
 

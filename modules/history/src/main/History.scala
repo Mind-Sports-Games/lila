@@ -71,6 +71,7 @@ case class History(
     puzzle_atomic: RatingsMap,
     puzzle_horde: RatingsMap,
     puzzle_racingKings: RatingsMap,
+    puzzle_crazyhouse: RatingsMap,
     puzzle_linesOfAction: RatingsMap
 ) {
 
@@ -141,6 +142,7 @@ case class History(
       case "puzzle_atomic"          => puzzle_atomic
       case "puzzle_horde"           => puzzle_horde
       case "puzzle_racingKings"     => puzzle_racingKings
+      case "puzzle_crazyhouse"      => puzzle_crazyhouse
       case "puzzle_linesOfAction"   => puzzle_linesOfAction
       case "ultraBullet"            => ultraBullet
       case x                        => sys error s"No history for perf $x"
@@ -237,6 +239,7 @@ object History {
             puzzle_atomic = ratingsMap("puzzle_atomic"),
             puzzle_horde = ratingsMap("puzzle_horde"),
             puzzle_racingKings = ratingsMap("puzzle_racingKings"),
+            puzzle_crazyhouse = ratingsMap("puzzle_crazyhouse"),
             puzzle_linesOfAction = ratingsMap("puzzle_linesOfAction")
           )
         }

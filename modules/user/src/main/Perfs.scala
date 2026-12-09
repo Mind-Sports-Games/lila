@@ -1,6 +1,6 @@
 package lila.user
 
-import strategygames.Speed
+import lila.clock.Speed
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 
@@ -75,6 +75,7 @@ case class Perfs(
     puzzle_atomic: Perf,
     puzzle_horde: Perf,
     puzzle_racingKings: Perf,
+    puzzle_crazyhouse: Perf,
     puzzle_linesOfAction: Perf,
     storm: Perf.Storm,
     racer: Perf.Racer,
@@ -149,6 +150,7 @@ case class Perfs(
       "puzzle_atomic"          -> puzzle_atomic,
       "puzzle_horde"           -> puzzle_horde,
       "puzzle_racingKings"     -> puzzle_racingKings,
+      "puzzle_crazyhouse"      -> puzzle_crazyhouse,
       "puzzle_linesOfAction"   -> puzzle_linesOfAction
     )
 
@@ -280,6 +282,7 @@ case class Perfs(
     "puzzle_atomic"          -> puzzle_atomic,
     "puzzle_horde"           -> puzzle_horde,
     "puzzle_racingKings"     -> puzzle_racingKings,
+    "puzzle_crazyhouse"      -> puzzle_crazyhouse,
     "puzzle_linesOfAction"   -> puzzle_linesOfAction
   )
 
@@ -407,6 +410,7 @@ case object Perfs {
       p,
       p,
       p,
+      p,
       Perf.Storm.default,
       Perf.Racer.default,
       Perf.Streak.default
@@ -429,6 +433,7 @@ case object Perfs {
       puzzle_atomic = managedPuzzle,
       puzzle_horde = managedPuzzle,
       puzzle_racingKings = managedPuzzle,
+      puzzle_crazyhouse = managedPuzzle,
       puzzle_linesOfAction = managedPuzzle
     )
   }
@@ -507,6 +512,8 @@ case object Perfs {
         Some(PerfLens(_.puzzle_horde, (p, v) => p.copy(puzzle_horde = v)))
       case Variant.Chess(strategygames.chess.variant.RacingKings) =>
         Some(PerfLens(_.puzzle_racingKings, (p, v) => p.copy(puzzle_racingKings = v)))
+      case Variant.Chess(strategygames.chess.variant.Crazyhouse) =>
+        Some(PerfLens(_.puzzle_crazyhouse, (p, v) => p.copy(puzzle_crazyhouse = v)))
       case Variant.Chess(strategygames.chess.variant.LinesOfAction) =>
         Some(PerfLens(_.puzzle_linesOfAction, (p, v) => p.copy(puzzle_linesOfAction = v)))
       case _ => None
@@ -595,6 +602,7 @@ case object Perfs {
         puzzle_atomic = perf("puzzle_atomic"),
         puzzle_horde = perf("puzzle_horde"),
         puzzle_racingKings = perf("puzzle_racingKings"),
+        puzzle_crazyhouse = perf("puzzle_crazyhouse"),
         puzzle_linesOfAction = perf("puzzle_linesOfAction"),
         storm = r.getO[Perf.Storm]("storm") getOrElse Perf.Storm.default,
         racer = r.getO[Perf.Racer]("racer") getOrElse Perf.Racer.default,
@@ -672,6 +680,7 @@ case object Perfs {
         "puzzle_atomic"          -> notNew(o.puzzle_atomic),
         "puzzle_horde"           -> notNew(o.puzzle_horde),
         "puzzle_racingKings"     -> notNew(o.puzzle_racingKings),
+        "puzzle_crazyhouse"      -> notNew(o.puzzle_crazyhouse),
         "puzzle_linesOfAction"   -> notNew(o.puzzle_linesOfAction),
         "storm"                  -> (o.storm.nonEmpty.option(o.storm)),
         "racer"                  -> (o.racer.nonEmpty.option(o.racer)),

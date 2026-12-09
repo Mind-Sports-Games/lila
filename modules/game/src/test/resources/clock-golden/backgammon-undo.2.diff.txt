@@ -1,0 +1,7 @@
+after g1j1
+set pg: bin(generic:198502)
+set ps: bin(generic:820001000004000300000085050000008300850000000002)
+set hct: str("3/1,g1j1")
+set ud: [int(1)]
+set p: int(2)
+set cw: bin(generic:040f0800)

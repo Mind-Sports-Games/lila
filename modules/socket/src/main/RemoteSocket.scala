@@ -1,7 +1,8 @@
 package lila.socket
 
 import akka.actor.{ CoordinatedShutdown, Scheduler }
-import strategygames.{ Centis, Player as PlayerIndex }
+import strategygames.{ Player as PlayerIndex }
+import lila.clock.Centis
 import io.lettuce.core.*
 import io.lettuce.core.pubsub.StatefulRedisPubSubConnection as PubSub
 import java.util.concurrent.atomic.AtomicReference

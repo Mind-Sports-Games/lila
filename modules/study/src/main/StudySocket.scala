@@ -2,7 +2,7 @@ package lila.study
 
 import actorApi.Who
 import cats.data.Validated
-import strategygames.Centis
+import lila.clock.Centis
 import strategygames.format.pgn.{ Glyph, Glyphs, Tags }
 import strategygames.format.FEN
 import strategygames.variant.Variant

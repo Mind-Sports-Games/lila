@@ -5,8 +5,9 @@ import lila.game.{ Game, GameRepo, Pov }
 import lila.hub.Trouper
 import lila.i18n.VariantKeys
 import strategygames.variant.Variant
-import strategygames.{ GameGroup, GameLogic }
+import strategygames.GameLogic
 import cats.implicits.*
+import lila.variantCatalog.GameGroup
 
 final class Tv(
     gameRepo: GameRepo,
@@ -100,7 +101,9 @@ object Tv {
   import strategygames.entropy.variant as EV
   import strategygames.fiveinarow.variant as FIRV
   import strategygames.yonkoma.variant as YV
-  import strategygames.{ GameFamily, Speed as S }
+  import strategygames.GameFamily
+  import lila.clock.{ Speed as S }
+  import lila.variantCatalog.perfIcon
 
   case class Champion(user: LightUser, rating: Int, gameId: Game.ID)
   case class Champions(channels: Map[Channel, Champion]) {
@@ -926,7 +929,7 @@ object Tv {
   }
 
   // private def rated(min: Int)                           = (c: Candidate) => c.game.rated && hasMinRating(c.game, min)
-  private def speed(speed: strategygames.Speed)      = (c: Candidate) => c.game.speed == speed
+  private def speed(speed: lila.clock.Speed) = (c: Candidate) => c.game.speed == speed
   private case class VariantFilter(variants: List[Variant]) extends (Candidate => Boolean) {
     def apply(c: Candidate) = variants.contains(c.game.variant)
   }

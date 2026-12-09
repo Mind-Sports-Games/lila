@@ -1,20 +1,13 @@
 package lila.setup
 
-import strategygames.{
-  ByoyomiClock,
-  Clock,
-  ClockConfig,
-  Game as StratGame,
-  GameFamily,
-  GameLogic,
-  Situation,
-  Speed
-}
+import strategygames.{ Game as StratGame, GameFamily, GameLogic, Situation }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed, Speed }
 import strategygames.variant.Variant
 import strategygames.format.FEN
 
 import lila.game.Game
 import lila.lobby.PlayerIndex
+import lila.variantCatalog.{ baseVariant, fenVariant, hasFishnet }
 
 private[setup] trait Config {
 
@@ -51,7 +44,7 @@ private[setup] trait Config {
   lazy val creatorPlayerIndex = playerIndex.resolve
 
   def makeGame(v: Variant): StratGame =
-    StratGame(v.gameLogic, situation = Situation(v.gameLogic, v), clock = makeClock.map(_.toClock))
+    StratGame(v.gameLogic, situation = Situation(v.gameLogic, v))
 
   def makeGame: StratGame = makeGame(variant)
 
@@ -59,7 +52,7 @@ private[setup] trait Config {
 
   def validSpeed(isBot: Boolean) =
     !isBot || makeClock.fold(true) { c =>
-      Speed(c) >= Speed.Bullet
+      ClockSpeed(c) >= Speed.Bullet
     }
 
   def clockHasFischerTime        = isFischer && time + increment > 0
@@ -166,15 +159,14 @@ trait Positional { self: Config =>
           plies = sit.plies,
           turnCount = sit.turnCount,
           startedAtPly = sit.plies,
-          startedAtTurn = sit.turnCount,
-          clock = makeClock.map(_.toClock)
+          startedAtTurn = sit.turnCount
         )
         if (Forsyth.>>(sit.situation.gameLogic, game).initial)
           makeGame(Variant.libStandard(sit.situation.gameLogic)) -> none
         else game                                                -> baseState
       }
     }
-    val game = builder(stratGame)
+    val game = builder(stratGame).copy(clock = makeClock.map(_.toClock))
     state.fold(game) { sit =>
       game.copy(
         stratGame = game.stratGame.copy(

@@ -1,6 +1,7 @@
 package lila.lobby
 
-import strategygames.{ ClockConfig, GameLogic, Mode, Speed }
+import strategygames.{ GameLogic, Mode }
+import lila.clock.{ ClockConfig, ClockSpeed }
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 import play.api.i18n.Lang
@@ -11,6 +12,7 @@ import lila.rating.RatingRange
 import lila.socket.Socket.Sri
 import lila.user.User
 import lila.i18n.VariantKeys
+import lila.variantCatalog.playerColors
 
 // realtime chess, volatile
 case class Hook(
@@ -94,7 +96,7 @@ case class Hook(
       .contains(realVariant) && realVariant == poolVariant && randomPlayerIndex &&
       lila.pool.PoolList.clockStringSet.contains(clock.show)
 
-  def compatibleWithPool(poolClock: strategygames.ClockConfig, poolVariant: Variant) =
+  def compatibleWithPool(poolClock: lila.clock.ClockConfig, poolVariant: Variant) =
     compatibleWithPools(poolVariant) && clock == poolClock
 
   def toPool =
@@ -111,7 +113,7 @@ case class Hook(
       )
     )
 
-  private lazy val speed = Speed(clock)
+  private lazy val speed = ClockSpeed(clock)
 }
 
 object Hook {

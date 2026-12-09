@@ -39,20 +39,20 @@ private object BSONHandlers {
     def reads(r: Reader) =
       (r.intO("l"), r.intO("i"), r.intO("b"), r.intO("p"))
         .mapN((limit, inc, byoyomi, periods) =>
-          TimeControl.Clock(strategygames.ByoyomiClock.Config(limit, inc, byoyomi, periods))
+          TimeControl.Clock(lila.clock.ByoyomiClock.Config(limit, inc, byoyomi, periods))
         )
         .getOrElse(
           (r.strO("t").filter(_ == "bronstein"), r.intO("l"), r.intO("d"))
-            .mapN((_, limit, delay) => TimeControl.Clock(strategygames.Clock.BronsteinConfig(limit, delay)))
+            .mapN((_, limit, delay) => TimeControl.Clock(lila.clock.Clock.BronsteinConfig(limit, delay)))
             .getOrElse(
               (r.strO("t").filter(_ == "usdelay"), r.intO("l"), r.intO("d"))
                 .mapN((_, limit, delay) =>
-                  TimeControl.Clock(strategygames.Clock.SimpleDelayConfig(limit, delay))
+                  TimeControl.Clock(lila.clock.Clock.SimpleDelayConfig(limit, delay))
                 )
                 .getOrElse(
                   (r.intO("l"), r.intO("i"))
                     .mapN { (limit, inc) =>
-                      TimeControl.Clock(strategygames.Clock.Config(limit, inc))
+                      TimeControl.Clock(lila.clock.Clock.Config(limit, inc))
                     }
                     .orElse(
                       r.intO("d") map TimeControl.Correspondence.apply
@@ -63,12 +63,12 @@ private object BSONHandlers {
         )
     def writes(w: Writer, t: TimeControl) =
       t match {
-        case TimeControl.Clock(strategygames.Clock.Config(l, i))          => $doc("l" -> l, "i" -> i)
-        case TimeControl.Clock(strategygames.Clock.BronsteinConfig(l, d)) =>
+        case TimeControl.Clock(lila.clock.Clock.Config(l, i))          => $doc("l" -> l, "i" -> i)
+        case TimeControl.Clock(lila.clock.Clock.BronsteinConfig(l, d)) =>
           $doc("t" -> "bronstein", "l" -> l, "d" -> d)
-        case TimeControl.Clock(strategygames.Clock.SimpleDelayConfig(l, d)) =>
+        case TimeControl.Clock(lila.clock.Clock.SimpleDelayConfig(l, d)) =>
           $doc("t" -> "usdelay", "l" -> l, "d" -> d)
-        case TimeControl.Clock(strategygames.ByoyomiClock.Config(l, i, b, p)) =>
+        case TimeControl.Clock(lila.clock.ByoyomiClock.Config(l, i, b, p)) =>
           $doc("l" -> l, "i" -> i, "b" -> b, "p" -> p)
         case TimeControl.Correspondence(d) => $doc("d" -> d)
         case TimeControl.Unlimited         => $empty

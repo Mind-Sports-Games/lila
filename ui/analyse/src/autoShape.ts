@@ -1,47 +1,9 @@
 import { winningChances } from 'ceval';
-import * as cg from 'chessground/types';
 import { opposite } from 'chessground/util';
-import { DrawModifiers, DrawShape } from 'chessground/draw';
+import { DrawShape } from 'chessground/draw';
 import AnalyseCtrl from './ctrl';
+import { shapes as stratShapes } from 'stratutils';
 import { variantClassFromKey } from 'stratops/variants/util';
-
-function pieceDrop(key: cg.Key, role: cg.Role, playerIndex: PlayerIndex): DrawShape {
-  return {
-    orig: key,
-    piece: {
-      playerIndex,
-      role,
-      scale: 0.8,
-    },
-    brush: 'green',
-  };
-}
-
-export function makeShapesFromUci(
-  playerIndex: PlayerIndex,
-  uci: Uci,
-  brush: string,
-  variant: VariantKey = 'standard',
-  modifiers?: DrawModifiers,
-): DrawShape[] {
-  const move = variantClassFromKey(variant).parseLexicalUci(uci);
-  if (move === undefined) return [];
-
-  const to = move.to;
-  const dropRole = move.dropRole;
-  if (dropRole !== undefined) return [{ orig: to, brush }, pieceDrop(to, dropRole, playerIndex)];
-
-  const shapes: DrawShape[] = [
-    {
-      orig: move.from,
-      dest: to,
-      brush,
-      modifiers,
-    },
-  ];
-  if (move.promotion) shapes.push(pieceDrop(to, move.promotion, playerIndex));
-  return shapes;
-}
 
 export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   const variant = ctrl.data.game.variant.key;
@@ -49,10 +11,10 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   const rPlayerIndex = opposite(playerIndex);
   if (ctrl.practice) {
     const hovering = ctrl.practice.hovering();
-    if (hovering) return makeShapesFromUci(playerIndex, hovering.uci, 'green', variant);
+    if (hovering) return stratShapes.makeShapesFromUci(playerIndex, hovering.uci, 'green', variant);
     const hint = ctrl.practice.hinting();
     if (hint) {
-      if (hint.mode === 'move') return makeShapesFromUci(playerIndex, hint.uci, 'paleBlue', variant);
+      if (hint.mode === 'move') return stratShapes.makeShapesFromUci(playerIndex, hint.uci, 'paleBlue', variant);
       else
         return [
           {
@@ -70,25 +32,26 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   let shapes: DrawShape[] = [],
     badNode;
   if (ctrl.retro && (badNode = ctrl.retro.showBadNode())) {
-    return makeShapesFromUci(playerIndex, badNode.uci!, 'paleRed', variant, {
+    return stratShapes.makeShapesFromUci(playerIndex, badNode.uci!, 'paleRed', variant, {
       lineWidth: 8,
     });
   }
   if (hovering && hovering.fen === nFen)
-    shapes = shapes.concat(makeShapesFromUci(playerIndex, hovering.uci, 'paleBlue', variant));
+    shapes = shapes.concat(stratShapes.makeShapesFromUci(playerIndex, hovering.uci, 'paleBlue', variant));
   if (ctrl.showAutoShapes() && ctrl.showComputer()) {
-    if (nEval.best) shapes = shapes.concat(makeShapesFromUci(rPlayerIndex, nEval.best, 'paleGreen', variant));
+    if (nEval.best)
+      shapes = shapes.concat(stratShapes.makeShapesFromUci(rPlayerIndex, nEval.best, 'paleGreen', variant));
     if (!hovering && parseInt(instance.multiPv())) {
       let nextBest = ctrl.nextNodeBest();
       if (!nextBest && instance.enabled() && nCeval) nextBest = nCeval.pvs[0].moves[0];
-      if (nextBest) shapes = shapes.concat(makeShapesFromUci(playerIndex, nextBest, 'paleBlue', variant));
+      if (nextBest) shapes = shapes.concat(stratShapes.makeShapesFromUci(playerIndex, nextBest, 'paleBlue', variant));
       if (instance.enabled() && nCeval && nCeval.pvs[1] && !(ctrl.threatMode() && nThreat && nThreat.pvs.length > 2)) {
         nCeval.pvs.forEach(function (pv) {
           if (pv.moves[0] === nextBest) return;
           const shift = winningChances.povDiff(playerIndex, nCeval.pvs[0], pv);
           if (shift >= 0 && shift < 0.2) {
             shapes = shapes.concat(
-              makeShapesFromUci(playerIndex, pv.moves[0], 'paleGrey', variant, {
+              stratShapes.makeShapesFromUci(playerIndex, pv.moves[0], 'paleGrey', variant, {
                 lineWidth: Math.round(12 - shift * 50), // 12 to 2
               }),
             );
@@ -100,13 +63,15 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   if (instance.enabled() && ctrl.threatMode() && nThreat) {
     const [pv0, ...pv1s] = nThreat.pvs;
 
-    shapes = shapes.concat(makeShapesFromUci(rPlayerIndex, pv0.moves[0], pv1s.length > 0 ? 'paleRed' : 'red'));
+    shapes = shapes.concat(
+      stratShapes.makeShapesFromUci(rPlayerIndex, pv0.moves[0], pv1s.length > 0 ? 'paleRed' : 'red', variant),
+    );
 
     pv1s.forEach(function (pv) {
       const shift = winningChances.povDiff(rPlayerIndex, pv, pv0);
       if (shift >= 0 && shift < 0.2) {
         shapes = shapes.concat(
-          makeShapesFromUci(rPlayerIndex, pv.moves[0], 'paleRed', variant, {
+          stratShapes.makeShapesFromUci(rPlayerIndex, pv.moves[0], 'paleRed', variant, {
             lineWidth: Math.round(11 - shift * 45), // 11 to 2
           }),
         );

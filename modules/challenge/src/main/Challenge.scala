@@ -3,7 +3,8 @@ package lila.challenge
 import strategygames.format.FEN
 import strategygames.variant.Variant
 import strategygames.chess.variant.Chess960
-import strategygames.{ GameFamily, Mode, P1, P2, Player as PlayerIndex, Speed }
+import strategygames.{ GameFamily, Mode, P1, P2, Player as PlayerIndex }
+import lila.clock.{ ClockSpeed, Speed }
 
 import org.joda.time.DateTime
 import scala.util.Random
@@ -13,6 +14,7 @@ import lila.i18n.{ I18nKey, I18nKeys }
 import play.api.i18n.Lang
 import lila.rating.PerfType
 import lila.user.User
+import lila.variantCatalog.fenVariant
 
 case class Challenge(
     _id: String,
@@ -205,13 +207,13 @@ object Challenge {
   object TimeControl {
     case object Unlimited                               extends TimeControl
     case class Correspondence(days: Int)                extends TimeControl
-    case class Clock(config: strategygames.ClockConfig) extends TimeControl {
+    case class Clock(config: lila.clock.ClockConfig) extends TimeControl {
       // All durations are expressed in seconds
       def limit = config.limit
       // TODO: This should be renamed to properly reflect that it also
       //       represents Bronstein and SimpleDelay and not just increment
       def increment = config match {
-        case c: strategygames.ByoyomiClock.Config => c.byoyomiSeconds
+        case c: lila.clock.ByoyomiClock.Config => c.byoyomiSeconds
         case c                                    => c.graceSeconds
       }
       def show = config.show
@@ -228,7 +230,7 @@ object Challenge {
 
   private def speedOf(timeControl: TimeControl) =
     timeControl match {
-      case TimeControl.Clock(config) => Speed(config)
+      case TimeControl.Clock(config) => ClockSpeed(config)
       case _                         => Speed.Correspondence
     }
 

@@ -9,8 +9,7 @@ import lila.app.ui.ScalatagsTemplate.*
 import lila.hub.LeaderTeam
 import lila.tournament.{ Condition, Tournament, TournamentForm }
 import lila.i18n.VariantKeys
-
-import strategygames.GameGroup
+import lila.variantCatalog.GameGroup
 
 object form {
 

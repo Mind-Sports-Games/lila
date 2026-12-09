@@ -10,6 +10,7 @@ import org.joda.time.DateTime
 import org.joda.time.Days
 import org.joda.time.format.DateTimeFormat
 import lila.game.{ MonthlyGameData, WinRatePercentages }
+import lila.variantCatalog.hasFishnet
 
 object bits {
   def transformData(data: List[MonthlyGameData]): List[(String, String, Long)] =

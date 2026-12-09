@@ -1,6 +1,7 @@
 package lila.setup
 
-import strategygames.{ ByoyomiClock, GameFamily, GameLogic, Mode, Speed }
+import strategygames.{ GameFamily, GameLogic, Mode }
+import lila.clock.{ ByoyomiClock, ClockSpeed }
 import strategygames.variant.Variant
 import lila.game.Game
 import lila.lobby.PlayerIndex
@@ -35,7 +36,7 @@ case class HookConfig(
 
   private def perfType = lila.game.PerfPicker.perfType(makeSpeed, variant, makeDaysPerTurn)
 
-  def makeSpeed = Speed(makeClock)
+  def makeSpeed = ClockSpeed(makeClock)
 
   def fixPlayerIndex =
     copy(

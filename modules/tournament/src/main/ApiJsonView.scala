@@ -9,6 +9,7 @@ import lila.user.LightUserApi
 import lila.i18n.VariantKeys
 
 import strategygames.variant.Variant
+import lila.variantCatalog.perfIcon
 
 final class ApiJsonView(lightUserApi: LightUserApi)(implicit ec: scala.concurrent.ExecutionContext) {
 

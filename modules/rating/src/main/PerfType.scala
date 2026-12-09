@@ -1,10 +1,12 @@
 package lila.rating
 
-import strategygames.{ Centis, GameFamily, GameLogic, Speed }
+import strategygames.{ GameFamily, GameLogic }
+import lila.clock.{ Centis, Speed }
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 
 import lila.i18n.{ I18nKeys, VariantKeys }
+import lila.variantCatalog.{ perfIcon, perfId }
 
 sealed abstract class PuzzlePerf(
     val gameFamily: GameFamily,
@@ -69,6 +71,15 @@ object PuzzlePerf {
         name = "Racing Kings Training",
         title = "Racing Kings tactics trainer",
         iconChar = Variant.orDefault(GameLogic.Chess(), "racingKings").perfIcon
+      )
+  case object CrazyhousePuzzle
+      extends PuzzlePerf(
+        GameFamily.Chess(),
+        1000018,
+        key = "puzzle_crazyhouse",
+        name = "Crazyhouse Training",
+        title = "Crazyhouse tactics trainer",
+        iconChar = Variant.orDefault(GameLogic.Chess(), "crazyhouse").perfIcon
       )
   case object LinesOfActionPuzzle
       extends PuzzlePerf(
@@ -138,6 +149,7 @@ object PerfType {
       new PerfType(Right(PuzzlePerf.AtomicPuzzle)),
       new PerfType(Right(PuzzlePerf.HordePuzzle)),
       new PerfType(Right(PuzzlePerf.RacingKingsPuzzle)),
+      new PerfType(Right(PuzzlePerf.CrazyhousePuzzle)),
       new PerfType(Right(PuzzlePerf.LinesOfActionPuzzle))
     )
 
@@ -201,7 +213,7 @@ object PerfType {
 
   def totalTimeRoughEstimation(pt: PerfType): Centis =
     pt.category match {
-      case Left(Left(s)) => s.totalTimeRoughEstimation
+      case Left(Left(s)) => Centis(s.totalTimeRoughEstimationCentis)
       case _             => Centis(7 * 60 * 100)
     }
 

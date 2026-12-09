@@ -1,7 +1,8 @@
 package lila.tournament
 
 import strategygames.format.{ FEN, Forsyth }
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, P1, P2 }
+import strategygames.{ P1, P2 }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 import strategygames.variant.Variant
 import org.joda.time.DateTime
 import org.joda.time.format.ISODateTimeFormat
@@ -18,6 +19,7 @@ import lila.rating.PerfType
 import lila.socket.Socket.SocketVersion
 import lila.user.{ LightUserApi, User }
 import lila.i18n.{ I18nKeys as trans, VariantKeys }
+import lila.variantCatalog.{ perfIcon, playerColors, playerNames, recalcStartPlayerForStats }
 
 final class JsonView(
     lightUserApi: LightUserApi,
@@ -605,7 +607,7 @@ object JsonView {
       "speed" -> s.speed.key
     )
 
-  implicit private[tournament] val clockWrites: OWrites[strategygames.ClockConfig] = OWrites { clock =>
+  implicit private[tournament] val clockWrites: OWrites[lila.clock.ClockConfig] = OWrites { clock =>
     clock match {
       case fc: Clock.Config => {
         Json.obj(

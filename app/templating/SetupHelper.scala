@@ -1,7 +1,8 @@
 package lila.app
 package templating
 
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, GameFamily, GameGroup, Mode, Speed }
+import strategygames.{ GameFamily, Mode }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, Speed }
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 
@@ -10,6 +11,7 @@ import lila.pref.Pref
 import lila.report.Reason
 import lila.setup.TimeMode
 import lila.common.LightUser
+import lila.variantCatalog.{ fenVariant, hasFishnet, perfIcon, GameGroup }
 
 trait SetupHelper { self: I18nHelper =>
 

@@ -8,6 +8,7 @@ import lila.game.{ Game, GameRepo, PerfPicker }
 import strategygames.variant.Variant
 import lila.i18n.{ defaultLang, I18nKeys, VariantKeys }
 import play.api.i18n.Lang
+import lila.variantCatalog.{ hasAnalysisBoard, hasDetachedPocket, playerColors }
 
 final private class GameJson(
     gameRepo: GameRepo,
@@ -91,14 +92,15 @@ final private class GameJson(
 
   // TODO wil need to support draughts differently (see game/jsonView example)
   private def variantJson(game: Game) = Json.obj(
-    "key"              -> game.variant.key,
-    "name"             -> VariantKeys.variantName(game.variant),
-    "short"            -> VariantKeys.variantShortName(game.variant),
-    "lib"              -> game.variant.gameLogic.id,
-    "boardSize"        -> boardSize(game.variant),
-    "clientEval"       -> lila.game.BrowserEngine.has(game.variant),
-    "hasAnalysisBoard" -> game.variant.hasAnalysisBoard,
-    "hasGameScore"     -> game.variant.hasGameScore
+    "key"               -> game.variant.key,
+    "name"              -> VariantKeys.variantName(game.variant),
+    "short"             -> VariantKeys.variantShortName(game.variant),
+    "lib"               -> game.variant.gameLogic.id,
+    "boardSize"         -> boardSize(game.variant),
+    "clientEval"        -> lila.game.BrowserEngine.has(game.variant),
+    "hasAnalysisBoard"  -> game.variant.hasAnalysisBoard,
+    "hasGameScore"      -> game.variant.hasGameScore,
+    "hasDetachedPocket" -> game.variant.hasDetachedPocket
   )
 
   def boardSize(variant: Variant) = variant match {

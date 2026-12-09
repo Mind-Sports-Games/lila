@@ -1,7 +1,8 @@
 package lila.app
 package templating
 
-import strategygames.{ ClockConfig, GameLogic, Mode, P1, P2, Player as PlayerIndex, Status as S }
+import strategygames.{ GameLogic, Mode, P1, P2, Player as PlayerIndex, Status as S }
+import lila.clock.ClockConfig
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 
@@ -25,7 +26,7 @@ trait GameHelper { self: I18nHelper & UserHelper & AiHelper & StringHelper & Che
     )
 
   def titleGame(g: Game) = {
-    val speed = strategygames.Speed(g.clock.map(_.config)).name
+    val speed = lila.clock.ClockSpeed(g.clock.map(_.config)).name
     s"$speed ${VariantKeys.variantName(g.variant)} • ${playerText(g.p1Player)} vs ${playerText(g.p2Player)}"
   }
 
@@ -36,8 +37,8 @@ trait GameHelper { self: I18nHelper & UserHelper & AiHelper & StringHelper & Che
     val speedAndClock =
       if (game.imported) "imported"
       else
-        game.clock.fold(strategygames.Speed.Correspondence.name) { c =>
-          s"${strategygames.Speed(c.config).name} (${c.config.show})"
+        game.clock.fold(lila.clock.Speed.Correspondence.name) { c =>
+          s"${lila.clock.ClockSpeed(c.config).name} (${c.config.show})"
         }
     val mode    = game.mode.name
     val variant =
@@ -384,8 +385,8 @@ trait GameHelper { self: I18nHelper & UserHelper & AiHelper & StringHelper & Che
   def gameLink(pov: Pov)(implicit ctx: Context): String = gameLink(pov.game, pov.playerIndex)
 
   def challengeTitle(c: lila.challenge.Challenge)(implicit lang: Lang) = {
-    val speed = c.clock.map(_.config).fold(strategygames.Speed.Correspondence.name) { clock =>
-      s"${strategygames.Speed(clock).name} (${clock.show})"
+    val speed = c.clock.map(_.config).fold(lila.clock.Speed.Correspondence.name) { clock =>
+      s"${lila.clock.ClockSpeed(clock).name} (${clock.show})"
     }
     val challenger = c.challengerUser.fold(trans.anonymous.txt()) { reg =>
       s"${usernameOrId(reg.id)} (${reg.rating.show})"

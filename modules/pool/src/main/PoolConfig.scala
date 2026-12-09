@@ -5,7 +5,7 @@ import strategygames.variant.Variant
 import lila.i18n.VariantKeys
 import lila.rating.PerfType
 
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, Speed }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed, Speed }
 
 case class PoolConfig(
     clock: ClockConfig,
@@ -16,7 +16,7 @@ case class PoolConfig(
   val perfType =
     variant.key match {
       case "standard" =>
-        PerfType.apply(Speed(clock).key) | PerfType
+        PerfType.apply(ClockSpeed(clock).key) | PerfType
           .orDefault(Speed.Classical.key)
 
       case variantKey => PerfType.orDefault(variantKey)

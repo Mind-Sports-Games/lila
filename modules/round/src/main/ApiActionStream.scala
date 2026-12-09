@@ -9,7 +9,8 @@ import scala.concurrent.ExecutionContext
 import lila.common.Bus
 import lila.game.actorApi.MoveGameEvent
 import lila.game.{ Game, GameRepo }
-import strategygames.{ Centis, Replay }
+import strategygames.Replay
+import lila.clock.Centis
 import lila.game.actorApi.FinishGame
 
 final class ApiActionStream(gameRepo: GameRepo, gameJsonView: lila.game.JsonView)(implicit

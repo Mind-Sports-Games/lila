@@ -1,5 +1,6 @@
 package lila.pref
 import strategygames.GameFamily
+import lila.variantCatalog.{ boardThemeDefault, boardThemes }
 
 sealed class Theme private[pref] (val name: String, val colors: Theme.HexColors, val gameFamily: Int) {
 

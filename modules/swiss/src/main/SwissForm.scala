@@ -1,9 +1,9 @@
 package lila.swiss
 
-import strategygames.{ ByoyomiClock, Clock, ClockConfig }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 import strategygames.format.FEN
 import strategygames.variant.Variant
-import strategygames.{ GameFamily, GameGroup, GameLogic }
+import strategygames.{ GameFamily, GameLogic }
 import org.joda.time.DateTime
 import play.api.data.*
 import play.api.data.Forms.*
@@ -12,6 +12,7 @@ import play.api.Mode
 import lila.common.Form.*
 import lila.common.Clock.*
 import lila.game.Handicaps.playerRatingFromInput
+import lila.variantCatalog.{ exoticChessVariant, GameGroup }
 
 final class SwissForm(implicit mode: Mode) {
 
@@ -431,8 +432,8 @@ object SwissForm {
     def realRoundInterval = {
       (roundInterval | Swiss.RoundInterval.auto) match {
         case Swiss.RoundInterval.auto =>
-          import strategygames.Speed.*
-          strategygames.Speed(clock) match {
+          import lila.clock.Speed.*
+          lila.clock.ClockSpeed(clock) match {
             case UltraBullet                               => 5
             case Bullet                                    => 10
             case Blitz if clock.estimateTotalSeconds < 300 => 20

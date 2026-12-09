@@ -33,7 +33,7 @@ object Dependencies {
   val hasher        = "com.roundeights"      %% "hasher"                          % "1.3.1"
   val jodaTime      = "joda-time"             % "joda-time"                       % "2.10.10"
   val compression   = "org.lichess"           % "compression_3"                   % "2.0"
-  val strategyGames = "org.playstrategy"     %% "strategygames"                   % "10.2.1-s3-ps20-mangala"
+  val strategyGames = "org.playstrategy"     %% "strategygames"                   % "10.2.1-s3-ps21-mangala"
   val maxmind       = "com.maxmind.geoip2"    % "geoip2"                          % "4.2.0"
   val prismic       = "io.prismic"           %% "scala-kit"                       % "1.2.19_lila-3.2"
   val scrimage      = "com.sksamuel.scrimage" % "scrimage-core"                   % "4.3.0"
@@ -55,6 +55,8 @@ object Dependencies {
   val commonsLang3  = "org.apache.commons" % "commons-lang3"   % "3.18.0"
   val jakartaMail   = "com.sun.mail"       % "jakarta.mail"    % "1.6.8"
 
+  val specs2     = "org.specs2"     %% "specs2-core"      % "5.7.0"  % Test
+  val specs2Cats = "org.specs2"     %% "specs2-cats"      % "4.23.0" % Test
   val munit      = "org.scalameta"  %% "munit"            % "1.2.1"  % Test
   val scalacheck = "org.scalacheck" %% "scalacheck"       % "1.19.0" % Test
   val munitCheck = "org.scalameta"  %% "munit-scalacheck" % "1.2.0"  % Test

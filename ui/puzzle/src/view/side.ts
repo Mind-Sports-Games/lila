@@ -163,6 +163,7 @@ const variants: [string, string][] = [
   ['atomic', 'Atomic'],
   ['horde', 'Horde'],
   ['racingKings', 'Racing Kings'],
+  ['crazyhouse', 'Crazyhouse'],
   ['linesOfAction', 'Lines of Action'],
 ];
 

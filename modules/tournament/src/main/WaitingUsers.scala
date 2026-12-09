@@ -3,7 +3,7 @@ package lila.tournament
 import org.joda.time.DateTime
 import scala.concurrent.Promise
 
-import strategygames.ClockConfig as TournamentClock
+import lila.clock.ClockConfig as TournamentClock
 import lila.user.User
 
 private[tournament] case class WaitingUsers(

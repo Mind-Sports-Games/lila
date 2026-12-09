@@ -6,6 +6,7 @@ import play.api.i18n.Lang
 import lila.i18n.I18nKeys as trans
 import lila.socket.Socket.SocketVersion
 import lila.socket.UserLagCache
+import lila.variantCatalog.playerColors
 
 import strategygames.{ GameFamily, P1, P2 }
 
@@ -79,7 +80,7 @@ final class JsonView(
               // TODO: this should be renamed to better reflect that it also
               //       represents Bronstein/Byoyomi/SimpleDelay
               "increment" -> (clock match {
-                case c: strategygames.ByoyomiClock.Config => c.byoyomiSeconds
+                case c: lila.clock.ByoyomiClock.Config => c.byoyomiSeconds
                 case c                                    => c.graceSeconds
               }),
               "show" -> clock.show

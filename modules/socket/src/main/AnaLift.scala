@@ -20,7 +20,7 @@ case class AnaLift(
 
   def branch: Validated[String, Branch] =
     Game(lib, variant.some, fen.some)
-      .lift(pos, strategygames.MoveMetrics())
+      .lift(pos)
       .andThen { case (game, lift) =>
         game.actionStrs.flatten.lastOption toValid "Lifted but no last action!" map { lastAction =>
           val gameRecordNotation =

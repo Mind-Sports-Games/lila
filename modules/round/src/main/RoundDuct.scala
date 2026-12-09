@@ -1,7 +1,8 @@
 package lila.round
 
 import actorApi.*, round.*
-import strategygames.{ Centis, Move, P1, P2, Player as PlayerIndex, Pos }
+import strategygames.{ Move, P1, P2, Player as PlayerIndex, Pos }
+import lila.clock.Centis
 import org.joda.time.DateTime
 import alleycats.Zero
 import play.api.libs.json.*

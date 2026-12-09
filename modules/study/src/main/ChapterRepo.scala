@@ -2,7 +2,7 @@ package lila.study
 
 import akka.stream.scaladsl.*
 import strategygames.format.pgn.Tags
-import strategygames.Centis
+import lila.clock.Centis
 import strategygames.variant.Variant
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.bson.*

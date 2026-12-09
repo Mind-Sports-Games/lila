@@ -5,7 +5,8 @@ import scala.concurrent.Promise
 import scala.concurrent.duration.*
 
 import strategygames.format.Uci
-import strategygames.{ Move, MoveMetrics, Player as PlayerIndex, Pos }
+import strategygames.{ Move, Player as PlayerIndex, Pos }
+import lila.clock.MoveMetrics
 
 import lila.common.IpAddress
 import lila.game.Game.PlayerId

@@ -31,7 +31,7 @@ object BsonHandlers {
       line    <- lineStr
         .split(' ')
         .toList
-        .flatMap { line => Uci.Move.apply(gameLogic, sgVariant.gameFamily, line) }
+        .flatMap { action => Uci(gameLogic, sgVariant.gameFamily, action) }
         .toNel
         .toTry("Empty move list?!")
       glicko <- r.getAsTry[Glicko](glicko)

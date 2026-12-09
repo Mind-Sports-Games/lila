@@ -4,7 +4,8 @@ import actorApi.SocketStatus
 import strategygames.format.{ FEN, Forsyth }
 import strategygames.dameo.format.Uci as DameoUci
 import strategygames.dameo.Pos as DameoPos
-import strategygames.{ ClockBase, Player as PlayerIndex, Pos, Situation }
+import strategygames.{ Player as PlayerIndex, Pos, Situation }
+import lila.clock.ClockBase
 import strategygames.variant.Variant
 import play.api.libs.json.*
 import scala.math
@@ -14,6 +15,7 @@ import lila.game.JsonView.*
 import lila.game.{ DeadStoneOfferState, Event, Game, Player as GamePlayer, PlayerName, Pov }
 import lila.pref.Pref
 import lila.user.{ User, UserRepo }
+import lila.variantCatalog.{ ignoreSubmitAction, playerNames }
 
 final class JsonView(
     userRepo: UserRepo,

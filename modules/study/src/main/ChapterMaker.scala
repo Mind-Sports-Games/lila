@@ -9,6 +9,7 @@ import lila.chat.{ Chat, ChatApi }
 import lila.game.{ Game, Namer }
 import lila.i18n.VariantKeys
 import lila.user.User
+import lila.variantCatalog.hasAnalysisBoard
 
 final private class ChapterMaker(
     net: lila.common.config.NetConfig,

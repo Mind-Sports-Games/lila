@@ -16,6 +16,7 @@ import lila.db.dsl.*
 import lila.db.isDuplicateKey
 import lila.user.User
 import lila.game.{ MonthlyGameData, WinRate, WinRatePercentages }
+import lila.variantCatalog.variableInitialFen
 
 final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionContext) {
 

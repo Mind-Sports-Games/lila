@@ -2,7 +2,7 @@ package lila.game
 
 import reactivemongo.api.bson.*
 
-import strategygames.{ Game as StratGame, GameLogic, Mode, MoveMetrics, Player as PlayerIndex }
+import strategygames.{ Game as StratGame, GameLogic, Mode, Player as PlayerIndex }
 import strategygames.format.{ FEN, Uci }
 import strategygames.togyzkumalak.variant.Mangala
 import strategygames.variant.Variant
@@ -17,7 +17,7 @@ class MangalaStorageTest extends munit.FunSuite {
 
   private def play(stratGame: StratGame, uci: String): StratGame =
     Uci(variant.gameLogic, variant.gameFamily, uci)
-      .flatMap(stratGame.applyUci(_, MoveMetrics()).toOption)
+      .flatMap(stratGame.applyUci(_).toOption)
       .fold(sys.error(s"$uci refused"))(_._1)
 
   // P1 lifts then moves, then P2 lifts twice and moves, then P1 lifts

@@ -4,7 +4,8 @@ import actorApi.*
 import actorApi.round.*
 import akka.actor.{ ActorSystem, Cancellable, CoordinatedShutdown, Scheduler }
 import strategygames.format.Uci
-import strategygames.{ Centis, GameFamily, MoveMetrics, P1, P2, Player as PlayerIndex, Pos, Speed }
+import strategygames.{ GameFamily, P1, P2, Player as PlayerIndex, Pos }
+import lila.clock.{ Centis, MoveMetrics, Speed }
 import play.api.libs.json.*
 import scala.concurrent.duration.*
 import scala.concurrent.ExecutionContext
@@ -22,6 +23,7 @@ import lila.room.RoomSocket.{ Protocol as RP, * }
 import lila.socket.RemoteSocket.{ Protocol as P, * }
 import lila.socket.Socket.{ makeMessage, SocketVersion }
 import lila.user.User
+import lila.variantCatalog.materialImbalanceVariant
 
 final class RoundSocket(
     remoteSocketApi: lila.socket.RemoteSocket,
@@ -378,7 +380,7 @@ object RoundSocket {
         s"r/ver $roomId $version $flags ${e.typ} ${e.data}"
       }
 
-      def tvSelect(gameId: Game.ID, speed: strategygames.Speed, data: JsObject) =
+      def tvSelect(gameId: Game.ID, speed: lila.clock.Speed, data: JsObject) =
         s"tv/select $gameId ${speed.id} ${Json stringify data}"
 
       def botConnected(gameId: Game.ID, playerIndex: PlayerIndex, v: Boolean) =

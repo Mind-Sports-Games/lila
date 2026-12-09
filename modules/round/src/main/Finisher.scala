@@ -1,6 +1,7 @@
 package lila.round
 
-import strategygames.{ DecayingStats, Player as PlayerIndex, Status }
+import strategygames.{ Player as PlayerIndex, Status }
+import lila.clock.DecayingStats
 
 import lila.common.{ Bus, Uptime }
 import lila.game.actorApi.{ AbortedBy, FinishGame }

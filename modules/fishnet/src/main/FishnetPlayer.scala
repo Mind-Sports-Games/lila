@@ -4,7 +4,8 @@ import scala.concurrent.duration.*
 
 import scalalib.ThreadLocalRandom
 
-import strategygames.{ Clock, P1, P2 }
+import strategygames.{ P1, P2 }
+import lila.clock.Clock
 import strategygames.format.Uci
 
 import lila.common.LilaFuture

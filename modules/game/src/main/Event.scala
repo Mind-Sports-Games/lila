@@ -4,9 +4,6 @@ import play.api.libs.json.*
 
 import strategygames.{
   Board,
-  ByoyomiClock,
-  Centis,
-  Clock as StratClock,
   CubeAction as StratCubeAction,
   CubeInteraction,
   DiceRoll as StratDiceRoll,
@@ -34,6 +31,7 @@ import strategygames.{
   Swap2 as StratSwap2,
   Undo as StratUndo
 }
+import lila.clock.{ ByoyomiClock, Centis, Clock as StratClock }
 import strategygames.chess
 import strategygames.format.Forsyth
 import strategygames.format.pgn.Dumper
@@ -1578,7 +1576,7 @@ object Event {
         .add("lag" -> nextLagComp.collect { case Centis(c) if c > 1 => c })
   }
   object Clock {
-    def apply(clock: strategygames.ClockBase): Clock =
+    def apply(clock: lila.clock.ClockBase): Clock =
       clock match {
         case fc: StratClock =>
           Clock(

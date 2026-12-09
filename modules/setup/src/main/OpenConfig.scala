@@ -1,6 +1,6 @@
 package lila.setup
 
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, Speed }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed }
 import strategygames.variant.Variant
 import strategygames.format.FEN
 import strategygames.chess.variant.{ FromPosition, Standard }
@@ -19,7 +19,7 @@ final case class OpenConfig(
     backgammonPoints: Option[Int] = None
 ) {
 
-  def perfType: Option[PerfType] = PerfPicker.perfType(Speed(clock), variant, none)
+  def perfType: Option[PerfType] = PerfPicker.perfType(ClockSpeed(clock), variant, none)
 
   def validFen = ApiConfig.validFen(variant, position)
 

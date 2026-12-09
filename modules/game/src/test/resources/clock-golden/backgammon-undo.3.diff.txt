@@ -1,0 +1,7 @@
+after undo
+set pg: bin(generic:19)
+set ps: bin(generic:820000000005000300000085050000008300850000000002)
+set hct: str("3/1")
+set ud: [int(1), int(3)]
+set p: int(1)
+set cw: bin(generic:0000)

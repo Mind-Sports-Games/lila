@@ -1,6 +1,7 @@
 package lila.study
 
-import strategygames.{ Centis, Pos }
+import strategygames.Pos
+import lila.clock.Centis
 import strategygames.variant.Variant
 import lila.common.Maths
 import lila.tree.Node.{ Shape, Shapes }

@@ -5,7 +5,7 @@ import org.joda.time.DateTime
 import play.api.data.*
 import play.api.data.Forms.*
 import play.api.data.validation.{ Constraint, Invalid, Valid }
-import strategygames.{ ByoyomiClock, Clock, ClockConfig }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 import strategygames.variant.Variant
 
 import lila.common.Clock.*

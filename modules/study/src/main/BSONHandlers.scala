@@ -5,7 +5,6 @@ import strategygames.format.{ FEN, Uci, UciCharPair }
 import strategygames.variant.Variant
 import strategygames.chess.variant.Variant as ChessVariant
 import strategygames.{
-  Centis,
   GameLogic,
   Player as PlayerIndex,
   Pocket,
@@ -15,6 +14,7 @@ import strategygames.{
   PromotableRole,
   Role
 }
+import lila.clock.Centis
 import strategygames.chess.Pos as ChessPos
 import org.joda.time.DateTime
 import reactivemongo.api.bson.*

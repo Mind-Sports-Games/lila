@@ -1,6 +1,6 @@
 package lila.evaluation
 
-import strategygames.Centis
+import lila.clock.Centis
 
 import Statistics.*
 

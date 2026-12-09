@@ -3,7 +3,8 @@ package lila.i18n
 import play.api.i18n.Lang
 
 import strategygames.variant.Variant
-import strategygames.{ GameFamily, GameGroup }
+import strategygames.GameFamily
+import lila.variantCatalog.GameGroup
 
 object VariantKeys {
 
