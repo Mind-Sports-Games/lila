@@ -95,14 +95,14 @@ final class JsonView(
       },
       "name"       -> simul.name,
       "fullName"   -> simul.fullName,
-      "variants"   -> simul.variants.map(variantJson(strategygames.Speed(simul.clock.config.some))),
+      "variants"   -> simul.variants.map(variantJson(lila.clock.ClockSpeed(simul.clock.config.some))),
       "isCreated"  -> simul.isCreated,
       "isRunning"  -> simul.isRunning,
       "isFinished" -> simul.isFinished,
       "text"       -> simul.text
     )
 
-  private def variantJson(speed: strategygames.Speed)(v: strategygames.variant.Variant) =
+  private def variantJson(speed: lila.clock.Speed)(v: strategygames.variant.Variant) =
     Json.obj(
       "key"  -> v.key,
       "icon" -> lila.game.PerfPicker.perfType(speed, v, none).map(_.iconChar.toString),

@@ -39,7 +39,7 @@ object games {
               form3.input(filterForm("opponents"))(placeholder := "Opponents"),
               form3.select(
                 filterForm("speed"),
-                strategygames.Speed.all.map { s =>
+                lila.clock.Speed.all.map { s =>
                   s.key -> s.name
                 },
                 "Time control".some

@@ -2,6 +2,7 @@ package lila.fishnet
 
 import strategygames.GameLogic
 import strategygames.variant.Variant
+import lila.variantCatalog.hasFishnet
 
 // Decides which game logics a fishnet analysis client may be assigned work for,
 // from the optional `variants` it declares on acquire (JsonApi.Request.Fishnet).

@@ -7,7 +7,8 @@ import play.api.data.Forms.*
 import play.api.libs.json.Json
 import scala.concurrent.duration.*
 
-import strategygames.{ ClockConfig, GameLogic, Mode }
+import strategygames.{ GameLogic, Mode }
+import lila.clock.ClockConfig
 import strategygames.variant.Variant
 
 import lila.game.Game

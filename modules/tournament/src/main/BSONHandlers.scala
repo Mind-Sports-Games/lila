@@ -9,7 +9,7 @@ import lila.db.BSON
 import lila.db.dsl.*
 import lila.rating.PerfType
 import lila.user.User.playstrategyId
-import strategygames.ClockConfig
+import lila.clock.ClockConfig
 
 object BSONHandlers {
 
@@ -63,7 +63,7 @@ object BSONHandlers {
         mVariants.map(_.zipWithIndex.map { case (v, i) =>
           (v, mIntervals.fold(0)(_.lift(i).getOrElse(0)))
         })
-      val clockConfig = r.get[strategygames.ClockConfig]("clock")
+      val clockConfig = r.get[lila.clock.ClockConfig]("clock")
       Tournament(
         id = r.str("_id"),
         name = r.str("name"),

@@ -4,7 +4,7 @@ import akka.stream.scaladsl.*
 import play.api.libs.json.*
 
 import actorApi.{ FinishGame, StartGame }
-import strategygames.{ ByoyomiClock, Clock }
+import lila.clock.{ ByoyomiClock, Clock }
 import strategygames.format.FEN
 import lila.common.Bus
 import lila.common.Json.jodaWrites

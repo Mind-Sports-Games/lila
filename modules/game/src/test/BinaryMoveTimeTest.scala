@@ -1,7 +1,7 @@
 package lila.game
 
 import lila.db.ByteArray
-import strategygames.Centis
+import lila.clock.Centis
 
 class BinaryMoveTimeTest extends munit.FunSuite {
 

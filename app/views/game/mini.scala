@@ -2,7 +2,7 @@ package views.html.game
 
 import strategygames.format.Forsyth
 import strategygames.variant.Variant
-import strategygames.{ ByoyomiClock, Clock }
+import lila.clock.{ ByoyomiClock, Clock }
 import play.api.i18n.Lang
 
 import lila.api.Context
@@ -137,7 +137,7 @@ object mini {
           calculateScore(pov)
     )
 
-  private def renderClock(clock: strategygames.ClockBase, pov: Pov) = {
+  private def renderClock(clock: lila.clock.ClockBase, pov: Pov) = {
     val s = clock.remainingTime(pov.playerIndex).roundSeconds
     val p = clock.pending(pov.playerIndex).roundSeconds
     val d = clock.config match {

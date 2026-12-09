@@ -8,6 +8,7 @@ import lila.game.{ Game, GameRepo, PerfPicker }
 import strategygames.variant.Variant
 import lila.i18n.{ defaultLang, I18nKeys, VariantKeys }
 import play.api.i18n.Lang
+import lila.variantCatalog.{ hasAnalysisBoard, hasDetachedPocket, playerColors }
 
 final private class GameJson(
     gameRepo: GameRepo,

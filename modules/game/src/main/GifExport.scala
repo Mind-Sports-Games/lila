@@ -3,7 +3,8 @@ package lila.game
 import akka.stream.scaladsl.*
 import akka.util.ByteString
 import strategygames.format.{ FEN, Forsyth, Uci }
-import strategygames.{ Centis, Game as ChessGame, Player as PlayerIndex, Replay, Situation }
+import strategygames.{ Game as ChessGame, Player as PlayerIndex, Replay, Situation }
+import lila.clock.Centis
 import play.api.libs.json.*
 import play.api.libs.ws.JsonBodyWritables.*
 import play.api.libs.ws.StandaloneWSClient

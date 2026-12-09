@@ -4,7 +4,7 @@ import play.api.i18n.Lang
 import play.api.libs.json.Json
 
 import strategygames.variant.Variant
-import strategygames.Speed
+import lila.clock.Speed
 
 import lila.api.Context
 import lila.app.templating.Environment.*
@@ -16,6 +16,7 @@ import lila.rating.PerfType
 import lila.user.User
 import lila.tournament.Tournament
 import lila.puzzle.{ DailyPuzzle, Puzzle }
+import lila.variantCatalog.{ hasAnalysisBoard, perfIcon }
 
 object show {
 

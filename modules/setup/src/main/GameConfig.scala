@@ -1,6 +1,7 @@
 package lila.setup
 
-import strategygames.{ GameFamily, GameLogic, Mode, Speed }
+import strategygames.{ GameFamily, GameLogic, Mode }
+import lila.clock.ClockSpeed
 import strategygames.variant.Variant
 import strategygames.format.FEN
 import lila.lobby.PlayerIndex
@@ -64,7 +65,7 @@ case class GameConfig(
 
   def isPersistent = timeMode == TimeMode.Unlimited || timeMode == TimeMode.Correspondence
 
-  def perfType: Option[PerfType] = PerfPicker.perfType(Speed(makeClock), variant, makeDaysPerTurn)
+  def perfType: Option[PerfType] = PerfPicker.perfType(ClockSpeed(makeClock), variant, makeDaysPerTurn)
 
   def actualFen: Option[FEN] = fen.fold {
     if (variant.gameFamily == GameFamily.Go())

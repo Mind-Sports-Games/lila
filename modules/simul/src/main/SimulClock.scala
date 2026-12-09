@@ -1,6 +1,7 @@
 package lila.simul
 
-import strategygames.{ Centis, ClockConfig, Player as PlayerIndex }
+import strategygames.Player as PlayerIndex
+import lila.clock.{ Centis, ClockConfig }
 
 // All durations are expressed in seconds
 case class SimulClock(

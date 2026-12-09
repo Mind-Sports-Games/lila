@@ -6,7 +6,8 @@ import lila.analyse.{ Accuracy, Analysis }
 import lila.game.{ Game, Player, Pov }
 import lila.user.User
 
-import strategygames.{ GameFamily, Player as PlayerIndex, Speed }
+import strategygames.{ GameFamily, Player as PlayerIndex }
+import lila.clock.Speed
 
 case class PlayerAssessment(
     _id: String,

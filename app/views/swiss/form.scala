@@ -9,8 +9,7 @@ import lila.hub.LightTeam.TeamID
 import lila.swiss.{ Swiss, SwissCondition, SwissForm }
 import lila.tournament.TournamentForm
 import lila.i18n.VariantKeys
-
-import strategygames.GameGroup
+import lila.variantCatalog.GameGroup
 
 object form {
 

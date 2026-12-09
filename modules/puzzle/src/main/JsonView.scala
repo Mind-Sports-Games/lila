@@ -3,7 +3,7 @@ package lila.puzzle
 import play.api.i18n.Lang
 import play.api.libs.json.*
 
-import strategygames.{ Game, MoveMetrics }
+import strategygames.Game
 
 import lila.common.Json.*
 import lila.game.GameRepo
@@ -206,7 +206,7 @@ final class JsonView(
         case ((prev, branches), uci) =>
           val (game, action) =
             prev
-              .applyUci(uci, MoveMetrics())
+              .applyUci(uci)
               .fold(err => sys error s"puzzle ${puzzle.id} $err", identity)
           val branch = tree.Branch(
             id = UciCharPair(game.situation.board.variant.gameLogic, action.toUci),

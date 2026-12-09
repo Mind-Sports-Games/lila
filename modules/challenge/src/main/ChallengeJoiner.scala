@@ -7,6 +7,7 @@ import strategygames.variant.Variant
 
 import lila.game.{ Game, Player, Pov, Source }
 import lila.user.User
+import lila.variantCatalog.variableInitialFen
 
 final private class ChallengeJoiner(
     gameRepo: lila.game.GameRepo,
@@ -41,8 +42,7 @@ private object ChallengeJoiner {
     def makeStratGame(variant: Variant): strategygames.Game =
       strategygames.Game(
         variant.gameLogic,
-        situation = Situation(variant.gameLogic, variant),
-        clock = c.clock.map(_.config.toClock)
+        situation = Situation(variant.gameLogic, variant)
       )
 
     val baseState = c.initialFen
@@ -57,8 +57,7 @@ private object ChallengeJoiner {
           plies = sp.plies,
           turnCount = sp.turnCount,
           startedAtPly = sp.plies,
-          startedAtTurn = sp.turnCount,
-          clock = c.clock.map(_.config.toClock)
+          startedAtTurn = sp.turnCount
         )
         if (c.variant.fromPositionVariant && Forsyth.>>(c.variant.gameLogic, game).initial)
           makeStratGame(Variant.libStandard(c.variant.gameLogic)) -> none
@@ -77,7 +76,8 @@ private object ChallengeJoiner {
         daysPerTurn = c.daysPerTurn,
         pgnImport = None,
         multiMatch = multiMatch,
-        backgammonPoints = c.backgammonPoints
+        backgammonPoints = c.backgammonPoints,
+        clock = c.clock.map(_.config.toClock)
       )
       .withId(c.id)
       .pipe { g =>

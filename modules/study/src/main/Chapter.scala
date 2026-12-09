@@ -2,7 +2,8 @@ package lila.study
 
 import strategygames.format.pgn.{ Glyph, Tags }
 import strategygames.variant.Variant
-import strategygames.{ Centis, Player as PlayerIndex }
+import strategygames.{ Player as PlayerIndex }
+import lila.clock.{ Centis, TimeControlTag }
 import org.joda.time.DateTime
 
 import strategygames.opening.{ FullOpening, FullOpeningDB }
@@ -149,7 +150,9 @@ object Chapter {
       tags.resultPlayer.isEmpty &&
         relay.lastMoveAt.isAfter {
           DateTime.now.minusMinutes {
-            tags.clockConfig.fold(40)(c => (c.limitInMinutes.toInt / 2).atLeast(15).atMost(60))
+            TimeControlTag
+              .config(tags)
+              .fold(40)(c => (c.limitInMinutes.toInt / 2).atLeast(15).atMost(60))
           }
         }
 

@@ -3,7 +3,8 @@ package lila.playban
 import reactivemongo.api.bson.*
 import scala.concurrent.duration.*
 
-import strategygames.{ Centis, Player as PlayerIndex, Status }
+import strategygames.{ Player as PlayerIndex, Status }
+import lila.clock.Centis
 import lila.common.{ Bus, Iso, Uptime }
 import lila.db.dsl.*
 import lila.game.{ Game, Player, Pov, Source }

@@ -1,7 +1,8 @@
 package lila.tournament
 
 import strategygames.variant.Variant
-import strategygames.{ ClockConfig, GameLogic }
+import strategygames.GameLogic
+import lila.clock.ClockConfig
 import org.joda.time.DateTime
 import reactivemongo.akkastream.{ cursorProducer, AkkaStreamCursor }
 import reactivemongo.api.ReadPreference

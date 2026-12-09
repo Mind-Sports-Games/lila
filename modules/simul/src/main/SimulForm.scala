@@ -2,7 +2,7 @@ package lila.simul
 
 import cats.implicits.*
 import strategygames.GameFamily
-import strategygames.{ ByoyomiClock, Clock, ClockConfig }
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig }
 import strategygames.format.FEN
 import strategygames.variant.Variant
 import strategygames.chess.StartingPosition
@@ -156,13 +156,13 @@ object SimulForm {
         // TODO: this one is a bit odd, I feel like `copy` might just be enough.
         config = clockConfig match {
           case fc: Clock.Config =>
-            strategygames.Clock.Config(fc.limitSeconds, fc.incrementSeconds)
+            lila.clock.Clock.Config(fc.limitSeconds, fc.incrementSeconds)
           case bc: Clock.BronsteinConfig =>
-            strategygames.Clock.BronsteinConfig(bc.limitSeconds, bc.delaySeconds)
+            lila.clock.Clock.BronsteinConfig(bc.limitSeconds, bc.delaySeconds)
           case udc: Clock.SimpleDelayConfig =>
-            strategygames.Clock.SimpleDelayConfig(udc.limitSeconds, udc.delaySeconds)
+            lila.clock.Clock.SimpleDelayConfig(udc.limitSeconds, udc.delaySeconds)
           case bc: ByoyomiClock.Config =>
-            strategygames.ByoyomiClock
+            lila.clock.ByoyomiClock
               .Config(bc.limitSeconds, bc.incrementSeconds, bc.byoyomiSeconds, bc.periods)
         },
         hostExtraTime = clockExtra * 60

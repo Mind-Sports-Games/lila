@@ -1,0 +1,6 @@
+after 6/5
+set pg: bin(generic:1985028706c035)
+set hct: str("6/5")
+set ud: [int(6), int(5)]
+set p: int(5)
+set cb: bin(generic:0000)

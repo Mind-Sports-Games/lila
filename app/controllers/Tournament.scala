@@ -682,7 +682,7 @@ final class Tournament(
       freq: String,
       page: Int,
       v: Option[Variant],
-      group: Option[strategygames.GameGroup] = None
+      group: Option[lila.variantCatalog.GameGroup] = None
   )(implicit ctx: Context) =
     Schedule.Freq(freq) so { fr =>
       for {

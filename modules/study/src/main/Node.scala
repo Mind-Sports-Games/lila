@@ -4,7 +4,8 @@ import strategygames.format.pgn.{ Glyph, Glyphs }
 import strategygames.format.{ FEN, Uci }
 import strategygames.format.UciCharPair
 import strategygames.variant.Variant
-import strategygames.{ Centis, GameLogic, Player as PlayerIndex, PocketData }
+import strategygames.{ GameLogic, Player as PlayerIndex, PocketData }
+import lila.clock.Centis
 
 import lila.tree.Eval.Score
 import lila.tree.Node.{ Comment, Comments, Gamebook, Shapes }

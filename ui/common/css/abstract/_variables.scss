@@ -40,8 +40,8 @@ $forced-outer-coords-variants: join(
   comma
 );
 
-// The board themes each family actually offers, mirroring boardThemes in strategygames
-// GameCollection.scala. Looping past these emits rules for art that was never drawn.
+// The board themes each family actually offers, mirroring boardThemes in variantCatalog's
+// GameFamilyFeatures.scala. Looping past these emits rules for art that was never drawn.
 $core-board-themes: (
   'blue',
   'blue2',

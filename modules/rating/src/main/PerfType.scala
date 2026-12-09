@@ -1,10 +1,12 @@
 package lila.rating
 
-import strategygames.{ Centis, GameFamily, GameLogic, Speed }
+import strategygames.{ GameFamily, GameLogic }
+import lila.clock.{ Centis, Speed }
 import strategygames.variant.Variant
 import play.api.i18n.Lang
 
 import lila.i18n.{ I18nKeys, VariantKeys }
+import lila.variantCatalog.{ perfIcon, perfId }
 
 sealed abstract class PuzzlePerf(
     val gameFamily: GameFamily,
@@ -211,7 +213,7 @@ object PerfType {
 
   def totalTimeRoughEstimation(pt: PerfType): Centis =
     pt.category match {
-      case Left(Left(s)) => s.totalTimeRoughEstimation
+      case Left(Left(s)) => Centis(s.totalTimeRoughEstimationCentis)
       case _             => Centis(7 * 60 * 100)
     }
 

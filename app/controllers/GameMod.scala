@@ -35,7 +35,7 @@ final class GameMod(env: Env)(implicit mat: akka.stream.Materializer) extends Li
   private def fetchGames(user: lila.user.User, filter: Filter) = {
     val select = toDbSelect(filter) ++ lila.game.Query.finished
     filter.speed
-      .flatMap(k => strategygames.Speed.all.find(_.key == k))
+      .flatMap(k => lila.clock.Speed.all.find(_.key == k))
       .fold(env.game.gameRepo.recentPovsByUserFromSecondary(user, nbGames, select)) { speed =>
         import akka.stream.scaladsl.*
         env.game.gameRepo

@@ -3,7 +3,8 @@ package lila.setup
 import strategygames.variant.Variant
 import strategygames.chess.variant.{ Chess960, FromPosition, Standard }
 import strategygames.format.{ FEN, Forsyth }
-import strategygames.{ ByoyomiClock, Clock, ClockConfig, Mode, Speed }
+import strategygames.Mode
+import lila.clock.{ ByoyomiClock, Clock, ClockConfig, ClockSpeed, Speed }
 
 import lila.game.PerfPicker
 import lila.lobby.PlayerIndex
@@ -25,7 +26,7 @@ final case class ApiConfig(
     backgammonPoints: Option[Int] = None
 ) {
 
-  def perfType: Option[PerfType] = PerfPicker.perfType(Speed(clock), variant, days)
+  def perfType: Option[PerfType] = PerfPicker.perfType(ClockSpeed(clock), variant, days)
 
   def validFen = ApiConfig.validFen(variant, position)
 
@@ -37,7 +38,7 @@ final case class ApiConfig(
 
   def validSpeed(isBot: Boolean) =
     !isBot || clock.fold(true) { c =>
-      Speed(c) >= Speed.Bullet
+      ClockSpeed(c) >= Speed.Bullet
     }
 
   def validRated = mode.casual || clock.isDefined || variant == Variant.Chess(Standard)

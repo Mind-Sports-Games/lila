@@ -2,10 +2,6 @@ package lila.game
 
 import strategygames.{
   Board,
-  ByoyomiClock,
-  Clock,
-  ClockBase,
-  ClockConfig,
   CubeData,
   Game as StratGame,
   GameFamily,
@@ -24,6 +20,7 @@ import strategygames.{
   Score,
   Status
 }
+import lila.clock.{ ByoyomiClock, Clock, ClockBase, ClockConfig }
 import strategygames.chess
 import strategygames.draughts
 import strategygames.dameo
@@ -355,7 +352,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = decoded.actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -412,7 +408,6 @@ object BSONHandlers {
           draughts.DraughtsGame(
             situation = decodedSituation,
             actionStrs = actionStrs,
-            clock = clock,
             // whilst Draughts isnt upgraded to multiaction
             plies = plies,
             turnCount = plies,
@@ -468,7 +463,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -509,7 +503,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -556,7 +549,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -616,7 +608,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -679,7 +670,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -733,7 +723,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -769,7 +758,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -815,7 +803,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -862,7 +849,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -898,7 +884,6 @@ object BSONHandlers {
               player = turnPlayerIndex
             ),
             actionStrs = actionStrs,
-            clock = clock,
             plies = plies,
             turnCount = turns,
             startedAtPly = startedAtPly,
@@ -931,7 +916,8 @@ object BSONHandlers {
         p1Player = light.p1Player,
         p2Player = light.p2Player,
         stratGame = stratGame,
-        readClockHistory(r, light, turnPlayerIndex, periodEntries),
+        clock = clock,
+        loadClockHistory = readClockHistory(r, light, turnPlayerIndex, periodEntries),
         status = light.status,
         daysPerTurn = r.intO(F.daysPerTurn),
         binaryPlyTimes = r.bytesO(F.plyTimes),
@@ -965,14 +951,14 @@ object BSONHandlers {
         F.activePlayer -> o.stratGame.situation.player.hashCode,
         F.startedAtPly -> w.intO(o.stratGame.startedAtPly),
         F.startedAtTurn -> w.intO(o.stratGame.startedAtTurn),
-        F.clockType     -> o.stratGame.clock.map(clockTypeBSONWrite),
-        F.clock         -> (o.stratGame.clock flatMap { c =>
+        F.clockType     -> o.clock.map(clockTypeBSONWrite),
+        F.clock         -> (o.clock flatMap { c =>
           clockBSONWrite(o.createdAt, c).toOption
         }),
         F.daysPerTurn               -> o.daysPerTurn,
         F.plyTimes                  -> o.binaryPlyTimes,
-        F.p1ClockHistory            -> clockHistory(P1, o.clockHistory, o.stratGame.clock, o.flagged),
-        F.p2ClockHistory            -> clockHistory(P2, o.clockHistory, o.stratGame.clock, o.flagged),
+        F.p1ClockHistory            -> clockHistory(P1, o.clockHistory, o.clock, o.flagged),
+        F.p2ClockHistory            -> clockHistory(P2, o.clockHistory, o.clock, o.flagged),
         F.rated                     -> w.boolO(o.mode.rated),
         F.lib                       -> o.board.variant.gameLogic.id,
         F.variant                   -> o.board.variant.exotic.option(w.int(o.board.variant.id)),

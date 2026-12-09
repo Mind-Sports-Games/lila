@@ -1,7 +1,8 @@
 package lila.swiss
 
 import strategygames.format.Forsyth
-import strategygames.{ ByoyomiClock, Clock, GameFamily, P1, P2, Player as PlayerIndex }
+import strategygames.{ GameFamily, P1, P2, Player as PlayerIndex }
+import lila.clock.{ ByoyomiClock, Clock }
 import strategygames.variant.Variant
 
 import org.joda.time.DateTime
@@ -20,6 +21,7 @@ import lila.quote.Quote.quoteWriter
 import lila.socket.Socket.SocketVersion
 import lila.user.{ User, UserRepo }
 import lila.i18n.{ I18nKeys as trans, VariantKeys }
+import lila.variantCatalog.{ perfIcon, playerNames, recalcStartPlayerForStats }
 
 final class SwissJson(
     colls: SwissColls,
@@ -506,7 +508,7 @@ object SwissJson {
     JsNumber(t.value.toInt)
   }
 
-  implicit private val clockWrites: OWrites[strategygames.ClockConfig] = OWrites { clock =>
+  implicit private val clockWrites: OWrites[lila.clock.ClockConfig] = OWrites { clock =>
     clock match {
       // TODO: this clock json should be universal
       case fc: Clock.Config =>

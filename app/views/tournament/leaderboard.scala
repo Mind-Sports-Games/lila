@@ -9,6 +9,7 @@ import lila.rating.PerfType
 import lila.i18n.VariantKeys
 
 import strategygames.variant.Variant
+import lila.variantCatalog.perfIcon
 
 object leaderboard {
 

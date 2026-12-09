@@ -12,6 +12,7 @@ import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
 import lila.i18n.{ MessageKey, VariantKeys }
 import lila.puzzle.{ PuzzleDifficulty, PuzzleTheme }
+import lila.variantCatalog.perfIcon
 
 object bits {
 

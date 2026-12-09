@@ -4,7 +4,7 @@ import org.joda.time.DateTime
 import play.api.libs.json.{ Json as PlayJson, * }
 import strategygames.chess.format.FEN
 import strategygames.format.FEN as StratFEN
-import strategygames.Centis
+import lila.clock.Centis
 
 object Json {
 

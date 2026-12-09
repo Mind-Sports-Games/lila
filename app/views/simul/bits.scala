@@ -6,6 +6,7 @@ import lila.api.Context
 import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
 import lila.i18n.VariantKeys
+import lila.variantCatalog.perfIcon
 
 object bits {
 

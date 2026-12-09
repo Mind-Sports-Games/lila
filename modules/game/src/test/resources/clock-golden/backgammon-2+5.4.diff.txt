@@ -1,0 +1,9 @@
+after endturn
+set pg: bin(generic:1985028706c0)
+set hlm: str("3/1,g1j1,e1f1,endturn")
+set t: int(1)
+set p: int(4)
+set ap: int(2)
+set cw: bin(generic:0c0000e20400)
+set c: bin(generic:0205000000000000)
+unset hct: bool(true)

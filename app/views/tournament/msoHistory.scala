@@ -7,6 +7,7 @@ import lila.i18n.VariantKeys
 import lila.swiss.Swiss
 import lila.tournament.Tournament
 import views.html.library.bits as libraryBits
+import lila.variantCatalog.perfIcon
 
 object msoHistory {
 

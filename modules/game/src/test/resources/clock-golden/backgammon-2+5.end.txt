@@ -1,0 +1,23 @@
+_id: str("clk00001")
+is: str("aaaabbbb")
+s: int(20)
+t: int(1)
+p: int(5)
+ap: int(2)
+ct: int(1)
+c: bin(generic:0205000000000000)
+cw: bin(generic:0c0000e20400)
+cb: bin(generic:0000)
+l: int(6)
+v: int(1)
+ca: date(1767225600000)
+ua: <wall>
+ta: <wall>
+so: int(1)
+pg: bin(generic:1985028706c035)
+ps: bin(generic:820001000004010200000085050000008300850000000002)
+ph: bin(generic:)
+hlm: str("3/1,g1j1,e1f1,endturn")
+hct: str("6/5")
+chd: {l: int(6), f: int(10), p: str(""), t: str("")}
+ud: [int(6), int(5)]

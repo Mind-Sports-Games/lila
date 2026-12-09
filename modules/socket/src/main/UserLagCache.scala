@@ -1,6 +1,6 @@
 package lila.socket
 
-import strategygames.Centis
+import lila.clock.Centis
 import com.github.blemale.scaffeine.Cache
 
 object UserLagCache {

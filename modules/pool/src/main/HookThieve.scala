@@ -12,7 +12,7 @@ final private class HookThieve()(implicit
 
   import HookThieve.*
 
-  def candidates(clock: strategygames.ClockConfig, variant: strategygames.variant.Variant): Fu[PoolHooks] =
+  def candidates(clock: lila.clock.ClockConfig, variant: strategygames.variant.Variant): Fu[PoolHooks] =
     Bus
       .ask[PoolHooks]("lobbyTrouper")(GetCandidates(clock, variant, _))
       .recover { case e =>
@@ -29,7 +29,7 @@ final private class HookThieve()(implicit
 object HookThieve {
 
   case class GetCandidates(
-      clock: strategygames.ClockConfig,
+      clock: lila.clock.ClockConfig,
       variant: strategygames.variant.Variant,
       promise: Promise[PoolHooks]
   )

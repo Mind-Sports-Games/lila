@@ -3,7 +3,7 @@ package lila.socket
 import cats.data.Validated
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.variant.Variant
-import strategygames.{ Game, GameLogic, MoveMetrics }
+import strategygames.{ Game, GameLogic }
 import play.api.libs.json.JsObject
 
 import lila.tree.Branch
@@ -19,7 +19,7 @@ case class AnaEndTurn(
 
   def branch: Validated[String, Branch] =
     Game(lib, variant.some, fen.some)
-      .endTurn(MoveMetrics())
+      .endTurn()
       .andThen { case (game, endTurn) =>
         game.actionStrs.flatten.lastOption toValid "EndTurn but no last action!" map { lastAction =>
           val gameRecordNotation =

@@ -3,7 +3,8 @@ package lila.game
 import strategygames.chess.format.pgn.Parser
 import strategygames.format.pgn.{ FullTurn, ParsedPgn, Pgn, Tag, TagType, Tags, Turn }
 import strategygames.format.{ FEN, Forsyth }
-import strategygames.{ ActionStrs, Centis, Player as PlayerIndex, Status }
+import strategygames.{ ActionStrs, Player as PlayerIndex, Status }
+import lila.clock.{ Centis, TimeControlTag }
 import strategygames.variant.Variant
 
 import lila.common.config.BaseUrl
@@ -217,7 +218,7 @@ final class PgnDump(
           teams.map { t => Tag("P1Team", t.p1) },
           teams.map { t => Tag("P2Team", t.p2) },
           Tag(_.Variant, VariantKeys.variantName(game.variant).capitalize).some,
-          Tag.timeControl(game.clock.map(_.config)).some,
+          TimeControlTag.pgnTag(game.clock.map(_.config)).some,
           game.metadata.multiMatchGameId.map(gameId => Tag(_.MultiMatch, gameId)),
           Tag(_.ECO, game.opening.fold("?")(_.opening.eco)).some,
           withOpening.option(Tag(_.Opening, game.opening.fold("?")(_.opening.name))),

@@ -2,7 +2,7 @@ package lila.puzzle
 
 import cats.data.NonEmptyList
 import strategygames.format.{ FEN, Forsyth, Uci }
-import strategygames.{ Game, GameLogic, MoveMetrics, Player as PlayerIndex }
+import strategygames.{ Game, GameLogic, Player as PlayerIndex }
 import strategygames.variant.Variant
 
 import lila.rating.{ Glicko, PerfType }
@@ -36,7 +36,7 @@ case class Puzzle(
 
   lazy val fenAfterInitialMove: FEN =
     Game(variant.gameLogic, variant.some, fen.some)
-      .applyUci(line.head, MoveMetrics())
+      .applyUci(line.head)
       .toOption
       .map { case (game, _) => Forsyth.>>(variant.gameLogic, game) }
       .err(s"Can't apply puzzle $id first move")

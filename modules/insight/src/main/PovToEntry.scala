@@ -14,7 +14,7 @@ import strategygames.{
   Replay,
   Role
 }
-import strategygames.{ Centis, Stats }
+import lila.clock.{ Centis, Stats }
 import lila.analyse.{ Accuracy, Advice }
 import lila.game.{ Game, Pov }
 

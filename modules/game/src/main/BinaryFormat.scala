@@ -1,6 +1,7 @@
 package lila.game
 
-import strategygames.{
+import strategygames.{ GameLogic, P1, P2, Player as PlayerIndex, Pos }
+import lila.clock.{
   ByoyomiClock,
   ByoyomiClockPlayer,
   Centis,
@@ -8,11 +9,6 @@ import strategygames.{
   ClockBase,
   ClockConfig,
   ClockPlayer,
-  GameLogic,
-  P1,
-  P2,
-  Player as PlayerIndex,
-  Pos,
   Timestamp
 }
 import strategygames.chess.{ Castles, Rank, UnmovedRooks }

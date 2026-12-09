@@ -1,0 +1,7 @@
+after pass
+set pg: bin(generic:4050404f403d0000)
+set os: int(0)
+set t: int(5)
+set ap: int(2)
+set cw: bin(generic:0948474100)
+set c: bin(generic:01020000a080006e0a02)

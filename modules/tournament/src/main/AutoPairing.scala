@@ -40,7 +40,6 @@ final class AutoPairing(
         ) pipe { g =>
           val turns = g.player.fold(0, 1)
           g.copy(
-            clock = clock.some,
             // Its ok to set all of these to turns - we're just saying we're starting at a non standard
             // place (if 1) and its all normal if 0. We don't necessarily know about how many turns/plies
             // made up the history of a position but it doesnt really matter
@@ -54,7 +53,8 @@ final class AutoPairing(
         p2Player = makePlayer(P2, player2),
         mode = tour.mode,
         source = Source.Tournament,
-        pgnImport = None
+        pgnImport = None,
+        clock = clock.some
       )
       .withId(pairing.gameId)
       .withTournamentId(tour.id)
