@@ -332,9 +332,9 @@ object GameFamilyFeatures {
           "green_seed_mangala",
           "green_numbers_mangala"
         ),
-        pieceSetDefault = "green_mangala",
+        pieceSetDefault = "green_seed_mangala",
         boardThemes = List("light-wood", "dark-wood"),
-        boardThemeDefault = "light-wood",
+        boardThemeDefault = "dark-wood",
         playerNames = Map(P1 -> "Beyaz", P2 -> "Siyah"),
         playerColors = Map(P1 -> "white", P2 -> "black"),
         analysisBoard = true,

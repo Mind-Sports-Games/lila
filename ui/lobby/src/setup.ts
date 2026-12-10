@@ -522,8 +522,8 @@ export default class Setup {
       } else {
         switch (user) {
           case 'ps-greedy-four-move': {
-            //in (draughts, oware, togy)
-            variantCompatible = ['1', '6', '7'].includes(variantId[0]);
+            //in (draughts, oware, togy, mangala)
+            variantCompatible = ['1', '6', '7', '17'].includes(variantId[0]);
             break;
           }
           default:
@@ -1507,7 +1507,7 @@ export default class Setup {
 
     $gameGroupInput
       .on('click', function (this: HTMLElement) {
-        const variantId = ($variantInput.filter(':checked').val() as string).split('_'),
+        const checkedVariant = $variantInput.filter(':checked')[0],
           gameGroup = $gameGroupInput.filter(':checked').val() as string;
 
         let numInGroup = 0;
@@ -1531,7 +1531,7 @@ export default class Setup {
 
         //this code is a bit a fragile for re-selecting previously used variant
         //select the default variant for each gameGroup
-        if (variantId[0] !== gameGroup) {
+        if (!checkedVariant || gameGroupOf(checkedVariant) !== gameGroup) {
           const variantValue = function () {
             switch (gameGroup) {
               case '1':

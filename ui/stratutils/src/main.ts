@@ -104,6 +104,7 @@ export const uci2move = (uci: string): cg.Key[] | undefined => {
     return undefined;
   const pos = uci.match(/[a-z][1-9][0-9]?/g) as cg.Key[];
   if (uci[1] === '@' || uci[0] === '@') return [pos[0], pos[0]] as cg.Key[];
+  if (uci[0] === '^') return [pos[0]] as cg.Key[];
   return [pos[0], pos[1]] as cg.Key[];
 };
 
