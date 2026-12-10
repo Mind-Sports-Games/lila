@@ -4,7 +4,7 @@ import { CevalCtrl, NodeEvals } from 'ceval';
 import { Config as CgConfig } from 'chessground/config';
 import { Coords as CgCoords, Piece as CgPiece } from 'chessground/types';
 import { Deferred } from 'common/defer';
-import { Outcome, Role, Move } from 'stratops/types';
+import { Action, Outcome, Role } from 'stratops/types';
 import { Material } from 'stratops/setup';
 import { Prop } from 'common';
 import { StoredBooleanProp } from 'common/storage';
@@ -240,7 +240,7 @@ export interface Promotion {
 }
 
 export interface MoveTest {
-  move: Move;
+  move: Action;
   fen: Fen;
   path: Tree.Path;
 }

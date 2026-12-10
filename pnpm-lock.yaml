@@ -13,10 +13,10 @@ importers:
         version: https://codeload.github.com/lichess-org/ab-stub/tar.gz/e391b56a82b7c71e7663082a797f6fc21b18776d
       chessground:
         specifier: github:Mind-Sports-Games/chessground#pla-1732-add-mangala-front-end-chessground-stratops
-        version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/4d4362fbeded64e749fa5af9d6637c3a10b95b23
+        version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/8ba3cf2b696b2780fc04277a8a4548fcb7257321
       stratops:
         specifier: github:Mind-Sports-Games/stratops#pla-1732-add-mangala-front-end-chessground-stratops
-        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/d2f870914fb30982fa4fd95e8b4968a2450fa34b
+        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50
       xml2js:
         specifier: ^0.6.2
         version: 0.6.2
@@ -874,8 +874,8 @@ packages:
     resolution: {tarball: https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249}
     version: 0.10.2
 
-  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/4d4362fbeded64e749fa5af9d6637c3a10b95b23:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/4d4362fbeded64e749fa5af9d6637c3a10b95b23}
+  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/8ba3cf2b696b2780fc04277a8a4548fcb7257321:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/8ba3cf2b696b2780fc04277a8a4548fcb7257321}
     version: 7.11.1-pstrat3.44
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
@@ -1432,8 +1432,8 @@ packages:
     resolution: {integrity: sha512-wHMNIOjkm/YNE5EM3RCbr/+DVgPg6AqQAX1eOxO46zYNvCXjKP5Y865tqQj3EXnaMBjkxmQA5jFuDpDK/dbfiA==}
     engines: {node: '>=8.3.0'}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/d2f870914fb30982fa4fd95e8b4968a2450fa34b:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/d2f870914fb30982fa4fd95e8b4968a2450fa34b}
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50}
     version: 0.8.1-pstrat5.39
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
@@ -1818,7 +1818,7 @@ snapshots:
 
   chess.js@https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249: {}
 
-  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/4d4362fbeded64e749fa5af9d6637c3a10b95b23: {}
+  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/8ba3cf2b696b2780fc04277a8a4548fcb7257321: {}
 
   chokidar@3.6.0:
     dependencies:
@@ -2359,7 +2359,7 @@ snapshots:
 
   snabbdom@3.5.1: {}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/d2f870914fb30982fa4fd95e8b4968a2450fa34b:
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50:
     dependencies:
       '@badrap/result': 0.2.13
 
