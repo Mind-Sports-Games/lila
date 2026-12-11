@@ -54,6 +54,7 @@ class VariantFeaturesTest extends munit.FunSuite {
       Variant.Samurai(samurai.variant.Oware)                  -> 300,
       Variant.Togyzkumalak(togyzkumalak.variant.Togyzkumalak) -> 400,
       Variant.Togyzkumalak(togyzkumalak.variant.Bestemshe)    -> 401,
+      Variant.Togyzkumalak(togyzkumalak.variant.Mangala)      -> 402,
       Variant.Go(go.variant.Go19x19)                          -> 502,
       Variant.Go(go.variant.Go13x13)                          -> 501,
       Variant.Go(go.variant.Go9x9)                            -> 500,

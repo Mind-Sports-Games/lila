@@ -5,7 +5,7 @@ import { Position } from 'stratops/chess';
 import { variantClass, variantClassFromKey, variantKeyToRules } from 'stratops/variants/util';
 import { scalachessCharPair } from 'stratops/compat';
 import { TreeWrapper } from 'tree';
-import { Move, Rules } from 'stratops/types';
+import { Action, Rules } from 'stratops/types';
 
 export function actionStrsToTree(variantKey: VariantKey, actionStrs: San[]): Tree.Node {
   const pos: Position = variantClassFromKey(variantKey).default();
@@ -52,7 +52,7 @@ export function mergeSolution(
   root.addNodes(nodes, initialPath);
 }
 
-const makeNode = (rules: Rules, pos: Position, move: Move, ply: number, san: San): Tree.Node => ({
+const makeNode = (rules: Rules, pos: Position, move: Action, ply: number, san: San): Tree.Node => ({
   ply,
   turnCount: ply, //TODO currently same for single action games, fix for multiaction
   playedPlayerIndex: pos.turn === 'p1' ? 'p2' : 'p1', //todo fix for multiaction

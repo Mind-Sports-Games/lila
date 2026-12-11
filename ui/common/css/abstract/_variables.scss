@@ -35,7 +35,7 @@ $fiveinarow-variants: ('gomoku', 'pente', 'renju');
 // both play stones on the line intersections, so their coords line up with the lines
 $intersection-variants: join($go-variants, $fiveinarow-variants, comma);
 $forced-outer-coords-variants: join(
-  ('shogi', 'minishogi', 'xiangqi', 'minixiangqi', 'octagonflipello', 'oware'),
+  ('shogi', 'minishogi', 'xiangqi', 'minixiangqi', 'octagonflipello', 'oware', 'mangala'),
   $intersection-variants,
   comma
 );

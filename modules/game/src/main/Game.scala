@@ -427,9 +427,7 @@ case class Game(
         )
       else if (updated.board.variant.gameLogic == GameLogic.Togyzkumalak())
         // Is this even necessary as score is in the fen?
-        (updated.board.variant.gameFamily == GameFamily.Togyzkumalak()) so List(
-          Event.Score(p1 = updated.history.score.p1, p2 = updated.history.score.p2)
-        )
+        List(Event.Score(p1 = updated.history.score.p1, p2 = updated.history.score.p2))
       else if (updated.board.variant.gameLogic == GameLogic.Backgammon())
         // Is this even necessary as score is in the fen?
         (updated.board.variant.gameFamily == GameFamily.Backgammon()) so List(
@@ -471,6 +469,7 @@ case class Game(
         val score = if (playerIndex.name == "p1") fen.player1Score else fen.player2Score
         score.toString()
       case "togyzkumalak" | "bestemshe"    => history.score(playerIndex).toString()
+      case "mangala"                       => history.score(playerIndex).toString()
       case "abalone" | "grandabalone"      => history.score(playerIndex).toString()
       case "entropy"                       => history.score(playerIndex).toString()
       case "pente"                         => history.score(playerIndex).toString()

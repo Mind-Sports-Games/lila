@@ -71,6 +71,7 @@ final class DiscordApi(
     case ("entropy", _)            => DiscordRole.Entropy.id
     case ("fiveinarow", _)         => DiscordRole.FiveInARow.id
     case ("yonkoma", _)            => DiscordRole.Yonkoma.id
+    case ("mangala", _)            => DiscordRole.Mangala.id
     case _                         => DiscordRole.Default.id
   }
 
@@ -102,6 +103,7 @@ final class DiscordApi(
     case object Entropy            extends DiscordRole("<@&1549712324938563625>")
     case object FiveInARow         extends DiscordRole("<@&1557770993018208347>")
     case object Yonkoma            extends DiscordRole("<@&1568255036100706345>")
+    case object Mangala            extends DiscordRole("<@&1580528955058950184>")
 
     case object Default extends DiscordRole("<@&1344676517237755925>")
   }

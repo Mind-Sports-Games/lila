@@ -12,11 +12,11 @@ importers:
         specifier: github:lichess-org/ab-stub
         version: https://codeload.github.com/lichess-org/ab-stub/tar.gz/e391b56a82b7c71e7663082a797f6fc21b18776d
       chessground:
-        specifier: github:Mind-Sports-Games/chessground#v7.11.1-pstrat3.43
-        version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6
+        specifier: github:Mind-Sports-Games/chessground#pla-1732-add-mangala-front-end-chessground-stratops
+        version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/983a5db4d9e819a36e6ab9b02d47fa5b856fc407
       stratops:
-        specifier: github:Mind-Sports-Games/stratops#v0.8.1-pstrat5.38
-        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3
+        specifier: github:Mind-Sports-Games/stratops#pla-1732-add-mangala-front-end-chessground-stratops
+        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50
       xml2js:
         specifier: ^0.6.2
         version: 0.6.2
@@ -775,8 +775,8 @@ packages:
     peerDependencies:
       acorn: ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -874,9 +874,9 @@ packages:
     resolution: {tarball: https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249}
     version: 0.10.2
 
-  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6}
-    version: 7.11.1-pstrat3.43
+  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/983a5db4d9e819a36e6ab9b02d47fa5b856fc407:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/983a5db4d9e819a36e6ab9b02d47fa5b856fc407}
+    version: 7.11.1-pstrat3.44
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
   chokidar@3.6.0:
@@ -1432,9 +1432,9 @@ packages:
     resolution: {integrity: sha512-wHMNIOjkm/YNE5EM3RCbr/+DVgPg6AqQAX1eOxO46zYNvCXjKP5Y865tqQj3EXnaMBjkxmQA5jFuDpDK/dbfiA==}
     engines: {node: '>=8.3.0'}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3}
-    version: 0.8.1-pstrat5.38
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50}
+    version: 0.8.1-pstrat5.39
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
   string-argv@0.3.2:
@@ -1731,11 +1731,11 @@ snapshots:
 
   ab@https://codeload.github.com/lichess-org/ab-stub/tar.gz/e391b56a82b7c71e7663082a797f6fc21b18776d: {}
 
-  acorn-jsx@5.3.2(acorn@8.19.0):
+  acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
 
-  acorn@8.19.0: {}
+  acorn@8.19.2: {}
 
   ajv@6.15.0:
     dependencies:
@@ -1818,7 +1818,7 @@ snapshots:
 
   chess.js@https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249: {}
 
-  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6: {}
+  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/983a5db4d9e819a36e6ab9b02d47fa5b856fc407: {}
 
   chokidar@3.6.0:
     dependencies:
@@ -1943,8 +1943,8 @@ snapshots:
 
   espree@9.6.1:
     dependencies:
-      acorn: 8.19.0
-      acorn-jsx: 5.3.2(acorn@8.19.0)
+      acorn: 8.19.2
+      acorn-jsx: 5.3.2(acorn@8.19.2)
       eslint-visitor-keys: 3.4.3
 
   esquery@1.7.0:
@@ -2359,7 +2359,7 @@ snapshots:
 
   snabbdom@3.5.1: {}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3:
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0c4de325b4c073976c89d327344e0ae270954c50:
     dependencies:
       '@badrap/result': 0.2.13
 

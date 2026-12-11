@@ -430,12 +430,12 @@ export default function (ctrl: AnalyseCtrl): VNode {
     gaugeOn = ctrl.showEvalGauge(),
     variantKey = ctrl.data.game.variant.key,
     needsUserNameWithScore = ['togyzkumalak', 'oware'].includes(variantKey),
-    // entropy shows its score on the pocket instead
-    showScoreBox = ctrl.data.hasGameScore && variantKey !== 'entropy',
+    // entropy shows its score on the pocket instead, and mangala in the stores on the board
+    showScoreBox = ctrl.data.hasGameScore && !['entropy', 'mangala'].includes(variantKey),
     needsInnerCoords =
       isCol1() ||
       ((!!gaugeOn || !!playerBars) &&
-        !['xiangqi', 'shogi', 'minixiangqi', 'minishogi', 'oware'].includes(variantKey)) ||
+        !['xiangqi', 'shogi', 'minixiangqi', 'minishogi', 'oware', 'mangala'].includes(variantKey)) ||
       ['togyzkumalak', 'bestemshe', 'backgammon', 'hyper', 'nackgammon', 'abalone', 'grandabalone'].includes(
         variantKey,
       ),
@@ -446,6 +446,7 @@ export default function (ctrl: AnalyseCtrl): VNode {
         'minixiangqi',
         'minishogi',
         'oware',
+        'mangala',
         'octagonflipello',
         'go9x9',
         'go13x13',
@@ -503,6 +504,7 @@ export default function (ctrl: AnalyseCtrl): VNode {
     'oware',
     'togyzkumalak',
     'bestemshe',
+    'mangala',
     'go9x9',
     'go13x13',
     'go19x19',

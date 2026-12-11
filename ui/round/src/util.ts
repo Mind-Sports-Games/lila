@@ -247,4 +247,5 @@ export function displayClockPoolUrl(clock: ClockData) {
 export const irrelevantPiecesNamesPerGameFamily = [
   'togyzkumalak', // "Bastaushi", "Kostaushi"
   'oware', // "South", "North"
+  'mangala', // "Beyaz", "Siyah"
 ];

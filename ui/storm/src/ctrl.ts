@@ -5,6 +5,7 @@ import sign from 'puz/sign';
 import { Api as CgApi } from 'chessground/api';
 import { getNow, puzzlePov, sound } from 'puz/util';
 import { makeCgOpts } from 'puz/run';
+import { isMove, Move } from 'stratops/types';
 import { parseUci } from 'stratops/util';
 import { prop, Prop } from 'common';
 import { Role } from 'chessground/types';
@@ -14,7 +15,10 @@ import { Combo } from 'puz/combo';
 import CurrentPuzzle from 'puz/current';
 import { Clock } from 'puz/clock';
 
-const parseUciChess = parseUci('chess');
+const parseUciChess = (uci: string): Move | undefined => {
+  const action = parseUci('chess')(uci);
+  return action && isMove(action) ? action : undefined;
+};
 
 export default class StormCtrl {
   private data: StormData;

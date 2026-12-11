@@ -1,5 +1,6 @@
 @import 'board-2d';
 @import 'coords';
+@import 'mangala';
 @import 'dark-board';
 
 cg-board {
@@ -20,6 +21,7 @@ cg-board {
 }
 
 //no background shadow for board as its has rounded corners.
+.variant-mangala cg-board,
 .variant-oware cg-board,
 .variant-togyzkumalak cg-board,
 .variant-bestemshe cg-board {
@@ -35,6 +37,11 @@ cg-board {
   padding-bottom: calc(213.333 * 100% / 640);
   padding-top: calc(213.333 * 100% / 640);
   margin-bottom: calc(213.333 * 100% / 640);
+}
+.mini-board.variant-mangala.is2d {
+  padding-bottom: 25%;
+  padding-top: 37.5%;
+  margin-bottom: 37.5%;
 }
 .mini-board.variant-togyzkumalak.is2d {
   padding-bottom: calc(256 * 100% / 640);
@@ -58,6 +65,19 @@ span.mini-game.variant-oware.is2d {
       padding-bottom: calc(213.333 * 100% / 640);
       padding-top: calc(213.333 * 100% / 640);
       margin-bottom: calc(213.333 * 100% / 640);
+    }
+  }
+}
+span.mini-game.variant-mangala.is2d {
+  margin-top: -37.5%;
+  margin-bottom: 37.5%;
+  .simul & {
+    margin-top: unset;
+    margin-bottom: unset;
+    .cg-wrap {
+      padding-bottom: 25%;
+      padding-top: 37.5%;
+      margin-bottom: 37.5%;
     }
   }
 }
@@ -240,7 +260,9 @@ $alternate-color: rgba(20, 30, 85, 0.5);
 $oware-board-highlights: (
   //board, variant, lastMove, selectedMove, solid, dashed
   ('oware-light-wood', 'oware', 'dashed', 'solid', 'solid_darker', 'dashed_darker'),
-  ('oware-dark-wood', 'oware', 'dashed_lighter', 'solid_lighter', 'solid_lighter', 'dashed_lighter')
+  ('oware-dark-wood', 'oware', 'dashed_lighter', 'solid_lighter', 'solid_lighter', 'dashed_lighter'),
+  ('mangala-light-wood', 'mangala', 'dashed', 'solid', 'solid_darker', 'dashed_darker'),
+  ('mangala-dark-wood', 'mangala', 'dashed_lighter', 'solid_lighter', 'solid_lighter', 'dashed_lighter')
 );
 
 $togyzkumalak-family-highlight-height: calc(104% / 3);
@@ -1171,6 +1193,38 @@ cg-container .cg-custom-svgs svg {
   padding-bottom: calc(213.333 * 100% / 640);
   margin-top: calc(213.333 * 100% / 640);
   margin-bottom: calc(178 * 100% / 640);
+
+  @include breakpoint($mq-col1-uniboard) {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+}
+
+.swiss__board,
+.tour__featured {
+  &.variant-mangala .cg-wrap {
+    padding-bottom: 25%;
+    padding-top: 37.5%;
+    margin-bottom: 37.5%;
+  }
+}
+
+// the board is a quarter as tall as it is wide: centre it in the square a board normally takes
+.variant-mangala .analyse__board {
+  padding-bottom: 25%;
+  margin-top: 37.5%;
+  margin-bottom: 37.5%;
+
+  @include breakpoint($mq-col1-uniboard) {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+}
+
+.variant-mangala .round__app__board {
+  padding-bottom: 25%;
+  margin-top: 30%;
+  margin-bottom: 30%;
 
   @include breakpoint($mq-col1-uniboard) {
     margin-top: 5px;

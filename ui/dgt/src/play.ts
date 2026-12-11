@@ -1,7 +1,7 @@
 import { Chess } from 'stratops/chess';
 import { INITIAL_FEN, makeFen, parseFen } from 'stratops/fen';
 import { makeSan, parseSan } from 'stratops/san';
-import { NormalMove } from 'stratops/types';
+import { Move } from 'stratops/types';
 import { board } from 'stratops/debug';
 import { defaultSetup, fen, makeUci, parseUci } from 'stratops';
 
@@ -563,7 +563,7 @@ export default function (token: string) {
       for (let i = 0; i < moves.length; i++) {
         if (moves[i] != '') {
           //Make any move that may have been already played on the ChessBoard. Useful when reconnecting
-          const uciMove = <NormalMove>parseUciChess(moves[i]);
+          const uciMove = <Move>parseUciChess(moves[i]);
           const normalizedMove = chess.normalizeMove(uciMove); //This is because stratops uses UCI_960
           if (normalizedMove && chess.isLegal(normalizedMove)) chess.play(normalizedMove);
         }
@@ -601,7 +601,7 @@ export default function (token: string) {
         for (let i = 0; i < moves.length; i++) {
           if (moves[i] != '') {
             //Make the new move
-            const uciMove = <NormalMove>parseUciChess(moves[i]);
+            const uciMove = <Move>parseUciChess(moves[i]);
             const normalizedMove = chess.normalizeMove(uciMove); //This is because stratops uses UCI_960
             if (normalizedMove && chess.isLegal(normalizedMove)) {
               //This is a good chance to get the move in SAN format
@@ -964,7 +964,7 @@ export default function (token: string) {
             //Get first move to process, usually the last since movesToProcess is usually 1
             SANMove = String(message.param.san[message.param.san.length - i]).trim();
             if (verbose) console.info('onmessage - SANMove = ' + SANMove);
-            const moveObject = <NormalMove | undefined>parseSanChess(localBoard, SANMove); //get move from DGT LiveChess
+            const moveObject = <Move | undefined>parseSanChess(localBoard, SANMove); //get move from DGT LiveChess
             //if valid move on local stratops
             if (moveObject && localBoard.isLegal(moveObject)) {
               if (verbose) console.info('onmessage - Move is legal');
@@ -1097,7 +1097,7 @@ export default function (token: string) {
    *
    * @param {Object} boardMove - The move in stratops format or string if in playstrategy format
    */
-  async function validateAndSendBoardMove(boardMove: NormalMove) {
+  async function validateAndSendBoardMove(boardMove: Move) {
     //While there is not an active game, keep trying to find one so the move is not lost
     while (!(
       gameStateMap.has(currentGameId) &&
@@ -1221,7 +1221,7 @@ export default function (token: string) {
    * @param moveObject - the move in stratops format after applyng the SAN to localBoard
    * @returns {Boolean} - True if the moves are the same
    */
-  function compareMoves(lastMove: string, moveObject: NormalMove): boolean {
+  function compareMoves(lastMove: string, moveObject: Move): boolean {
     try {
       const uciMove = makeUciChess(moveObject);
       if (verbose) console.log(`Comparing ${lastMove} with ${uciMove}`);

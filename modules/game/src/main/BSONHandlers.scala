@@ -533,8 +533,9 @@ object BSONHandlers {
                 history = togyzkumalak.History(
                   lastTurn = turnUcis(r.strO(F.historyLastTurn)),
                   currentTurn = turnUcis(r.strO(F.historyCurrentTurn)),
-                  // we can flatten as togyzkumalak does not have any multiaction games
-                  // TODO: Is halfMoveClock even doing anything for togyzkumalak?
+                  // TODO: This is setting halfMoveClock but really this field should be
+                  // tracking fullMoveNumber in SG, but its unused so not a bug, but
+                  // an inconsistency. Check other game logics too.
                   halfMoveClock = actionStrs.flatten.reverse
                     .indexWhere(san => san.contains("x") || san.headOption.exists(_.isLower))
                     .atLeast(0),
@@ -581,7 +582,7 @@ object BSONHandlers {
                   lastTurn = turnUcis(r.strO(F.historyLastTurn)),
                   currentTurn = turnUcis(r.strO(F.historyCurrentTurn)),
                   // we can flatten as go does not have any multiaction games
-                  // TODO: Is halfMoveClock even doing anything for togyzkumalak?
+                  // TODO: Is halfMoveClock even doing anything for go?
                   halfMoveClock = actionStrs.flatten.reverse
                     .indexWhere(san => san.contains("x") || san.headOption.exists(_.isLower))
                     .atLeast(0),
