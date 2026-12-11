@@ -11,7 +11,7 @@ interface PlayerNames {
 }
 
 export default function (ctrl: AnalyseCtrl): VNode[] | undefined {
-  if (ctrl.embed) return;
+  if (ctrl.embed) return ctrl.study ? undefined : playerBarsForAnalysisBoards(ctrl, ['mangala']);
   const study = ctrl.study;
   if (!study) {
     //Add in playerbars for boards where it's not obvious which side the player is on
