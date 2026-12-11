@@ -46,5 +46,5 @@
 .mangala.is2d .s46-piece, .is2d .variant-mangala .s46-piece {background-image:url('/assets/piece/mangala/green_numbers_mangala/46.svg')}
 .mangala.is2d .s47-piece, .is2d .variant-mangala .s47-piece {background-image:url('/assets/piece/mangala/green_numbers_mangala/47.svg')}
 .mangala.is2d .s48-piece, .is2d .variant-mangala .s48-piece {background-image:url('/assets/piece/mangala/green_numbers_mangala/48.svg')}
-.is2d .variant-mangala piece.store.ally, .is2d .variant-mangala piece.store.enemy {background-position:center}
-.is2d .variant-mangala piece.store::after {display:none}
+.is2d .variant-mangala piece.store.ally, .is2d .variant-mangala piece.store.enemy, .is2d.variant-mangala piece.store.ally, .is2d.variant-mangala piece.store.enemy {background-position:center}
+.is2d .variant-mangala piece.store::after, .is2d.variant-mangala piece.store::after {display:none}

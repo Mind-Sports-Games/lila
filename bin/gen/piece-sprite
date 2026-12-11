@@ -754,15 +754,23 @@ oware_themes.map { |theme|
   File.open(dest_dir + 'oware-' + name + '.external.css', 'w') { |f| f.puts merge_rules(classes_oware).join("\n") }
 }
 
+# a mini game carries is2d itself and may sit outside any is2d ancestor (a hover card is in <body>)
+def mangala_store_boards
+  ['.is2d .variant-mangala', '.is2d.variant-mangala']
+end
+
 def mangala_store_selector(first_counted)
-  (first_counted..48).map { |count| '.is2d .variant-mangala piece.store.s' + count.to_s + '-piece' }.join(',')
+  (first_counted..48).flat_map { |count|
+    mangala_store_boards.map { |board| board + ' piece.store.s' + count.to_s + '-piece' }
+  }.join(',')
 end
 
 def mangala_store_rules(first_counted, store_url)
   return [mangala_store_selector(first_counted) + " {background-image:url('" + store_url.call + "')}"] if first_counted
   [
-    '.is2d .variant-mangala piece.store.ally, .is2d .variant-mangala piece.store.enemy {background-position:center}',
-    '.is2d .variant-mangala piece.store::after {display:none}',
+    mangala_store_boards.flat_map { |board| [board + ' piece.store.ally', board + ' piece.store.enemy'] }.join(', ') +
+      ' {background-position:center}',
+    mangala_store_boards.map { |board| board + ' piece.store::after' }.join(', ') + ' {display:none}',
   ]
 end
 

@@ -11,11 +11,11 @@ export const gameFamily: GameFamilyKey[] = [
   'breakthroughtroyka',
   'oware',
   'togyzkumalak',
+  'mangala',
   'go',
   'backgammon',
   'abalone',
   'entropy',
   'fiveinarow',
   'yonkoma',
-  'mangala',
 ];
