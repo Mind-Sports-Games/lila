@@ -1038,8 +1038,18 @@
     <item quantity="other">les %s jeux</item>
   </plurals>
   <string name="notSupportedYet">Pas encore supporté</string>
+  <string name="officialTeam">Équipe officielle</string>
+  <string name="joinTheOfficialTeam">Rejoindre l\'équipe officielle</string>
   <string name="variantBoardEditorTitle">Éditeur de plateau %s — composez une position</string>
   <string name="variantBoardEditorDescription">Éditeur de plateau %s en ligne et gratuit : composez une position à la main ou depuis un FEN, puis analysez-la ou partagez-la.</string>
   <string name="signInDescription">Connectez-vous à PlayStrategy pour jouer aux échecs, au go, au backgammon, à Othello et à plus de 40 autres jeux en ligne gratuitement, avec classements.</string>
   <string name="signUpDescription">Créez un compte PlayStrategy gratuit pour jouer aux échecs, aux dames, au go, au backgammon, à Othello et à plus de 40 autres jeux en ligne. Parties classées, tournois, problèmes et analyse, sans publicité.</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="one">%s joueur a ce jeu en favori</item>
+    <item quantity="other">%s joueurs ont ce jeu en favori</item>
+  </plurals>
+  <string name="inYourFavourites">Dans vos favoris</string>
+  <string name="latestToFavouriteIt">Dernier à l\'ajouter en favori : %s</string>
+  <string name="mostActiveInThePastYear">Les plus actifs (sur un an)</string>
+  <string name="recentTournamentWinners">Derniers vainqueurs de tournois</string>
 </resources>

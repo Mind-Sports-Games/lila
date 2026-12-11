@@ -935,4 +935,15 @@ análise de computador, sala de chat do jogo e link de partilha.</string>
   <string name="variantBoardEditorDescription">Editor de tabuleiro de %s online e gratuito: monte qualquer posição à mão ou a partir de um FEN e depois analise ou partilhe.</string>
   <string name="signInDescription">Entre no PlayStrategy para jogar xadrez, damas, go, gamão, Othello e mais de 40 jogos de tabuleiro online de graça, com ratings, torneios e análise.</string>
   <string name="signUpDescription">Crie uma conta gratuita no PlayStrategy para jogar xadrez, damas, go, gamão, Othello e mais de 40 jogos de tabuleiro online. Partidas valendo rating, torneios, problemas e análise, sem anúncios.</string>
+  <string name="officialTeam">Equipa oficial</string>
+  <string name="joinTheOfficialTeam">Juntar-se à equipa oficial</string>
+  <string name="addToFavourites">Adicionar aos favoritos</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="one">%s jogador tem este jogo nos favoritos</item>
+    <item quantity="other">%s jogadores têm este jogo nos favoritos</item>
+  </plurals>
+  <string name="inYourFavourites">Nos teus favoritos</string>
+  <string name="latestToFavouriteIt">Último a adicioná-lo aos favoritos: %s</string>
+  <string name="mostActiveInThePastYear">Mais ativos (último ano)</string>
+  <string name="recentTournamentWinners">Vencedores recentes de torneios</string>
 </resources>

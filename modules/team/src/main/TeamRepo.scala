@@ -65,6 +65,20 @@ final class TeamRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   def name(id: Team.ID): Fu[Option[String]] =
     coll.primitiveOne[String]($id(id), "name")
 
+  def officialIdsByName: Fu[Map[String, Team.ID]] =
+    coll
+      .find($doc("createdBy" -> User.playstrategyId) ++ enabledSelect, lightProjection)
+      .cursor[Bdoc](ReadPreference.secondaryPreferred)
+      .list(500)
+      .map {
+        _.flatMap { doc =>
+          for {
+            id   <- doc.string("_id")
+            name <- doc.string("name")
+          } yield name.toLowerCase -> id
+        }.toMap
+      }
+
   def mini(id: Team.ID): Fu[Option[Team.Mini]] =
     name(id) map2 { Team.Mini(id, _) }
 

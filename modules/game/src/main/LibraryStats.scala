@@ -1,18 +1,27 @@
 package lila.game
 
-import lila.user.UserRepo
+import lila.user.{ User, UserRepo }
 import lila.db.dsl._
 import lila.memo.{ CacheApi }
+import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
+import reactivemongo.api.bson.*
+import strategygames.GameLogic
+import strategygames.variant.Variant
 
 final class LibraryStats(
     gameColl: Coll,
-    @annotation.nowarn("msg=unused") _userRepo: UserRepo,
-    cacheApi: lila.memo.CacheApi
+    userRepo: UserRepo,
+    cacheApi: lila.memo.CacheApi,
+    mongoCache: lila.memo.MongoCache.Api
 )(implicit ec: scala.concurrent.ExecutionContext) {
   import Game.BSONFields => F
+  import LibraryStats.*
 
   def gameClockRates: Fu[(Int, Int)] = gameClockRatesCache.get {}
+
+  def mostActive(variantKey: String): Fu[List[ActivePlayer]] =
+    mostActiveCache.get {}.dmap(~_.get(variantKey))
   // def botOrHumanGames: Fu[(Int, Int)] = botOrHumanGameCache.get {}
 
   def finishedGameClockStats: Fu[(Int, Int, Int)] =
@@ -59,6 +68,66 @@ final class LibraryStats(
         finishedGameClockPercentages
       }
   }
+
+  // every finished game of the past 12 months, rated or not; the ca index bounds the scan
+  private def computeMostActive(nb: Int): Fu[Map[String, List[ActivePlayer]]] =
+    gameColl
+      .aggregateList(
+        maxDocs = Int.MaxValue,
+        readPreference = ReadPreference.secondaryPreferred,
+        allowDiskUse = true
+      ) { framework =>
+        import framework.*
+        Match(
+          $doc(F.createdAt.$gte(DateTime.now.minusYears(1))) ++ Query.finished ++ Query.notBotVsBotStream
+        ) -> List(
+          Project(
+            $doc(
+              F.id         -> false,
+              F.playerUids -> true,
+              "l"          -> $doc("$ifNull" -> $arr(s"$$${F.lib}", 0)),
+              "v"          -> $doc("$ifNull" -> $arr(s"$$${F.variant}", 1))
+            )
+          ),
+          UnwindField(F.playerUids),
+          Match($doc(F.playerUids.$ne(""))),
+          Group($doc("l" -> "$l", "v" -> "$v", "u" -> s"$$${F.playerUids}"))("nb" -> SumAll),
+          Sort(Descending("nb")),
+          Group($doc("l" -> "$_id.l", "v" -> "$_id.v"))(
+            "top" -> Push($doc("userId" -> "$_id.u", "nb" -> "$nb"))
+          ),
+          Project($doc("top" -> $doc("$slice" -> $arr("$top", nb * 2))))
+        )
+      }
+      .flatMap { docs =>
+        val byVariant = for {
+          doc     <- docs
+          id      <- doc.child("_id")
+          lib     <- id.int("l")
+          vid     <- id.int("v")
+          variant <- Variant(GameLogic(lib), vid)
+          top     <- doc.getAsOpt[List[ActivePlayer]]("top")
+        } yield variant.key -> top
+        userRepo.filterNotLameNoBot(byVariant.flatMap(_._2.map(_.userId)).distinct) map { ok =>
+          byVariant.map { case (key, top) => key -> top.filter(p => ok(p.userId)).take(nb) }.toMap
+        }
+      }
+
+  private val mostActiveCache = mongoCache.unit[Map[String, List[ActivePlayer]]](
+    "game:library:mostActive",
+    23 hours
+  ) { loader =>
+    _.refreshAfterWrite(1 day)
+      .buildAsyncFuture(loader(_ => computeMostActive(10)))
+  }
+}
+
+object LibraryStats {
+
+  case class ActivePlayer(userId: User.ID, nb: Int)
+
+  implicit private[game] val ActivePlayerBSONHandler: BSONDocumentHandler[ActivePlayer] =
+    Macros.handler[ActivePlayer]
 }
 
   // def finishedBotOrHumanGameStats: Fu[(Int, Int)] =

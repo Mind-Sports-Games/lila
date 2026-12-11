@@ -13,11 +13,23 @@ object shields {
 
   private val section = st.section(cls := "tournament-shields__item")
 
+  private def gameSection(fav: List[(String, Boolean)]) =
+    st.section(
+      cls := List("tournament-shields__item fav-item" -> true, "favourite" -> fav.contains("fav" -> true))
+    )
+
+  // a slash is no line break opportunity, so American/English would leave its box
+  private def wrappable(name: String): Frag = {
+    val parts = name.split('/').toList
+    frag(parts.headOption.getOrElse(""), parts.drop(1).map(p => frag("/", raw("<wbr>"), p)))
+  }
+
   def apply(history: TournamentShield.History)(implicit ctx: Context) = {
     val favs = favVariants
     views.html.base.layout(
       title = trans.shieldsTitle.txt(),
       moreCss = frag(cssTag("tournament.leaderboard"), cssTag("slist")),
+      moreJs = frag(ctx.isAuth.option(jsModule("favHighlight"))),
       wrapClass = "full-screen-force",
       openGraph = lila.app.ui
         .OpenGraph(
@@ -30,7 +42,7 @@ object shields {
       main(cls := "page-menu tournament-shields-page")(
         views.html.user.bits.communityMenu("shield"),
         div(cls := "page-menu__content box box-pad")(
-          h1(trans.shieldsHeading()),
+          div(cls := "fav-highlight-head")(h1(trans.shieldsHeading()), bits.favHighlight),
           p(cls := "tournament-shields__intro")(trans.shieldsIntro()),
           h2(trans.shieldsHeadhunter()),
           p(cls := "tournament-shields__hint")(trans.shieldsHeadhunterHint()),
@@ -52,11 +64,12 @@ object shields {
           p(cls := "tournament-shields__hint")(trans.shieldsMedleyHint()),
           div(cls := "medley-shields")(
             TournamentShield.MedleyShield.all.map { medley =>
-              section(
+              val fav = favMark(medley.eligibleVariants, favs)
+              gameSection(fav)(
                 h2(
                   a(
                     href := routes.Tournament.medleyShield(medley.key),
-                    cls  := favMark(medley.eligibleVariants, favs)
+                    cls  := fav
                   )(
                     span(cls := "medley-shield-trophy")(
                       img(cls := "medley-trophy", src := staticAssetUrl(s"images/trophy/${medley.key}.png"))
@@ -71,14 +84,15 @@ object shields {
           p(cls := "tournament-shields__hint")(trans.shieldsVariantHint()),
           div(cls := "tournament-shields")(
             history.sorted.map { case (categ, awards) =>
-              section(
+              val fav = favMark(List(categ.variant), favs)
+              gameSection(fav)(
                 h2(
                   a(
                     href := routes.Tournament.categShields(categ.key),
-                    cls  := favMark(List(categ.variant), favs)
+                    cls  := fav
                   )(
                     span(cls := "shield-trophy")(categ.iconChar.toString),
-                    categ.name
+                    span(wrappable(categ.name))
                   )
                 ),
                 ol(awards.map { aw =>

@@ -883,4 +883,14 @@
   <string name="variantBoardEditorDescription">무료 온라인 %s 보드 에디터: 직접 또는 FEN으로 포지션을 만들고 분석하거나 공유하세요.</string>
   <string name="signInDescription">PlayStrategy에 로그인하여 체스, 체커, 바둑, 백개먼, 오델로 등 40가지가 넘는 보드게임을 무료로 온라인에서 즐기세요. 레이팅, 토너먼트, 분석 제공.</string>
   <string name="signUpDescription">무료 PlayStrategy 계정을 만들고 체스, 체커, 바둑, 백개먼, 오델로 등 40가지가 넘는 보드게임을 온라인에서 즐기세요: 레이팅 대국, 토너먼트, 퍼즐, 분석, 광고 없음.</string>
+  <string name="officialTeam">공식 팀</string>
+  <string name="joinTheOfficialTeam">공식 팀 가입</string>
+  <string name="addToFavourites">즐겨찾기에 추가</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="other">%s명의 플레이어가 이 게임을 즐겨찾기했습니다</item>
+  </plurals>
+  <string name="inYourFavourites">즐겨찾기에 있음</string>
+  <string name="latestToFavouriteIt">최근 즐겨찾기한 플레이어: %s</string>
+  <string name="mostActiveInThePastYear">최다 활동 (최근 1년)</string>
+  <string name="recentTournamentWinners">최근 토너먼트 승리자</string>
 </resources>
