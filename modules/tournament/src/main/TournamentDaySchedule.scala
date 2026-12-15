@@ -95,6 +95,7 @@ object TournamentDaySchedule {
             Variant.wrap(strategygames.samurai.variant.Oware)                  -> Blitz32,
             Variant.wrap(strategygames.togyzkumalak.variant.Togyzkumalak)      -> Blitz52,
             Variant.wrap(strategygames.togyzkumalak.variant.Bestemshe)         -> Blitz32,
+            Variant.wrap(strategygames.togyzkumalak.variant.Mangala)           -> Blitz32,
             Variant.wrap(strategygames.go.variant.Go9x9)                       -> Byoyomi210x5,
             Variant.wrap(strategygames.go.variant.Go13x13)                     -> Byoyomi310x5,
             Variant.wrap(strategygames.go.variant.Go19x19)                     -> Byoyomi510x5,

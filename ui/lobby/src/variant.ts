@@ -31,6 +31,7 @@ type variantConfirmsType = {
   oware: string;
   togyzkumalak: string;
   bestemshe: string;
+  mangala: string;
   go9x9: string;
   go13x13: string;
   go19x19: string;
@@ -94,6 +95,7 @@ const variantConfirms: variantConfirmsType = {
   oware: 'This is an Oware game!\n\nThe aim of the game is to capture the most stones.',
   togyzkumalak: 'This is a Togyzqumalaq game!\n\nThe aim of the game is to capture the most stones.',
   bestemshe: 'This is a Bestemshe game!\n\nThe aim of the game is to capture the most stones.',
+  mangala: 'This is a Mangala game!\n\nThe aim of the game is to capture the most stones.',
   go9x9: 'This is a 9 by 9 Go game!\n\n The aim of the game is to surround the largest area(s) with your stones',
   go13x13: 'This is a 13 by 13 Go game!\n\n The aim of the game is to surround the largest area(s) with your stones',
   go19x19: 'This is a 19 by 19 Go game!\n\n The aim of the game is to surround the largest area(s) with your stones',

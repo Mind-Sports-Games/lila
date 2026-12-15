@@ -320,5 +320,25 @@ object GameFamilyFeatures {
         analysisBoard = true,
         fishnet = false
       )
+    case GameFamily.Mangala() =>
+      GameFamilyFeatures(
+        name = "Mangala",
+        displayPiece = "display",
+        pieceSetThemes = List(
+          "green_mangala",
+          "blue_mangala",
+          "red_mangala",
+          "grey_mangala",
+          "green_seed_mangala",
+          "green_numbers_mangala"
+        ),
+        pieceSetDefault = "green_seed_mangala",
+        boardThemes = List("light-wood", "dark-wood"),
+        boardThemeDefault = "dark-wood",
+        playerNames = Map(P1 -> "Beyaz", P2 -> "Siyah"),
+        playerColors = Map(P1 -> "white", P2 -> "black"),
+        analysisBoard = true,
+        fishnet = false
+      )
   }
 }

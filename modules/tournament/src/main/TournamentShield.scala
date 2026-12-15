@@ -388,22 +388,19 @@ object TournamentShield {
           s"Welcome to the ${VariantKeys.gameFamilyName(GameFamily.Flipello())} Medley Arena!"
         )
 
+    // Togy is kept at the start and end, with the variants in between in a random order
     private def mancalaVariantOrder(variants: List[Variant]) =
       TournamentMedleyUtil.medleyVariantsAndIntervals(
-        Random.shuffle(mancalaVariantPermuations).head.map(i => variants(i)),
+        variants.take(1) ::: Random.shuffle(variants.drop(1).dropRight(1)) ::: variants.takeRight(1),
         None,
         arenaMinutes,
         mancalaRounds
       )
-    // all the order perms which allows for randomisation of Oware/Bestemshe order but keeps Togy at start and end
-    private val mancalaVariantPermuations = List(
-      List(0, 1, 2, 3),
-      List(0, 2, 1, 3)
-    )
     private val mancalaVariants = List(
       Variant.wrap(strategygames.togyzkumalak.variant.Togyzkumalak),
       Variant.wrap(strategygames.samurai.variant.Oware),
       Variant.wrap(strategygames.togyzkumalak.variant.Bestemshe),
+      Variant.wrap(strategygames.togyzkumalak.variant.Mangala),
       Variant.wrap(strategygames.togyzkumalak.variant.Togyzkumalak)
     )
 
@@ -999,6 +996,13 @@ object TournamentShield {
           10,
           1
         )
+    case object Mangala
+        extends Category(
+          Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Mangala),
+          Blitz32,
+          5,
+          1
+        )
     case object Go9x9
         extends Category(
           Variant.Go(strategygames.go.variant.Go9x9),
@@ -1138,6 +1142,7 @@ object TournamentShield {
       Oware,
       Togyzkumalak,
       Bestemshe,
+      Mangala,
       Go9x9,
       Go13x13,
       Go19x19,

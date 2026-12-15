@@ -12,6 +12,7 @@ import { configure as configureCrazy } from './variants/crazy';
 import { configure as configureEntropy } from './variants/entropy';
 import { configure as configureFiveInARow } from './variants/fiveInARow';
 import { configure as configureYonkoma } from './variants/yonkoma';
+import { configure as configureMangala } from './variants/mangala';
 
 type Configure = (ctrl: AnalyseCtrl) => void;
 
@@ -26,6 +27,7 @@ const byFamily: Partial<Record<GameFamilyKey, Configure>> = {
   entropy: configureEntropy,
   fiveinarow: configureFiveInARow,
   yonkoma: configureYonkoma,
+  mangala: configureMangala,
 };
 
 const byKey: Partial<Record<VariantKey, Configure>> = {

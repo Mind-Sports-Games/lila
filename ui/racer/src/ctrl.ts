@@ -9,6 +9,7 @@ import { Combo } from 'puz/combo';
 import { Countdown } from './countdown';
 import { getNow, puzzlePov, sound } from 'puz/util';
 import { makeCgOpts } from 'puz/run';
+import { isMove, Move } from 'stratops/types';
 import { parseUci } from 'stratops/util';
 import { Promotion, Run } from 'puz/interfaces';
 import { prop, Prop } from 'common';
@@ -16,7 +17,10 @@ import { RacerOpts, RacerData, RacerVm, RacerPrefs, Race, UpdatableData, RaceSta
 import { Role } from 'chessground/types';
 import { storedProp } from 'common/storage';
 
-const parseUciChess = parseUci('chess');
+const parseUciChess = (uci: string): Move | undefined => {
+  const action = parseUci('chess')(uci);
+  return action && isMove(action) ? action : undefined;
+};
 
 export default class StormCtrl {
   private data: RacerData;

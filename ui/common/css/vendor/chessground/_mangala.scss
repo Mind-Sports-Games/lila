@@ -1,0 +1,111 @@
+// Mangala: six pits a side between two stores. The board is eight units wide: cg-container carries
+// the whole board image, and cg-board, where chessground places the pits, is the middle six units,
+// so every key, square and piece keeps chessground's own 6x2 geometry.
+
+$mangala-board-files: (
+  'light-wood': 'mangala_light_wood_board.webp',
+  'dark-wood': 'mangala_dark_wood_board.webp',
+);
+
+// a store's width, and the pits' offset from the board's edge, as a share of the board
+$mangala-store-width: calc(100% / 8);
+$mangala-pits-width: calc(100% * 6 / 8);
+
+@each $color, $file in $mangala-board-files {
+  .mangala-#{$color} .variant-mangala.is2d cg-container,
+  .mangala-#{$color} .is2d .variant-mangala cg-container {
+    background-image: url(../images/board/mangala/#{$file});
+    background-size: cover;
+  }
+}
+
+.variant-mangala {
+  cg-helper {
+    width: calc(100% / 8);
+    padding-bottom: calc(100% / 8);
+  }
+
+  cg-container {
+    width: calc(100% * 8);
+    height: calc(100% * 2);
+  }
+
+  cg-board,
+  cg-coords-container,
+  cg-container .cg-shapes,
+  cg-container .cg-custom-svgs {
+    position: absolute;
+    top: 0;
+    left: $mangala-store-width;
+    width: $mangala-pits-width;
+    height: 100%;
+  }
+
+  // the coordinates lie over the pits, so they must let clicks through to cg-board
+  cg-coords-container {
+    pointer-events: none;
+  }
+
+  cg-board {
+    box-shadow: none;
+    background: none;
+  }
+
+  square,
+  piece {
+    width: calc(100% / 6);
+    height: calc(100% / 2);
+  }
+
+  // each store's stones are chessground's store piece for that player, drawn in cg-board and moved
+  // out past its ends: a player's store is on their right, so the ally's is on the right. A store is
+  // 12.5cqw wide and 25cqw tall (cqw is a hundredth of the whole board's width, as cg-container
+  // spans it): its stones image and its count, drawn like the count on a pit's image, split the
+  // height left over into three equal gaps
+  piece.store {
+    $stones: 12.5cqw;
+    $count: 6.5cqw;
+    $gap: calc((25cqw - #{$stones} - #{$count}) / 3);
+
+    width: calc(100% / 6);
+    height: 100%;
+    background-size: 100%;
+    background-repeat: no-repeat;
+
+    &::after {
+      content: attr(data-count);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: $count;
+      height: $count;
+      border-radius: 50%;
+      background: #000;
+      color: #fff;
+      font-size: 3.6cqw;
+      font-weight: bold;
+      line-height: $count;
+      text-align: center;
+    }
+
+    // the ally's store is on the right, with its stones above the count
+    &.ally {
+      left: 100%;
+      background-position: center $gap;
+
+      &::after {
+        top: calc(#{$gap} + #{$stones});
+      }
+    }
+
+    // the enemy's store is on the left, with its count above the stones
+    &.enemy {
+      left: calc(-100% / 6);
+      background-position: center calc(#{$gap} * 2 + #{$count});
+
+      &::after {
+        top: calc(#{$gap} * 2);
+      }
+    }
+  }
+}

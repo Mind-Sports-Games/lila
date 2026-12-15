@@ -41,6 +41,7 @@ export const possiblePromotion = (
     case 'oware':
     case 'togyzkumalak':
     case 'bestemshe':
+    case 'mangala':
     case 'minixiangqi':
     case 'xiangqi':
     case 'flipello':

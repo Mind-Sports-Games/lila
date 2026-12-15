@@ -55,6 +55,7 @@ const noPracticeWithComputerVariants: VariantKey[] = [
   'oware',
   'togyzkumalak',
   'bestemshe',
+  'mangala',
   'go9x9',
   'go13x13',
   'go19x19',

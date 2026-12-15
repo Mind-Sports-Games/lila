@@ -13,6 +13,7 @@ class ClockStepTest extends munit.FunSuite {
   private val chess    = Variant.Chess(strategygames.chess.variant.Standard)
   private val draughts = Variant.Draughts(strategygames.draughts.variant.Standard)
   private val entropy  = Variant.Entropy(strategygames.entropy.variant.Entropy)
+  private val mangala  = Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Mangala)
 
   private def started(variant: Variant, clock: ClockBase) = {
     val ts = timestamper
@@ -65,6 +66,13 @@ class ClockStepTest extends munit.FunSuite {
     }
     assert(startsWhenTheTurnStays(draughts, "3228"))
     assert(!startsWhenTheTurnStays(chess, "e2e4"))
+  }
+
+  test("a mangala Lift keeps the clock with the player, and the Move after it hands it over") {
+    val (g, ts)   = started(mangala, Clock(Clock.Config(5 * 60 * 1000, 0)))
+    val afterLift = playOne(g, ts, "^d1", MoveMetrics())
+    assertEquals(afterLift.clock.map(_.player), Some(P1))
+    assertEquals(playOne(afterLift, ts, "c1f1", MoveMetrics()).clock.map(_.player), Some(P2))
   }
 
   test("entropy restarts both clocks for the new round's Chaos when the roles swap") {

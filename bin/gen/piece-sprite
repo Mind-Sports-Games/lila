@@ -127,6 +127,17 @@ oware_themes = [
 togyzkumalak_themes = [
   ['black_gloss', 'svg'],
 ]
+# the third field is the fewest stones whose image draws its count: a store with that many or more is
+# drawn with the theme's store.svg, as its count is written beside it. A theme without one draws
+# only the count, so its store is that image alone, in the middle, with no count beside it
+mangala_themes = [
+  ['red_mangala', 'svg', 7],
+  ['green_mangala', 'svg', 7],
+  ['blue_mangala', 'svg', 7],
+  ['grey_mangala', 'svg', 7],
+  ['green_numbers_mangala', 'svg'],
+  ['green_seed_mangala', 'svg', 7],
+]
 go_themes = [
   ['classic_stone', 'svg'],
   ['cross', 'svg']
@@ -741,6 +752,58 @@ oware_themes.map { |theme|
         "background-image:url('/assets/piece/" + 'oware/' + name + "/" + count + "." + ext + "')}"
   }.flatten
   File.open(dest_dir + 'oware-' + name + '.external.css', 'w') { |f| f.puts merge_rules(classes_oware).join("\n") }
+}
+
+# a mini game carries is2d itself and may sit outside any is2d ancestor (a hover card is in <body>)
+def mangala_store_boards
+  ['.is2d .variant-mangala', '.is2d.variant-mangala']
+end
+
+def mangala_store_selector(first_counted)
+  (first_counted..48).flat_map { |count|
+    mangala_store_boards.map { |board| board + ' piece.store.s' + count.to_s + '-piece' }
+  }.join(',')
+end
+
+def mangala_store_rules(first_counted, store_url)
+  return [mangala_store_selector(first_counted) + " {background-image:url('" + store_url.call + "')}"] if first_counted
+  [
+    mangala_store_boards.flat_map { |board| [board + ' piece.store.ally', board + ' piece.store.enemy'] }.join(', ') +
+      ' {background-position:center}',
+    mangala_store_boards.map { |board| board + ' piece.store::after' }.join(', ') + ' {display:none}',
+  ]
+end
+
+# inline SVG mangala (stones as oware's, pits and stores share the role names)
+mangala_themes.map { |theme|
+  name = theme[0]
+  ext = theme[1]
+  classes_mangala = oware_roles.map { |role|
+    count = role.split('-')[0][1..-1]
+      file = source_dir + 'mangala/' + name + '/' + count + '.' + ext
+      File.open(file, 'r') do|image_file|
+        image = image_file.read
+        base64 = Base64.strict_encode64(image)
+        '.mangala.is2d .' + role + ', ' + '.is2d .variant-mangala' + ' .' + role + ' {' +
+          "background-image:url('data:image/" + types[ext] + base64 + "')}"
+      end
+  }.flatten
+  classes_mangala += mangala_store_rules(theme[2], lambda {
+    'data:image/' + types[ext] + Base64.strict_encode64(File.read(source_dir + 'mangala/' + name + '/store.' + ext))
+  })
+  File.open(dest_dir + 'mangala-' + name + '.css', 'w') { |f| f.puts merge_rules(classes_mangala).join("\n") }
+}
+# external SVG mangala
+mangala_themes.map { |theme|
+  name = theme[0]
+  ext = theme[1]
+  classes_mangala = oware_roles.map { |role|
+    count = role.split('-')[0][1..-1]
+      '.mangala.is2d .' + role + ', ' + '.is2d .variant-mangala' + ' .' + role + ' {' +
+        "background-image:url('/assets/piece/" + 'mangala/' + name + "/" + count + "." + ext + "')}"
+  }.flatten
+  classes_mangala += mangala_store_rules(theme[2], lambda { '/assets/piece/mangala/' + name + '/store.' + ext })
+  File.open(dest_dir + 'mangala-' + name + '.external.css', 'w') { |f| f.puts merge_rules(classes_mangala).join("\n") }
 }
 
 # inline SVG togyzkumalak

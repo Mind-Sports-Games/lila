@@ -34,7 +34,9 @@ final class Main(
           .fold(
             _ => BadRequest,
             { case (enable, redirect) =>
-              Redirect(redirect).withCookies(
+              Redirect(
+                if (env.api.referrerRedirect.sameSite(redirect)) redirect else routes.Lobby.home.url
+              ).withCookies(
                 env.lilaCookie.cookie(
                   env.api.config.accessibility.blindCookieName,
                   if (enable == "0") "" else env.api.config.accessibility.hash,

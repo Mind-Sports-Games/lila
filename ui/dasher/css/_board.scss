@@ -25,6 +25,10 @@
       height: 125px;
     }
 
+    &.mangala {
+      height: 125px;
+    }
+
     &.togyzkumalak {
       height: 125px;
     }
@@ -100,6 +104,12 @@
     display: block;
     width: 100px;
     height: 33.33px;
+  }
+
+  .list a.mangala span {
+    display: block;
+    width: 100px;
+    height: 25px;
   }
 
   .list a.togyzkumalak span {
@@ -247,6 +257,16 @@
 
     .oware-dark-wood {
       background-image: url(../images/board/oware/oware_dark_wood_board.webp);
+      background-size: 100px;
+    }
+
+    .mangala-light-wood {
+      background-image: url(../images/board/mangala/mangala_light_wood_board.webp);
+      background-size: 100px;
+    }
+
+    .mangala-dark-wood {
+      background-image: url(../images/board/mangala/mangala_dark_wood_board.webp);
       background-size: 100px;
     }
 

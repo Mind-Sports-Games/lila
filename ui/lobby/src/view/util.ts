@@ -90,4 +90,5 @@ export const perfIcons: any = {
   Yonkoma: '\ue947',
   'Yonkoma 10x10': '\ue947',
   'Yonkoma 12x12': '\ue948',
+  Mangala: '\ue93d',
 };
