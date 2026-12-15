@@ -864,4 +864,14 @@
   <string name="variantBoardEditorDescription">Trình soạn bàn cờ %s trực tuyến miễn phí: dựng thế cờ bằng tay hoặc từ FEN, rồi phân tích hoặc chia sẻ.</string>
   <string name="signInDescription">Đăng nhập PlayStrategy để chơi cờ vua, cờ đam, cờ vây, backgammon, Othello và hơn 40 board game khác trực tuyến miễn phí, có xếp hạng, giải đấu và phân tích.</string>
   <string name="signUpDescription">Tạo tài khoản PlayStrategy miễn phí để chơi cờ vua, cờ đam, cờ vây, backgammon, Othello và hơn 40 board game khác. Ván có xếp hạng, giải đấu, câu đố và phân tích, không quảng cáo.</string>
+  <string name="officialTeam">Đội chính thức</string>
+  <string name="joinTheOfficialTeam">Tham gia đội chính thức</string>
+  <string name="addToFavourites">Thêm vào mục yêu thích</string>
+  <plurals name="nbPlayersFavouriteThisGame">
+    <item quantity="other">%s người chơi yêu thích trò chơi này</item>
+  </plurals>
+  <string name="inYourFavourites">Trong mục yêu thích của bạn</string>
+  <string name="latestToFavouriteIt">Người mới nhất thêm vào yêu thích: %s</string>
+  <string name="mostActiveInThePastYear">Tích cực nhất (năm qua)</string>
+  <string name="recentTournamentWinners">Các nhà vô địch giải gần đây</string>
 </resources>

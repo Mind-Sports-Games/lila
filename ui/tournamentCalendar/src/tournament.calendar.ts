@@ -3,7 +3,7 @@ import view from './view';
 import { init, VNode, classModule, attributesModule } from 'snabbdom';
 
 import { Ctrl } from './interfaces';
-import { favourites, isFavTournament } from 'common/favourites';
+import { bindFavHighlight, favourites, isFavTournament } from 'common/favourites';
 
 const patch = init([classModule, attributesModule]);
 
@@ -39,21 +39,8 @@ export function PlayStrategyTournamentCalendar(element: HTMLElement, env: any) {
   redraw();
 
   const page = document.querySelector<HTMLElement>('.tour-calendar'),
-    toggle = page?.querySelector<HTMLElement>('.tour-freq-key__fav');
-  if (page && toggle) {
-    const favOnly = playstrategy.storage.makeBoolean('favourites.highlight');
-    const show = () => {
-      const on = favOnly.get();
-      page.classList.toggle('fav-only', on);
-      toggle.setAttribute('aria-pressed', String(on));
-      toggle.querySelector('.fav-star')?.classList.toggle('on', on);
-    };
-    show();
-    toggle.addEventListener('click', () => {
-      favOnly.toggle();
-      show();
-    });
-  }
+    toggle = page?.querySelector<HTMLElement>('.fav-highlight');
+  if (page && toggle) bindFavHighlight(page, toggle);
 }
 
 (window as any).PlayStrategyTournamentCalendar = PlayStrategyTournamentCalendar; // esbuild
