@@ -16,10 +16,12 @@ final class ReferrerRedirect(baseUrl: BaseUrl) {
   // allow relative and absolute redirects only to the same domain or
   // subdomains, excluding /mobile (which is shown after logout)
   def valid(referrer: String): Boolean =
-    validCharsRegex.matches(referrer) &&
-      !sillyLoginReferrers(referrer) && Try {
-        val url = Url.parse(referrer)
-        url.schemeOption.fold(true)(scheme => scheme == "http" || scheme == "https") &&
-        url.hostOption.fold(true)(host => s".${host.value}".endsWith(s".$lilaHost"))
-      }.getOrElse(false)
+    !sillyLoginReferrers(referrer) && sameSite(referrer)
+
+  def sameSite(referrer: String): Boolean =
+    validCharsRegex.matches(referrer) && Try {
+      val url = Url.parse(referrer)
+      url.schemeOption.fold(true)(scheme => scheme == "http" || scheme == "https") &&
+      url.hostOption.fold(true)(host => s".${host.value}".endsWith(s".$lilaHost"))
+    }.getOrElse(false)
 }
