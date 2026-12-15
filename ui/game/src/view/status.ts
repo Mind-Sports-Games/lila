@@ -155,6 +155,7 @@ function describe(ctrl: Ctrl): Description {
           }
         case 'togyzkumalak':
         case 'bestemshe':
+        case 'mangala':
           return noarg('gameFinished');
         case 'go9x9':
         case 'go13x13':

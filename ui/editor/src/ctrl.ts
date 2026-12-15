@@ -1,6 +1,6 @@
 import { EditorState, Selected, Redraw, CastlingToggle, CastlingToggles, CASTLING_TOGGLES } from './interfaces';
 import { Api as CgApi } from 'chessground/api';
-import { NormalMove, Rules, Square } from 'stratops/types';
+import { isMove, Move, Rules, Square } from 'stratops/types';
 import { SquareSet } from 'stratops/squareSet';
 import { Setup, Material, RemainingChecks } from 'stratops/setup';
 import { Board, Castles, makeSquare } from 'stratops';
@@ -35,7 +35,7 @@ export default class EditorCtrl {
   remainingChecks: fp.Option<RemainingChecks>;
   halfmoves: number;
   fullmoves: number;
-  lastAction: NormalMove | undefined; // TODO: create the Action type (Move, Drop, EndTurn etc) in stratops and update this to be an Action.
+  lastAction: Move | undefined; // TODO: update this to be an Action.
 
   rules: Rules;
   standardInitialPosition: boolean;
@@ -133,10 +133,7 @@ export default class EditorCtrl {
       remainingChecks: this.remainingChecks,
       halfmoves: this.variantKey === 'amazons' ? (this.turn === 'p1' ? 0 : 1) : (this.halfmoves ?? 0),
       fullmoves: this.fullmoves ?? 1,
-      lastMove:
-        this.lastAction && 'from' in this.lastAction && 'to' in this.lastAction
-          ? { from: this.lastAction.from, to: this.lastAction.to }
-          : undefined,
+      lastMove: this.lastAction ? { from: this.lastAction.from, to: this.lastAction.to } : undefined,
       ...(variant as any).computeCaptureSetup?.(board),
     };
   }
@@ -325,8 +322,8 @@ export default class EditorCtrl {
         }
 
         if (variant.family === 'amazons' || this.variantKey === 'monster') {
-          const lastAction = setup.lastMove as NormalMove | undefined;
-          if (lastAction)
+          const lastAction = setup.lastMove;
+          if (lastAction && isMove(lastAction))
             this.setLastAction(lastAction.to); // Note: will need to be updated when Action type is created
           else this.setLastAction(undefined);
         }

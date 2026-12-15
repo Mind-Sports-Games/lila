@@ -115,7 +115,7 @@ export const boardDimensions = ($el: Cash): { width: number; height: number } =>
             ? { width: 10, height: 10 }
             : $el.hasClass('variant-amazons')
               ? { width: 10, height: 10 }
-              : $el.hasClass('variant-oware')
+              : $el.hasClass('variant-oware') || $el.hasClass('variant-mangala')
                 ? { width: 6, height: 2 }
                 : $el.hasClass('variant-togyzkumalak')
                   ? { width: 9, height: 2 }

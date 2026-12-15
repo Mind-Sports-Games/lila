@@ -104,6 +104,7 @@ export const uci2move = (uci: string): cg.Key[] | undefined => {
     return undefined;
   const pos = uci.match(/[a-z][1-9][0-9]?/g) as cg.Key[];
   if (uci[1] === '@' || uci[0] === '@') return [pos[0], pos[0]] as cg.Key[];
+  if (uci[0] === '^') return [pos[0]] as cg.Key[];
   return [pos[0], pos[1]] as cg.Key[];
 };
 
@@ -148,7 +149,7 @@ export function fenPlayerIndex(variant: VariantKey, fen: string) {
     return fen.split(':')[0] === 'W' ? 'p1' : 'p2';
   }
   if (isFiveInARow(variant)) return fiveInARowSeatToMove(fen);
-  const p2String = ['oware', 'togyzkumalak', 'bestemshe'].includes(variant) ? ' N' : ' b';
+  const p2String = ['oware', 'togyzkumalak', 'bestemshe', 'mangala'].includes(variant) ? ' N' : ' b';
   return fen.indexOf(p2String) > 0 ? 'p2' : 'p1';
 }
 
@@ -194,6 +195,7 @@ const noFishnetVariants: VariantKey[] = [
   'oware',
   'togyzkumalak',
   'bestemshe',
+  'mangala',
   'go9x9',
   'go13x13',
   'go19x19',

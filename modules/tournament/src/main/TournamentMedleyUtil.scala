@@ -93,6 +93,7 @@ object TournamentMedleyUtil {
       "oware"                  -> slow,
       "togyzkumalak"           -> slow,
       "bestemshe"              -> quick,
+      "mangala"                -> medium,
       "go9x9"                  -> medium,
       "go13x13"                -> slow,
       "go19x19"                -> slow,

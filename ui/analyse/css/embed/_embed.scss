@@ -1,6 +1,7 @@
 /* embed a game replay */
 
 $mq-col1: 9999px;
+$mq-col2: 9999px;
 
 %border-bottom-active {
   border-bottom: 3px solid $c-secondary;
@@ -8,6 +9,7 @@ $mq-col1: 9999px;
 
 @import '../tools';
 @import '../action-menu';
+@import '../study/player';
 @import 'layout';
 @import 'footer';
 @import 'not-found';

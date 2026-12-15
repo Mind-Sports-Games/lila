@@ -198,6 +198,7 @@ export default class Setup {
         });
       case '6_1': // oware
       case '7_2': // bestemshe
+      case '17_4': // mangala
         return Object.assign({}, defaultClockConfig, {
           bullet: { timemode: '1', initial: '1', increment: '1' },
           blitz: { timemode: '1', initial: '3', increment: '2' },
@@ -521,8 +522,8 @@ export default class Setup {
       } else {
         switch (user) {
           case 'ps-greedy-four-move': {
-            //in (draughts, oware, togy)
-            variantCompatible = ['1', '6', '7'].includes(variantId[0]);
+            //in (draughts, oware, togy, mangala)
+            variantCompatible = ['1', '6', '7', '17'].includes(variantId[0]);
             break;
           }
           default:
@@ -875,6 +876,9 @@ export default class Setup {
         case '16':
           key = variantId[1] === '2' ? 'yonkoma12x12' : 'yonkoma10x10';
           break;
+        case '17':
+          key = 'mangala';
+          break;
       }
       const $selected = $ratings
         .hide()
@@ -886,7 +890,7 @@ export default class Setup {
     const showStartingImages = () => {
       const variantId = ($variantInput.filter(':checked').val() as string).split('_');
       const class_list =
-        'chess draughts loa shogi xiangqi flipello oware togyzkumalak amazons go backgammon breakthroughtroyka abalone dameo entropy fiveinarow yonkoma';
+        'chess draughts loa shogi xiangqi flipello oware togyzkumalak amazons go backgammon breakthroughtroyka abalone dameo entropy fiveinarow yonkoma mangala';
       let key = 'chess';
       switch (variantId[0]) {
         case '0':
@@ -939,6 +943,9 @@ export default class Setup {
           break;
         case '16':
           key = 'yonkoma';
+          break;
+        case '17':
+          key = 'mangala';
           break;
       }
       $playerIndex.removeClass(class_list);
@@ -1500,7 +1507,7 @@ export default class Setup {
 
     $gameGroupInput
       .on('click', function (this: HTMLElement) {
-        const variantId = ($variantInput.filter(':checked').val() as string).split('_'),
+        const checkedVariant = $variantInput.filter(':checked')[0],
           gameGroup = $gameGroupInput.filter(':checked').val() as string;
 
         let numInGroup = 0;
@@ -1524,7 +1531,7 @@ export default class Setup {
 
         //this code is a bit a fragile for re-selecting previously used variant
         //select the default variant for each gameGroup
-        if (variantId[0] !== gameGroup) {
+        if (!checkedVariant || gameGroupOf(checkedVariant) !== gameGroup) {
           const variantValue = function () {
             switch (gameGroup) {
               case '1':

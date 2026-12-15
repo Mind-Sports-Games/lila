@@ -12,11 +12,11 @@ importers:
         specifier: github:lichess-org/ab-stub
         version: https://codeload.github.com/lichess-org/ab-stub/tar.gz/e391b56a82b7c71e7663082a797f6fc21b18776d
       chessground:
-        specifier: github:Mind-Sports-Games/chessground#v7.11.1-pstrat3.43
-        version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6
+        specifier: github:Mind-Sports-Games/chessground#v7.11.1-pstrat3.44
+        version: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/f6d972b29674483711a17f1e07a7ac3191f62213
       stratops:
-        specifier: github:Mind-Sports-Games/stratops#v0.8.1-pstrat5.38
-        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3
+        specifier: github:Mind-Sports-Games/stratops#v0.8.1-pstrat5.39
+        version: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e29050b306146d309a4e2d1959a737dea2fa00d1
       xml2js:
         specifier: ^0.6.2
         version: 0.6.2
@@ -47,7 +47,7 @@ importers:
         version: 7.1.0
       prettier:
         specifier: ^3.9.6
-        version: 3.10.2
+        version: 3.10.3
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -482,7 +482,7 @@ importers:
         version: link:../stratutils
       tablesort:
         specifier: ^5.1
-        version: 5.7.1
+        version: 5.8.0
       zxcvbn:
         specifier: ^4.4.2
         version: 4.4.2
@@ -601,8 +601,8 @@ importers:
 
 packages:
 
-  '@babel/runtime@7.29.17':
-    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
+  '@babel/runtime@7.29.19':
+    resolution: {integrity: sha512-+JezpAGYSxs8/Yd+4fNxF/LkLzqd/YXn6RGpTsU4peX1EhXkUUYJ/A4fgEDh74BRCaznV/1jaN7ovUS+xN/Hbg==}
     engines: {node: '>=6.9.0'}
 
   '@badrap/result@0.2.13':
@@ -682,8 +682,8 @@ packages:
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/web@0.0.269':
     resolution: {integrity: sha512-V0GRvvdAa79Wok8aRrlaSLcGxjixiQbcet3kq+5ixIq9L4jsG+QZd91HEYOXTMF+My745N/KtsM9eyPY1iVINg==}
@@ -775,8 +775,8 @@ packages:
     peerDependencies:
       acorn: ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -874,9 +874,9 @@ packages:
     resolution: {tarball: https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249}
     version: 0.10.2
 
-  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6}
-    version: 7.11.1-pstrat3.43
+  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/f6d972b29674483711a17f1e07a7ac3191f62213:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/f6d972b29674483711a17f1e07a7ac3191f62213}
+    version: 7.11.1-pstrat3.44
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
   chokidar@3.6.0:
@@ -1019,8 +1019,8 @@ packages:
   fast-levenshtein@2.0.6:
     resolution: {integrity: sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==}
 
-  fastq@1.20.3:
-    resolution: {integrity: sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==}
+  fastq@1.20.5:
+    resolution: {integrity: sha512-+dv5giXJKX0KDuv811PTv40wzmuwvan6gane0VJdtiThfHRFUzPIKp+Q9e1kT/oanUDCgj7ppIp8X2E2JWt8KQ==}
 
   file-entry-cache@6.0.1:
     resolution: {integrity: sha512-7Gps/XWymbLk2QLYK4NzpMOrYjMhdIxXuIvy2QBsLE6ljuodKvdkWs/cpyJJ3CVIVpH0Oi1Hvg1ovbMzLdFBBg==}
@@ -1332,8 +1332,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.10.2:
-    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -1432,9 +1432,9 @@ packages:
     resolution: {integrity: sha512-wHMNIOjkm/YNE5EM3RCbr/+DVgPg6AqQAX1eOxO46zYNvCXjKP5Y865tqQj3EXnaMBjkxmQA5jFuDpDK/dbfiA==}
     engines: {node: '>=8.3.0'}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3:
-    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3}
-    version: 0.8.1-pstrat5.38
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e29050b306146d309a4e2d1959a737dea2fa00d1:
+    resolution: {tarball: https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e29050b306146d309a4e2d1959a737dea2fa00d1}
+    version: 0.8.1-pstrat5.39
     engines: {node: ^20.19.4, pnpm: ^10.17.0}
 
   string-argv@0.3.2:
@@ -1465,8 +1465,8 @@ packages:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
 
-  tablesort@5.7.1:
-    resolution: {integrity: sha512-wm+xSponmlN1spiuwGlrvNGoG8fEso+y86OOjS+Pl0Qsje/cOVSfUvELcXILWc8/sgEdY/NGMPo0qhFGyYKnwQ==}
+  tablesort@5.8.0:
+    resolution: {integrity: sha512-YUeiq9uZgL5F4OyZDRbBmL8Np3wOob62LCIMtClcnYlqYFZXtDeQJ+JcQs20iTZuC4OQVnH0N2XLC49zv7XUQw==}
     engines: {node: '>= 22', npm: '>= 10'}
 
   text-table@0.2.0:
@@ -1553,7 +1553,7 @@ packages:
 
 snapshots:
 
-  '@babel/runtime@7.29.17': {}
+  '@babel/runtime@7.29.19': {}
 
   '@badrap/result@0.2.13': {}
 
@@ -1612,7 +1612,7 @@ snapshots:
   '@nodelib/fs.walk@1.2.8':
     dependencies:
       '@nodelib/fs.scandir': 2.1.5
-      fastq: 1.20.3
+      fastq: 1.20.5
 
   '@types/debounce-promise@3.1.9': {}
 
@@ -1626,7 +1626,7 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -1636,7 +1636,7 @@ snapshots:
 
   '@types/yaireo__tagify@4.27.0':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@types/zxcvbn@4.4.5': {}
 
@@ -1731,11 +1731,11 @@ snapshots:
 
   ab@https://codeload.github.com/lichess-org/ab-stub/tar.gz/e391b56a82b7c71e7663082a797f6fc21b18776d: {}
 
-  acorn-jsx@5.3.2(acorn@8.19.0):
+  acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
 
-  acorn@8.19.0: {}
+  acorn@8.19.2: {}
 
   ajv@6.15.0:
     dependencies:
@@ -1818,7 +1818,7 @@ snapshots:
 
   chess.js@https://codeload.github.com/ornicar/chess.js/tar.gz/ad0709c0b07773d9d0da8e4605a9a2a28f00d249: {}
 
-  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/208c7a4e440b3b374a2002e999a0f58d99ee2fc6: {}
+  chessground@https://codeload.github.com/Mind-Sports-Games/chessground/tar.gz/f6d972b29674483711a17f1e07a7ac3191f62213: {}
 
   chokidar@3.6.0:
     dependencies:
@@ -1863,7 +1863,7 @@ snapshots:
 
   date-fns@2.30.0:
     dependencies:
-      '@babel/runtime': 7.29.17
+      '@babel/runtime': 7.29.19
 
   dayjs@1.11.23: {}
 
@@ -1943,8 +1943,8 @@ snapshots:
 
   espree@9.6.1:
     dependencies:
-      acorn: 8.19.0
-      acorn-jsx: 5.3.2(acorn@8.19.0)
+      acorn: 8.19.2
+      acorn-jsx: 5.3.2(acorn@8.19.2)
       eslint-visitor-keys: 3.4.3
 
   esquery@1.7.0:
@@ -1991,7 +1991,7 @@ snapshots:
 
   fast-levenshtein@2.0.6: {}
 
-  fastq@1.20.3:
+  fastq@1.20.5:
     dependencies:
       reusify: 1.1.0
 
@@ -2283,7 +2283,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.10.2: {}
+  prettier@3.10.3: {}
 
   prop-types@15.8.1:
     dependencies:
@@ -2359,7 +2359,7 @@ snapshots:
 
   snabbdom@3.5.1: {}
 
-  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/0221068a891bfc6c30aa76a29a59086976069cf3:
+  stratops@https://codeload.github.com/Mind-Sports-Games/stratops/tar.gz/e29050b306146d309a4e2d1959a737dea2fa00d1:
     dependencies:
       '@badrap/result': 0.2.13
 
@@ -2387,7 +2387,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  tablesort@5.7.1: {}
+  tablesort@5.8.0: {}
 
   text-table@0.2.0: {}
 

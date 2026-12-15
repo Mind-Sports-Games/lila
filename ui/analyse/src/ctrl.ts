@@ -8,7 +8,7 @@ import { setDropMode as CgSetDropMode, cancelDropMode as CgCancelDropMode } from
 import { Position, PositionError } from 'stratops/chess';
 import { parseFen } from 'stratops/fen';
 import { SquareSet } from 'stratops/squareSet';
-import { PLAYERINDEXES, Outcome, isNormal } from 'stratops/types';
+import { PLAYERINDEXES, Outcome, isLift, isMove } from 'stratops/types';
 import { opposite, parseUci, makeSquare, roleToChar } from 'stratops/util';
 
 import * as stratUtils from 'stratutils';
@@ -1017,9 +1017,10 @@ export default class AnalyseCtrl {
   }
 
   playUci(uci: Uci): void {
-    const move = parseUci(variantKeyToRules(this.data.game.variant.key))(uci)!;
+    const move = parseUci(variantKeyToRules(this.data.game.variant.key))(uci);
+    if (!move || isLift(move)) return;
     const to = makeSquare(variantKeyToRules(this.data.game.variant.key))(move.to);
-    if (isNormal(move)) {
+    if (isMove(move)) {
       const piece = this.chessground.state.pieces.get(
         makeSquare(variantKeyToRules(this.data.game.variant.key))(move.from),
       );

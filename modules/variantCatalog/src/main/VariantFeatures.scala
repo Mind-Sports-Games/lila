@@ -679,6 +679,22 @@ object VariantFeatures {
       ignoreSubmitAction = false,
       detachedPocket = false
     ),
+    Variant.Togyzkumalak(togyzkumalak.variant.Mangala) -> VariantFeatures(
+      perfId = 402,
+      perfIcon = '\ue93d',
+      analysisBoard = true,
+      fishnet = false,
+      exoticChess = false,
+      base = true,
+      fen = false,
+      variableInitialFen = false,
+      p1IsBetter = false,
+      blindMode = true,
+      materialImbalance = false,
+      recalcStartPlayerForStats = false,
+      ignoreSubmitAction = false,
+      detachedPocket = false
+    ),
     Variant.Go(go.variant.Go19x19) -> VariantFeatures(
       perfId = 502,
       perfIcon = '\ue919',

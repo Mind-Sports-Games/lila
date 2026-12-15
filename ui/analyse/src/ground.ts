@@ -129,45 +129,49 @@ export function makeConfig(ctrl: AnalyseCtrl): CgConfig {
                     ? 'https://playstrategy.org/assets/piece/oware/' +
                       d.pref.pieceSet.filter(ps => ps.gameFamily === 'oware')[0].name +
                       '/'
-                    : ctrl.data.game.gameFamily === 'togyzkumalak'
-                      ? 'https://playstrategy.org/assets/piece/togyzkumalak/' +
-                        d.pref.pieceSet.filter(ps => ps.gameFamily === 'togyzkumalak')[0].name +
+                    : ctrl.data.game.gameFamily === 'mangala'
+                      ? 'https://playstrategy.org/assets/piece/mangala/' +
+                        d.pref.pieceSet.filter(ps => ps.gameFamily === 'mangala')[0].name +
                         '/'
-                      : cgVariantKey === 'go9x9' || cgVariantKey === 'go13x13' || cgVariantKey === 'go19x19'
-                        ? 'https://playstrategy.org/assets/piece/go/' +
-                          d.pref.pieceSet.filter(ps => ps.gameFamily === 'go')[0].name +
+                      : ctrl.data.game.gameFamily === 'togyzkumalak'
+                        ? 'https://playstrategy.org/assets/piece/togyzkumalak/' +
+                          d.pref.pieceSet.filter(ps => ps.gameFamily === 'togyzkumalak')[0].name +
                           '/'
-                        : cgVariantKey === 'backgammon' || cgVariantKey === 'hyper' || cgVariantKey === 'nackgammon'
-                          ? 'https://playstrategy.org/assets/piece/backgammon/' +
-                            d.pref.pieceSet.filter(ps => ps.gameFamily === 'backgammon')[0].name +
+                        : cgVariantKey === 'go9x9' || cgVariantKey === 'go13x13' || cgVariantKey === 'go19x19'
+                          ? 'https://playstrategy.org/assets/piece/go/' +
+                            d.pref.pieceSet.filter(ps => ps.gameFamily === 'go')[0].name +
                             '/'
-                          : cgVariantKey === 'entropy'
-                            ? 'https://playstrategy.org/assets/piece/entropy/' +
-                              d.pref.pieceSet.filter(ps => ps.gameFamily === 'entropy')[0].name +
+                          : cgVariantKey === 'backgammon' || cgVariantKey === 'hyper' || cgVariantKey === 'nackgammon'
+                            ? 'https://playstrategy.org/assets/piece/backgammon/' +
+                              d.pref.pieceSet.filter(ps => ps.gameFamily === 'backgammon')[0].name +
                               '/'
-                            : stratUtils.fiveInARow.isFiveInARow(cgVariantKey)
-                              ? 'https://playstrategy.org/assets/piece/fiveinarow/' +
-                                d.pref.pieceSet.filter(ps => ps.gameFamily === 'fiveinarow')[0].name +
+                            : cgVariantKey === 'entropy'
+                              ? 'https://playstrategy.org/assets/piece/entropy/' +
+                                d.pref.pieceSet.filter(ps => ps.gameFamily === 'entropy')[0].name +
                                 '/'
-                              : cgVariantKey === 'abalone' || cgVariantKey === 'grandabalone'
-                                ? 'https://playstrategy.org/assets/piece/abalone/' +
-                                  d.pref.pieceSet.filter(ps => ps.gameFamily === 'abalone')[0].name +
+                              : stratUtils.fiveInARow.isFiveInARow(cgVariantKey)
+                                ? 'https://playstrategy.org/assets/piece/fiveinarow/' +
+                                  d.pref.pieceSet.filter(ps => ps.gameFamily === 'fiveinarow')[0].name +
                                   '/'
-                                : cgVariantKey === 'dameo'
-                                  ? 'https://playstrategy.org/assets/piece/dameo/' +
-                                    d.pref.pieceSet.filter(ps => ps.gameFamily === 'dameo')[0].name +
+                                : cgVariantKey === 'abalone' || cgVariantKey === 'grandabalone'
+                                  ? 'https://playstrategy.org/assets/piece/abalone/' +
+                                    d.pref.pieceSet.filter(ps => ps.gameFamily === 'abalone')[0].name +
                                     '/'
-                                  : stratUtils.yonkoma.isYonkoma(cgVariantKey)
-                                    ? 'https://playstrategy.org/assets/piece/yonkoma/' +
-                                      d.pref.pieceSet.filter(ps => ps.gameFamily === 'yonkoma')[0].name +
+                                  : cgVariantKey === 'dameo'
+                                    ? 'https://playstrategy.org/assets/piece/dameo/' +
+                                      d.pref.pieceSet.filter(ps => ps.gameFamily === 'dameo')[0].name +
                                       '/'
-                                    : cgVariantKey === 'xiangqi' || cgVariantKey === 'minixiangqi'
-                                      ? 'https://playstrategy.org/assets/piece/xiangqi/' +
-                                        d.pref.pieceSet.filter(ps => ps.gameFamily === 'xiangqi')[0].name +
+                                    : stratUtils.yonkoma.isYonkoma(cgVariantKey)
+                                      ? 'https://playstrategy.org/assets/piece/yonkoma/' +
+                                        d.pref.pieceSet.filter(ps => ps.gameFamily === 'yonkoma')[0].name +
                                         '/'
-                                      : 'https://playstrategy.org/assets/piece/chess/' +
-                                        d.pref.pieceSet.filter(ps => ps.gameFamily === 'chess')[0].name +
-                                        '/',
+                                      : cgVariantKey === 'xiangqi' || cgVariantKey === 'minixiangqi'
+                                        ? 'https://playstrategy.org/assets/piece/xiangqi/' +
+                                          d.pref.pieceSet.filter(ps => ps.gameFamily === 'xiangqi')[0].name +
+                                          '/'
+                                        : 'https://playstrategy.org/assets/piece/chess/' +
+                                          d.pref.pieceSet.filter(ps => ps.gameFamily === 'chess')[0].name +
+                                          '/',
       },
     },
     highlight: {
@@ -188,7 +192,7 @@ export function makeConfig(ctrl: AnalyseCtrl): CgConfig {
     draggable: {
       enabled:
         pref.moveEvent !== Prefs.MoveEvent.Click &&
-        !['oware', 'backgammon', 'hyper', 'nackgammon'].includes(d.game.variant.key),
+        !['oware', 'mangala', 'backgammon', 'hyper', 'nackgammon'].includes(d.game.variant.key),
       showGhost: pref.highlight,
     },
     disableContextMenu: true,
@@ -198,7 +202,7 @@ export function makeConfig(ctrl: AnalyseCtrl): CgConfig {
     onlyDropsVariant: isOnlyDropsPly(ctrl.node, variantKey, d.onlyDropsVariant),
     singleClickMoveVariant:
       ctrl.data.game.gameFamily === 'togyzkumalak' ||
-      ['backgammon', 'hyper', 'nackgammon'].includes(variantKey) ||
+      ['mangala', 'backgammon', 'hyper', 'nackgammon'].includes(variantKey) ||
       (variantClassFromKey(d.game.variant.key).getNotationStyle() === NotationStyle.man && d.pref.mancalaMove),
   };
   ctrl.study && ctrl.study.mutateCgConfig(config);

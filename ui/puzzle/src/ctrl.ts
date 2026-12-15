@@ -24,7 +24,7 @@ import { parseSquare, parseUci, makeSquare, makeUci } from 'stratops/util';
 import { variantClassFromKey, variantKeyToRules } from 'stratops/variants/util';
 import { actionStrsToTree, mergeSolution } from './moveTree';
 import { Redraw, Vm, Controller, PuzzleOpts, PuzzleData, PuzzleResult, MoveTest, ThemeKey } from './interfaces';
-import { Role, Move, Outcome, Rules } from 'stratops/types';
+import { Action, Drop, Outcome, Role, Rules } from 'stratops/types';
 import { Material } from 'stratops/setup';
 import { SquareSet } from 'stratops/squareSet';
 import { pocket as stratPocket } from 'stratutils';
@@ -199,7 +199,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
 
   function userDrop(piece: cg.Piece, dest: Key): void {
     withGround(g => cancelDropMode(g.state));
-    const drop: Move = { role: piece.role as Role, to: parseSquare(rules)(dest)! };
+    const drop: Drop = { role: piece.role as Role, to: parseSquare(rules)(dest)! };
     if (position().isLegal(drop)) {
       vm.justPlayed = dest;
       sendMove(drop);
@@ -221,11 +221,11 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     });
   }
 
-  function sendMove(move: Move): void {
+  function sendMove(move: Action): void {
     sendMoveAt(vm.path, position(), move);
   }
 
-  function sendMoveAt(path: Tree.Path, pos: Position, move: Move): void {
+  function sendMoveAt(path: Tree.Path, pos: Position, move: Action): void {
     move = pos.normalizeMove(move);
     const san = makeSanAndPlay(rules)(pos, move);
     const check = pos.isCheck() ? pos.board.kingOf(pos.turn) : undefined;
