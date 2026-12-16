@@ -155,5 +155,6 @@ db.plan_charge.aggregate([
   },
 ]);
 
+//Onboarding + allVariants badge stats are in kpi-onboarding.js (run as a script)
 //Shield stats are in shield-stats.js (change dates before running)
 //WIG data is output on file in server wigdata/wigdata.log
