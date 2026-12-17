@@ -956,6 +956,7 @@ computer analysis, game chat and shareable URL.</string>
   <string name="agreementNice">I agree that I will always be nice to other players.</string>
   <string name="agreementAccount">I agree that I will not create multiple accounts.</string>
   <string name="agreementPolicy">I agree that I will follow all PlayStrategy policies.</string>
+  <string name="agreementAge">I am 16 or over, or I have my parent's or guardian's permission.</string>
   <string name="searchOrStartNewDiscussion">Search or start new discussion</string>
   <string name="edit">Edit</string>
   <string name="rapid">Rapid</string>

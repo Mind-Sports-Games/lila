@@ -73,6 +73,7 @@ object signup {
     "assistance" -> trans.agreementAssistance,
     "nice"       -> trans.agreementNice,
     "account"    -> trans.agreementAccount,
+    "age"        -> trans.agreementAge,
     "policy"     -> trans.agreementPolicy
   )
 }
