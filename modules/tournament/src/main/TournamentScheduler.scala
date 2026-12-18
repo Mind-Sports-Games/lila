@@ -290,169 +290,8 @@ final private class TournamentScheduler(
       )
       .flatten
 
-    // yearly tournaments 2026
+    // the last 2026 yearlies stay until they have run, or wildcards would take their days
     val yearly2026Tournaments = List(
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Standard), Blitz32)(
-        new DateTime(2026, 1, 2, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Antidraughts), Blitz53)(
-        new DateTime(2026, 1, 9, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.MiniShogi), Byoyomi35)(
-        new DateTime(2026, 1, 16, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Atomic), Blitz32)(
-        new DateTime(2026, 1, 23, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Backgammon(strategygames.backgammon.variant.Hyper), Delay110)(
-        new DateTime(2026, 1, 30, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Breakthrough), Blitz53)(
-        new DateTime(2026, 2, 6, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Go(strategygames.go.variant.Go13x13), Byoyomi310x5)(
-        new DateTime(2026, 2, 13, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Flipello), Blitz)(
-        new DateTime(2026, 2, 20, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Crazyhouse), Blitz32)(
-        new DateTime(2026, 2, 27, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Pool), Blitz32)(
-        new DateTime(2026, 3, 6, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.LinesOfAction), Blitz32)(
-        new DateTime(2026, 3, 13, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.FiveCheck), Blitz32)(
-        new DateTime(2026, 3, 20, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Frysk), Blitz21)(
-        new DateTime(2026, 3, 27, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Amazons), Blitz35)(
-        new DateTime(2026, 4, 3, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Horde), Blitz53)(
-        new DateTime(2026, 4, 10, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Portuguese), Blitz32)(
-        new DateTime(2026, 4, 17, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Samurai(strategygames.samurai.variant.Oware), Blitz32)(
-        new DateTime(2026, 4, 24, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Antichess), Blitz32)(
-        new DateTime(2026, 5, 1, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Backgammon(strategygames.backgammon.variant.Nackgammon), Delay210)(
-        new DateTime(2026, 5, 8, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Xiangqi), Blitz53)(
-        new DateTime(2026, 5, 15, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.KingOfTheHill), Blitz32)(
-        new DateTime(2026, 5, 22, 0, 0)
-      ),
-      // skip 29th May 2026 for UKGE tournaments...
-      scheduleYearly24hr(Variant.Go(strategygames.go.variant.Go19x19), Byoyomi510x5)(
-        new DateTime(2026, 6, 5, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Shogi), Byoyomi510)(
-        new DateTime(2026, 6, 12, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.RacingKings), Blitz32)(
-        new DateTime(2026, 6, 19, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Russian), Blitz32)(
-        new DateTime(2026, 6, 26, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Flipello10), Rapid8)(
-        new DateTime(2026, 7, 3, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.NoCastling), Blitz32)(
-        new DateTime(2026, 7, 10, 0, 0)
-      ),
-      scheduleYearly24hr(
-        Variant.FairySF(strategygames.fairysf.variant.MiniBreakthroughTroyka),
-        Blitz21
-      )(
-        new DateTime(2026, 7, 17, 0, 0)
-      ),
-      // no gap for birthday tournament in 2026. Maybe we do it on the actual birthday 21st July.
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Frisian), Blitz53)(
-        new DateTime(2026, 7, 24, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Togyzkumalak), Blitz52)(
-        new DateTime(2026, 7, 31, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Chess960), Blitz32)(
-        new DateTime(2026, 8, 7, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.English), Blitz32)(
-        new DateTime(2026, 8, 14, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.ScrambledEggs), Blitz32)(
-        new DateTime(2026, 8, 21, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.ThreeCheck), Blitz32)(
-        new DateTime(2026, 8, 28, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.MiniXiangqi), Blitz32)(
-        new DateTime(2026, 9, 4, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Monster), Blitz32)(
-        new DateTime(2026, 9, 11, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Abalone(strategygames.abalone.variant.Abalone), Delay62)(
-        new DateTime(2026, 9, 18, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Backgammon(strategygames.backgammon.variant.Backgammon), Delay1510)(
-        new DateTime(2026, 9, 25, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Standard), Blitz53)(
-        new DateTime(2026, 10, 2, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Go(strategygames.go.variant.Go9x9), Byoyomi210x5)(
-        new DateTime(2026, 10, 9, 0, 0)
-      ),
-      scheduleYearly24hr(
-        Variant.FairySF(strategygames.fairysf.variant.BreakthroughTroyka),
-        Blitz32
-      )(
-        new DateTime(2026, 10, 16, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.AntiFlipello), Blitz)(
-        new DateTime(2026, 10, 23, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Bestemshe), Blitz32)(
-        new DateTime(2026, 10, 30, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Brazilian), Blitz32)(
-        new DateTime(2026, 11, 6, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.OctagonFlipello), Rapid8)(
-        new DateTime(2026, 11, 13, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Dameo(strategygames.dameo.variant.Dameo), Blitz53)(
-        new DateTime(2026, 11, 20, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Yonkoma(strategygames.yonkoma.variant.Yonkoma10x10), Blitz21)(
-        new DateTime(2026, 11, 25, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Abalone(strategygames.abalone.variant.GrandAbalone), Delay66)(
-        new DateTime(2026, 11, 27, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Entropy(strategygames.entropy.variant.Entropy), Blitz)(
-        new DateTime(2026, 12, 4, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.Yonkoma(strategygames.yonkoma.variant.Yonkoma12x12), Blitz21)(
-        new DateTime(2026, 12, 9, 0, 0)
-      ),
-      scheduleYearly24hr(Variant.FiveInARow(strategygames.fiveinarow.variant.Gomoku), Blitz32)(
-        new DateTime(2026, 12, 11, 0, 0)
-      ),
       scheduleYearly24hr(Variant.FiveInARow(strategygames.fiveinarow.variant.Pente), Blitz32)(
         new DateTime(2026, 12, 18, 0, 0)
       ),
@@ -464,6 +303,174 @@ final private class TournamentScheduler(
       )
     ).flatten
 
+    // yearly tournaments 2027
+    val yearly2027Tournaments = List(
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Standard), Blitz32)(
+        new DateTime(2027, 1, 1, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Antidraughts), Blitz53)(
+        new DateTime(2027, 1, 8, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.MiniShogi), Byoyomi35)(
+        new DateTime(2027, 1, 15, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Atomic), Blitz32)(
+        new DateTime(2027, 1, 22, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Backgammon(strategygames.backgammon.variant.Hyper), Delay110)(
+        new DateTime(2027, 1, 29, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FiveInARow(strategygames.fiveinarow.variant.Gomoku), Blitz32)(
+        new DateTime(2027, 2, 5, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Breakthrough), Blitz53)(
+        new DateTime(2027, 2, 12, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Go(strategygames.go.variant.Go13x13), Byoyomi310x5)(
+        new DateTime(2027, 2, 17, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Flipello), Blitz)(
+        new DateTime(2027, 2, 19, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Crazyhouse), Blitz32)(
+        new DateTime(2027, 2, 26, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Pool), Blitz32)(
+        new DateTime(2027, 3, 5, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.LinesOfAction), Blitz32)(
+        new DateTime(2027, 3, 12, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.FiveCheck), Blitz32)(
+        new DateTime(2027, 3, 19, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Frysk), Blitz21)(
+        new DateTime(2027, 3, 26, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Amazons), Blitz35)(
+        new DateTime(2027, 4, 2, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Horde), Blitz53)(
+        new DateTime(2027, 4, 7, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Yonkoma(strategygames.yonkoma.variant.Yonkoma10x10), Blitz21)(
+        new DateTime(2027, 4, 9, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Portuguese), Blitz32)(
+        new DateTime(2027, 4, 16, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Samurai(strategygames.samurai.variant.Oware), Blitz32)(
+        new DateTime(2027, 4, 23, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Antichess), Blitz32)(
+        new DateTime(2027, 4, 30, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Backgammon(strategygames.backgammon.variant.Nackgammon), Delay210)(
+        new DateTime(2027, 5, 7, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Xiangqi), Blitz53)(
+        new DateTime(2027, 5, 14, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.KingOfTheHill), Blitz32)(
+        new DateTime(2027, 5, 19, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Go(strategygames.go.variant.Go19x19), Byoyomi510x5)(
+        new DateTime(2027, 5, 21, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Shogi), Byoyomi510)(
+        new DateTime(2027, 5, 28, 0, 0)
+      ),
+      // skip 4th June 2027 for UKGE tournaments
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.RacingKings), Blitz32)(
+        new DateTime(2027, 6, 11, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Russian), Blitz32)(
+        new DateTime(2027, 6, 18, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FiveInARow(strategygames.fiveinarow.variant.Pente), Blitz32)(
+        new DateTime(2027, 6, 25, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.Flipello10), Rapid8)(
+        new DateTime(2027, 7, 2, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.NoCastling), Blitz32)(
+        new DateTime(2027, 7, 9, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.MiniBreakthroughTroyka), Blitz21)(
+        new DateTime(2027, 7, 16, 0, 0)
+      ),
+      // gap on wednesday 21st July 2027 for the birthday tournament
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Frisian), Blitz53)(
+        new DateTime(2027, 7, 23, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Togyzkumalak), Blitz52)(
+        new DateTime(2027, 7, 30, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Chess960), Blitz32)(
+        new DateTime(2027, 8, 6, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.English), Blitz32)(
+        new DateTime(2027, 8, 13, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.ScrambledEggs), Blitz32)(
+        new DateTime(2027, 8, 20, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.ThreeCheck), Blitz32)(
+        new DateTime(2027, 8, 27, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.MiniXiangqi), Blitz32)(
+        new DateTime(2027, 9, 3, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Yonkoma(strategygames.yonkoma.variant.Yonkoma12x12), Blitz21)(
+        new DateTime(2027, 9, 10, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Chess(strategygames.chess.variant.Monster), Blitz32)(
+        new DateTime(2027, 9, 17, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Abalone(strategygames.abalone.variant.Abalone), Delay62)(
+        new DateTime(2027, 9, 24, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Backgammon(strategygames.backgammon.variant.Backgammon), Delay1510)(
+        new DateTime(2027, 10, 1, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Standard), Blitz53)(
+        new DateTime(2027, 10, 8, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Go(strategygames.go.variant.Go9x9), Byoyomi210x5)(
+        new DateTime(2027, 10, 15, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.BreakthroughTroyka), Blitz32)(
+        new DateTime(2027, 10, 22, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.AntiFlipello), Blitz)(
+        new DateTime(2027, 10, 29, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Bestemshe), Blitz32)(
+        new DateTime(2027, 11, 5, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Draughts(strategygames.draughts.variant.Brazilian), Blitz32)(
+        new DateTime(2027, 11, 12, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FairySF(strategygames.fairysf.variant.OctagonFlipello), Rapid8)(
+        new DateTime(2027, 11, 19, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.FiveInARow(strategygames.fiveinarow.variant.Renju), Blitz32)(
+        new DateTime(2027, 11, 26, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Dameo(strategygames.dameo.variant.Dameo), Blitz53)(
+        new DateTime(2027, 12, 3, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Abalone(strategygames.abalone.variant.GrandAbalone), Delay66)(
+        new DateTime(2027, 12, 10, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Entropy(strategygames.entropy.variant.Entropy), Blitz)(
+        new DateTime(2027, 12, 17, 0, 0)
+      ),
+      scheduleYearly24hr(Variant.Togyzkumalak(strategygames.togyzkumalak.variant.Mangala), Blitz32)(
+        new DateTime(2027, 12, 24, 0, 0)
+      )
+    ).flatten
+
     /* Everything that is not a day schedule arena. Kept unfiltered, because the day schedule
      * has to see what is running now as well as what is still to come: a shield that started
      * ten minutes ago still owns the hour after it, and a yearly that started at midnight still
@@ -471,6 +478,7 @@ final private class TournamentScheduler(
      */
     val otherScheduled =
       yearly2026Tournaments :::
+        yearly2027Tournaments :::
         thisWeekMedleyShields :::
         nextWeekMedleyShields :::
         thisMonthMedleyShields :::

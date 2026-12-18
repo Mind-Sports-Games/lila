@@ -143,12 +143,31 @@ object list {
         a(cls := active.active(s"topic:$topic"), href := routes.Study.byTopic(topic.value, order.key))(
           topic.value
         )
-      }
-      /*a(cls := "text", dataIcon := "", href := "/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way")(
-        trans.study.whatAreStudies()
-      )*/
+      },
+      a(
+        cls      := List("text" -> true, "active" -> (active == "whatAreStudies")),
+        dataIcon := "",
+        href     := routes.Page.whatAreStudies
+      )(trans.study.whatAreStudies())
     )
   }
+
+  def whatAreStudies(doc: io.prismic.Document, resolver: io.prismic.DocumentLinkResolver)(implicit
+      ctx: Context
+  ) =
+    views.html.base.layout(
+      title = ~doc.getText("pages.title"),
+      moreCss = frag(cssTag("study.index"), cssTag("page")),
+      wrapClass = "full-screen-force",
+      openGraph = views.html.site.page.openGraphOf(doc, ctx.req.path)
+    ) {
+      main(cls := "page-menu")(
+        menu("whatAreStudies", Order.default),
+        main(cls := "page-menu__content page box box-pad")(
+          views.html.site.page.pageContent(doc, resolver)
+        )
+      )
+    }
 
   private[study] def searchForm(placeholder: String, value: String) =
     form(cls := "search", action := routes.Study.search(), method := "get")(
