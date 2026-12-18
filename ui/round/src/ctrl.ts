@@ -245,6 +245,7 @@ export default class RoundController {
   };
 
   private onPremove = (orig: cg.Key, dest: cg.Key, meta: cg.MoveMetadata) => {
+    if (this.isFlagged()) return this.chessground.cancelPremove();
     promotion.start(this, orig, dest, meta);
   };
 
@@ -421,6 +422,8 @@ export default class RoundController {
   };
 
   isPlaying = () => game.isPlayerPlaying(this.data);
+
+  isFlagged = (): boolean => !!this.clock && this.clock.millisOf(this.data.player.playerIndex) <= 0;
 
   jump = (ply: Ply): boolean => {
     ply = Math.max(round.firstPly(this.data), Math.min(this.lastPly(), ply));
@@ -911,6 +914,7 @@ export default class RoundController {
       // https://github.com/ornicar/lila/issues/343
       const premoveDelay = d.game.variant.key === 'atomic' ? 100 : 1;
       setTimeout(() => {
+        if (this.isFlagged()) this.chessground.cancelPremove();
         if (!this.chessground.playPremove() && !this.playPredrop()) {
           promotion.cancel(this);
           this.showYourTurnNotification();
