@@ -51,7 +51,7 @@ object page {
           }
       }
 
-  private def openGraphOf(doc: io.prismic.Document, url: String) =
+  private[html] def openGraphOf(doc: io.prismic.Document, url: String) =
     bodyDescription(doc).map { description =>
       lila.app.ui.OpenGraph(
         title = ~doc.getText("pages.title"),
