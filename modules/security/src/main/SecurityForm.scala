@@ -75,7 +75,8 @@ final class SecurityForm(
       "assistance" -> agreementBool,
       "nice"       -> agreementBool,
       "account"    -> agreementBool,
-      "policy"     -> agreementBool
+      "policy"     -> agreementBool,
+      "age"        -> agreementBool
     )(AgreementData.apply)(unapply)
 
     val emailField = withAcceptableDns(acceptableUniqueEmail(none))
@@ -227,7 +228,8 @@ object SecurityForm {
       assistance: Boolean,
       nice: Boolean,
       account: Boolean,
-      policy: Boolean
+      policy: Boolean,
+      age: Boolean
   )
 
   case class SignupData(
