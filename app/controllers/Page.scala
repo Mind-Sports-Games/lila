@@ -32,6 +32,14 @@ final class Page(
   def lonePage(uid: String) = page(uid, none)
   def menuPage(uid: String) = page(uid, uid.some)
 
+  def whatAreStudies =
+    Open { implicit ctx =>
+      pageHit
+      OptionOk(prismicC.getPage("what-are-studies")) { case (doc, resolver) =>
+        views.html.study.list.whatAreStudies(doc, resolver)
+      }
+    }
+
   def source =
     Open { implicit ctx =>
       pageHit
