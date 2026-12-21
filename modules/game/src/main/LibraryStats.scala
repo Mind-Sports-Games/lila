@@ -118,7 +118,7 @@ final class LibraryStats(
     23 hours
   ) { loader =>
     _.refreshAfterWrite(1 day)
-      .buildAsyncFuture(loader(_ => computeMostActive(10)))
+      .buildAsyncFuture(loader(_ => computeMostActive(10).logFailure(logger)))
   }
 }
 
