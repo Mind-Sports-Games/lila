@@ -939,10 +939,6 @@ análise de computador, sala de chat do jogo e link de partilha.</string>
   <string name="joinTheOfficialTeam">Juntar-se à equipa oficial</string>
   <string name="addToFavourites">Adicionar aos favoritos</string>
   <string name="removeFromFavourites">Remover dos favoritos</string>
-  <plurals name="nbFavourites">
-    <item quantity="one">%s favorito</item>
-    <item quantity="other">%s favoritos</item>
-  </plurals>
   <string name="add">Adicionar</string>
   <string name="remove">Remover</string>
   <string name="latestToFavouriteIt">Último a adicioná-lo aos favoritos: %s</string>

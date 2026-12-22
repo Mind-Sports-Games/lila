@@ -317,7 +317,7 @@ object show {
 
   private def favButton(variant: Variant, favCount: Int)(implicit ctx: Context) = {
     val isFav      = ctx.me.exists(_.favVariants contains variant.key)
-    def nb(n: Int) = trans.nbFavourites.pluralSameTxt(n)
+    def nb(n: Int) = n.localize
     val count      = span(
       cls     := "library-fav__count",
       dataAlt := nb(favCount + (if (isFav) -1 else 1))

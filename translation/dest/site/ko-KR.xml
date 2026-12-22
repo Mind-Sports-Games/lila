@@ -887,9 +887,6 @@
   <string name="joinTheOfficialTeam">공식 팀 가입</string>
   <string name="addToFavourites">즐겨찾기에 추가</string>
   <string name="removeFromFavourites">즐겨찾기에서 제거</string>
-  <plurals name="nbFavourites">
-    <item quantity="other">즐겨찾기 %s</item>
-  </plurals>
   <string name="add">추가</string>
   <string name="remove">해제</string>
   <string name="latestToFavouriteIt">최근 즐겨찾기한 플레이어: %s</string>

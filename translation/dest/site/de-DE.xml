@@ -939,10 +939,6 @@
   <string name="joinTheOfficialTeam">Tritt dem offiziellen Team bei</string>
   <string name="addToFavourites">Zu Favoriten hinzufügen</string>
   <string name="removeFromFavourites">Aus Favoriten entfernen</string>
-  <plurals name="nbFavourites">
-    <item quantity="one">%s Favorit</item>
-    <item quantity="other">%s Favoriten</item>
-  </plurals>
   <string name="add">Hinzufügen</string>
   <string name="remove">Entfernen</string>
   <string name="latestToFavouriteIt">Zuletzt als Favorit markiert von: %s</string>

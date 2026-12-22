@@ -666,8 +666,8 @@
 
     .library-fav {
       display: flex;
-      flex-flow: column;
-      align-items: flex-start;
+      align-items: center;
+      gap: 0.3em;
       padding: 0;
       border: none;
       background: none;

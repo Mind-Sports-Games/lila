@@ -868,9 +868,6 @@
   <string name="joinTheOfficialTeam">Tham gia đội chính thức</string>
   <string name="addToFavourites">Thêm vào mục yêu thích</string>
   <string name="removeFromFavourites">Bỏ khỏi mục yêu thích</string>
-  <plurals name="nbFavourites">
-    <item quantity="other">%s yêu thích</item>
-  </plurals>
   <string name="add">Thêm</string>
   <string name="remove">Bỏ</string>
   <string name="latestToFavouriteIt">Người mới nhất thêm vào yêu thích: %s</string>

@@ -883,9 +883,6 @@
   <string name="joinTheOfficialTeam">加入官方团队</string>
   <string name="addToFavourites">添加到收藏</string>
   <string name="removeFromFavourites">取消收藏</string>
-  <plurals name="nbFavourites">
-    <item quantity="other">%s 人收藏</item>
-  </plurals>
   <string name="add">添加</string>
   <string name="remove">取消</string>
   <string name="latestToFavouriteIt">最近收藏的玩家：%s</string>
