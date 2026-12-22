@@ -106,20 +106,24 @@ object bits {
           label()
         )
       },
-      (favouritesToggle && ctx.isAuth).option(
-        button(
-          tpe                  := "button",
-          cls                  := "tour-freq-key__fav",
-          title                := trans.highlightFavourites.txt(),
-          attr("aria-pressed") := "false"
-        )(
-          favStar(false),
-          span(cls := "tour-freq-key__fav-label")(trans.favourites()),
-          span(cls := "tour-freq-key__fav-switch")
-        )
-      )
+      favHighlight.filter(_ => favouritesToggle)
     )
   }
+
+  // fades every game but the player's favourites, bound by the favHighlight script or the calendar
+  def favHighlight(implicit ctx: Context): Option[Tag] =
+    ctx.isAuth.option(
+      button(
+        tpe                  := "button",
+        cls                  := "fav-highlight",
+        title                := trans.highlightFavourites.txt(),
+        attr("aria-pressed") := "false"
+      )(
+        favStar(false),
+        span(cls := "fav-highlight__label")(trans.favourites()),
+        span(cls := "fav-highlight__switch")
+      )
+    )
 
   def freqDescriptions(implicit ctx: Context) =
     frag(

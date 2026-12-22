@@ -24,6 +24,48 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   def topNbGame(nb: Int): Fu[List[User]] =
     coll.find(enabledNoBotSelect ++ notLame).sort($sort.desc("count.game")).cursor[User]().list(nb)
 
+  def topRatedGamesByVariant(nb: Int): Fu[Map[String, List[User.IdCount]]] = {
+    val variantOfPerf = PerfType.nonPuzzle.map(pt => pt.key -> PerfType.variantOf(pt).key)
+    coll
+      .aggregateList(
+        maxDocs = Int.MaxValue,
+        readPreference = ReadPreference.secondaryPreferred,
+        allowDiskUse = true
+      ) { framework =>
+        import framework.*
+        Match(enabledNoBotSelect ++ notLameOrTroll ++ $doc(F.perfs.$exists(true))) -> List(
+          Project($doc("p" -> $doc("$objectToArray" -> s"$$${F.perfs}"))),
+          UnwindField("p"),
+          Match($doc("p.k".$in(variantOfPerf.map(_._1)), "p.v.nb".$gt(0))),
+          Group(
+            $doc(
+              "v" -> $doc(
+                "$switch" -> $doc(
+                  "branches" -> variantOfPerf.collect {
+                    case (perf, variant) if perf != variant =>
+                      $doc("case" -> $doc("$eq" -> $arr("$p.k", perf)), "then" -> variant)
+                  },
+                  "default" -> "$p.k"
+                )
+              ),
+              "u" -> "$_id"
+            )
+          )("nb" -> SumField("p.v.nb")),
+          Sort(Descending("nb")),
+          Group(BSONString("$_id.v"))("top" -> Push($doc("userId" -> "$_id.u", "count" -> "$nb"))),
+          Project($doc("top" -> $doc("$slice" -> $arr("$top", nb))))
+        )
+      }
+      .map {
+        _.flatMap { doc =>
+          for {
+            variant <- doc.string("_id")
+            top     <- doc.getAsOpt[List[User.IdCount]]("top")
+          } yield variant -> top
+        }.toMap
+      }
+  }
+
   def byId(id: ID): Fu[Option[User]] = User.noGhost(id) so coll.byId[User](id)
 
   def byIds(ids: Iterable[ID]): Fu[List[User]] = coll.byIds[User](ids)
@@ -288,6 +330,8 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     $doc(F.marks -> UserMark.Boost.key),
     $doc(F.marks -> UserMark.Troll.key)
   )
+  val notLameOrTroll =
+    $doc(F.marks.$nin(List(UserMark.Engine.key, UserMark.Boost.key, UserMark.Troll.key)))
   val notLame                        = $doc(F.marks.$nin(List(UserMark.Engine.key, UserMark.Boost.key)))
   val enabledNoBotSelect             = enabledSelect ++ $doc(F.title.$ne(Title.BOT))
   def stablePerfSelect(perf: String) =
@@ -409,6 +453,9 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       val favs = ~stored
       (favs.isEmpty so coll.unsetField($id(id), F.favVariants).void) inject favs.toSet
     }
+
+  private[user] def countFavVariant(key: String): Fu[Int] =
+    coll.countSel($doc(F.favVariants -> key) ++ enabledSelect)
 
   def setKid(user: User, v: Boolean) = coll.updateField($id(user.id), F.kid, v).void
 
@@ -585,7 +632,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     if (v) $doc(F.title -> Title.BOT)
     else $doc(F.title      -> $ne(Title.BOT))
 
-  private[user] def botIds =
+  def botIds =
     coll.distinctEasy[String, Set](
       "_id",
       botSelect(true) ++ enabledSelect,
@@ -650,6 +697,13 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def filterEnabled(userIds: Seq[User.ID]): Fu[Set[User.ID]] =
     coll.distinctEasy[String, Set](F.id, $inIds(userIds) ++ enabledSelect, ReadPreference.secondaryPreferred)
+
+  def filterNotLameOrTrollNoBot(userIds: Seq[User.ID]): Fu[Set[User.ID]] =
+    coll.distinctEasy[String, Set](
+      F.id,
+      $inIds(userIds) ++ enabledNoBotSelect ++ notLameOrTroll,
+      ReadPreference.secondaryPreferred
+    )
 
   def userIdsWithRoles(roles: List[String]): Fu[Set[User.ID]] =
     coll.distinctEasy[String, Set]("_id", $doc("roles".$in(roles)))

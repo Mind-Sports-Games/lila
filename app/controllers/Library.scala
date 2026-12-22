@@ -67,7 +67,29 @@ final class Library(env: Env) extends LilaController(env) {
   private def showVariant(key: String)(implicit ctx: Context): Fu[Result] = {
     Variant.byKey.get(key) match {
       case Some(variant) => {
-        val tvChannel = lila.tv.Tv.Channel.find(variant.key)
+        val tvChannel      = lila.tv.Tv.Channel.find(variant.key)
+        val officialTeamFu = libraryBits
+          .officialTeamName(variant)
+          .so(env.team.cached.officialTeamId)
+          .flatMap {
+            _.so { id =>
+              ctx.me
+                .so(me => env.team.cached.teamIds(me.id).dmap(_.contains(id)))
+                .dmap(joined => libraryBits.OfficialTeam(id, joined).some)
+            }
+          }
+          .recoverDefault
+        val favCountFu  = env.user.cached.favVariantCount(variant.key).recoverDefault
+        val mostRatedFu = env.user.cached
+          .mostRatedGames(variant.key)
+          .withTimeoutDefault(200.millis, Nil)
+          .recoverDefault
+        val latestFu = env.user.favVariantLatest.get(variant.key).recoverDefault
+        val recentFu = env.game
+          .libraryRecentGames(variant.key)
+          .withTimeoutDefault(200.millis, Nil)
+          .recoverDefault
+        val winnersFu = env.tournament.winners.all.dmap(_.variants.get(variant.key)).recoverDefault
         for {
           monthlyGameData <- env.game.cached.monthlyGames
           winRates        <- env.game.cached.gameWinRates
@@ -84,6 +106,16 @@ final class Library(env: Env) extends LilaController(env) {
             .so(env.puzzle.daily.getForVariant(variant))
           studies <- env.study.notable.libraryTiles(variant, ctx.me).recoverDefault
           (gpArenas, gpSwisses) <- grandPrixCache get variant.key
+          officialTeam          <- officialTeamFu
+          favCount              <- favCountFu
+          mostRated             <- mostRatedFu
+          latest                <- latestFu
+          recent                <- recentFu
+          winners               <- winnersFu
+          _                     <- env.user.lightUserApi.preloadMany(
+            winners.so(_.userIds) ::: latest.map(_.u).toList ::: mostRated.map(_.userId) :::
+              recent.flatMap(_.userIds)
+          )
         } yield Ok(
           views.html.library
             .show(
@@ -91,11 +123,14 @@ final class Library(env: Env) extends LilaController(env) {
               monthlyGameData,
               winRates,
               leaderboard,
+              libraryBits.Community(favCount, mostRated, latest, recent),
+              winners,
               filteredTours,
               featuredGame,
               dailyPuzzle,
               studies,
-              libraryBits.grandPrixEditions(gpArenas, gpSwisses)
+              libraryBits.grandPrixEditions(gpArenas, gpSwisses),
+              officialTeam
             )
         )
       }

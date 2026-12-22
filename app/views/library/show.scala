@@ -1,10 +1,8 @@
 package views.html.library
 
-import play.api.i18n.Lang
 import play.api.libs.json.Json
 
 import strategygames.variant.Variant
-import lila.clock.Speed
 
 import lila.api.Context
 import lila.app.templating.Environment.*
@@ -12,7 +10,6 @@ import lila.app.ui.ScalatagsTemplate.*
 import lila.common.String.html.safeJsonValue
 import lila.i18n.{ I18nKeys as trans, VariantKeys }
 import lila.game.{ Game, MonthlyGameData, Pov, WinRatePercentages }
-import lila.rating.PerfType
 import lila.user.User
 import lila.tournament.Tournament
 import lila.puzzle.{ DailyPuzzle, Puzzle }
@@ -25,16 +22,16 @@ object show {
       monthlyGameData: List[MonthlyGameData],
       winRates: List[WinRatePercentages],
       leaderboard: List[User.LightPerf],
+      community: bits.Community,
+      winners: Option[lila.tournament.FreqWinners],
       tours: List[Tournament],
       featuredGame: Option[Game] = None,
       dailyPuzzle: Option[DailyPuzzle.WithHtml] = None,
       studies: List[lila.study.Study.WithChaptersAndLiked] = Nil,
-      grandPrix: List[bits.GrandPrixEdition] = Nil
+      grandPrix: List[bits.GrandPrixEdition] = Nil,
+      officialTeam: Option[bits.OfficialTeam] = None
   )(implicit ctx: Context) = {
-    val mso = msoSection(variant, bits.msoEvent(variant), grandPrix)
-    // the blocks go two to a row: the studies share theirs with the leaderboard when an even number of
-    // blocks come before it
-    val besideLeaderboard = leaderboard.nonEmpty && ((if (tours.nonEmpty) 1 else 0) + mso.size) % 2 == 0
+    val showLeaderboard = leaderboard.nonEmpty || officialTeam.nonEmpty
     views.html.base.layout(
       title = bits.pageTitle(variant),
       moreCss = cssTag("library"),
@@ -71,10 +68,13 @@ object show {
         cls := "library-all library-all--variant"
       )(
         div(cls := "library-header color-choice")(
-          h1(cls := "library-title")(
-            a(href := routes.Library.home.url, cls := "library-back", title := "back", dataIcon := "I")(),
-            span(s"${VariantKeys.variantName(variant)}"),
-            span(dataIcon := variant.perfIcon)()
+          div(cls := "library-title")(
+            div(cls := "library-title__side")(
+              a(href := routes.Library.home.url, cls := "library-back", title := "back", dataIcon := "I")(),
+              favButton(variant, community.favCount)
+            ),
+            h1(VariantKeys.variantName(variant)),
+            span(cls := "library-title__icon", dataIcon := variant.perfIcon)()
           ),
           div(cls := "library-links")(
             a(cls := "library-rules", href := s"${routes.Page.variant(variant.key)}")(
@@ -150,12 +150,14 @@ object show {
             }
           )
         ),
-        // two per row, a lone last one full width; short blocks first, tall ones after
         div(cls := "library__blocks")(
+          showLeaderboard.option(userTopPerf(leaderboard, officialTeam)),
+          mostRatedGames(community),
+          recentGames(community),
+          winners.flatMap(winnersBlock),
           tours.nonEmpty.option(tournamentList(tours)),
-          mso,
-          leaderboard.nonEmpty.option(userTopPerf(leaderboard, PerfType(variant, Speed.Blitz))),
-          studyList(variant, studies, besideLeaderboard)
+          msoSection(variant, bits.msoEvent(variant), grandPrix),
+          studyList(variant, studies)
         ),
         div(cls := "library-stats-table")(
           div(cls := "library-stats-title color-choice")(
@@ -203,15 +205,12 @@ object show {
   // the game's studies (NotableStudies), minus the tutorial linked above; six at most
   private def studyList(
       variant: Variant,
-      studies: List[lila.study.Study.WithChaptersAndLiked],
-      besideLeaderboard: Boolean
+      studies: List[lila.study.Study.WithChaptersAndLiked]
   )(implicit ctx: Context) = {
     val tutorial = bits.studyLink(variant)
     val others   = studies.filterNot(s => tutorial.has(s.study.id.value)).take(6)
     others.nonEmpty.option(
-      div(
-        cls := List("library__studies" -> true, "library__studies--beside-leaderboard" -> besideLeaderboard)
-      )(
+      div(cls := "library__studies")(
         div(cls := "color-choice title")(
           div(dataIcon := "4"),
           h2(trans.libraryStudies()),
@@ -308,8 +307,49 @@ object show {
       )
     }
 
-  @annotation.nowarn("msg=unused")
-  private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit lang: Lang) =
+  private val dataUrl         = attr("data-url")
+  private val dataAlt         = attr("data-alt")
+  private val dataAdd         = attr("data-add")
+  private val dataRemove      = attr("data-remove")
+  private val dataAddTitle    = attr("data-add-title")
+  private val dataRemoveTitle = attr("data-remove-title")
+  private val ariaPressed     = attr("aria-pressed")
+
+  private def favButton(variant: Variant, favCount: Int)(implicit ctx: Context) = {
+    val isFav      = ctx.me.exists(_.favVariants contains variant.key)
+    def nb(n: Int) = n.localize
+    val count      = span(
+      cls     := "library-fav__count",
+      dataAlt := nb(favCount + (if (isFav) -1 else 1))
+    )(nb(favCount))
+    def action(on: Boolean) =
+      span(cls := "library-fav__action")(
+        favStar(on),
+        span(cls := "library-fav__label")(if (on) trans.remove() else trans.add())
+      )
+    if (ctx.isAuth)
+      button(
+        tpe             := "button",
+        cls             := "library-fav",
+        ariaPressed     := isFav.toString,
+        title           := (if (isFav) trans.removeFromFavourites.txt() else trans.addToFavourites.txt()),
+        dataUrl         := routes.Favourites.variant(variant.key).url,
+        dataAdd         := trans.add.txt(),
+        dataRemove      := trans.remove.txt(),
+        dataAddTitle    := trans.addToFavourites.txt(),
+        dataRemoveTitle := trans.removeFromFavourites.txt()
+      )(count, action(isFav))
+    else
+      a(
+        cls   := "library-fav",
+        title := trans.addToFavourites.txt(),
+        href  := s"${routes.Auth.login}?referrer=${ctx.req.path}"
+      )(count, action(false))
+  }
+
+  private def userTopPerf(users: List[User.LightPerf], officialTeam: Option[bits.OfficialTeam])(implicit
+      ctx: Context
+  ) =
     div(cls := "leaderboards")(
       div(cls := "color-choice title")(
         div(dataIcon := "U"),
@@ -317,12 +357,93 @@ object show {
         div(" ") // place holder to keep title centered
         //a(href := routes.User.topNb(200, perfType.key))("More »")
       ),
-      ol(users map { l =>
+      users.nonEmpty.option(ol(users map { l =>
         li(
           lightUserLink(l.user),
           l.rating
         )
-      })
+      })),
+      officialTeam.map { t =>
+        div(cls := "leaderboards__team")(
+          if (t.joined) a(href := routes.Team.show(t.id))(trans.officialTeam())
+          else if (ctx.isAuth)
+            postForm(action := routes.Team.join(t.id))(
+              submitButton(cls := "button button-empty")(trans.joinTheOfficialTeam())
+            )
+          else a(cls := "button button-empty", href := routes.Team.show(t.id))(trans.joinTheOfficialTeam())
+        )
+      }
     )
+
+  private def mostRatedGames(c: bits.Community)(implicit ctx: Context) =
+    c.mostRated.nonEmpty.option(
+      div(cls := "leaderboards library__most-rated")(
+        div(cls := "color-choice title")(
+          div(dataIcon := "r"),
+          h2(trans.mostRatedGames()),
+          div(" ")
+        ),
+        ol(c.mostRated.map { p =>
+          li(
+            userIdLink(p.userId.some),
+            span(title := trans.ratedGamesPlayed.txt())(s"#${p.count}")
+          )
+        }),
+        c.latest.map { l =>
+          p(cls := "library__most-rated__latest")(
+            trans.latestToFavouriteIt(userIdLink(l.u.some)),
+            " ",
+            momentFromNow(l.at)
+          )
+        }
+      )
+    )
+
+  private def recentGames(c: bits.Community)(implicit ctx: Context) =
+    c.recent.nonEmpty.option(
+      div(cls := "leaderboards library__recent")(
+        div(cls := "color-choice title")(
+          div(dataIcon := "p"),
+          h2(trans.recentGames()),
+          div(" ")
+        ),
+        ol(c.recent.map { g =>
+          li(
+            a(cls := "glpt", href := gameLink(Pov.naturalOrientation(g)))(
+              span(g.p1Player.userId.fold("?")(usernameOrId)),
+              strong(gameResult(g)),
+              span(g.p2Player.userId.fold("?")(usernameOrId)),
+              momentFromNow(g.updatedAt)
+            )
+          )
+        })
+      )
+    )
+
+  // the latest winner of each kind of scheduled tournament, as on the tournament winners page
+  private def winnersBlock(w: lila.tournament.FreqWinners)(implicit ctx: Context) = {
+    val rows = List(
+      w.yearly       -> trans.arena.yearly,
+      w.shield       -> trans.arena.shield,
+      w.groupCycle   -> trans.arena.cycle,
+      w.wildcard     -> trans.arena.wildcard,
+      w.introductory -> trans.arena.introductory
+    ).collect { case (Some(winner), label) => winner -> label }
+    rows.nonEmpty.option(
+      div(cls := "leaderboards library__winners")(
+        div(cls := "color-choice title")(
+          div(dataIcon := "g"),
+          h2(trans.recentTournamentWinners()),
+          div(" ")
+        ),
+        ol(rows.map { case (winner, label) =>
+          li(
+            userIdLink(winner.userId.some),
+            a(title := winner.tourName, href := routes.Tournament.show(winner.tourId))(label())
+          )
+        })
+      )
+    )
+  }
 
 }

@@ -197,6 +197,12 @@ object User {
   case class LightPerf(user: LightUser, perfKey: String, rating: Int, progress: Int)
   case class LightCount(user: LightUser, count: Int)
 
+  case class IdCount(userId: ID, count: Int)
+  object IdCount {
+    implicit val idCountBSONHandler: BSONDocumentHandler[IdCount] =
+      reactivemongo.api.bson.Macros.handler[IdCount]
+  }
+
   case class Emails(current: Option[EmailAddress], previous: Option[NormalizedEmailAddress]) {
     def list = current.toList ::: previous.toList
   }

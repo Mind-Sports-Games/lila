@@ -84,6 +84,26 @@ final class Cached(
     }
   }
 
+  private val mostRatedGamesCache = mongoCache.unit[Map[String, List[User.IdCount]]](
+    "user:library:mostRatedGames",
+    23 hours
+  ) { loader =>
+    _.refreshAfterWrite(1 day)
+      .buildAsyncFuture(loader(_ => userRepo.topRatedGamesByVariant(10).logFailure(logger)))
+  }
+
+  def mostRatedGames(variantKey: String): Fu[List[User.IdCount]] =
+    mostRatedGamesCache.get {}.dmap(~_.get(variantKey))
+
+  private val favVariantCountCache = cacheApi[String, Int](128, "user.favVariants.count") {
+    _.expireAfterWrite(1 hour)
+      .buildAsyncFuture(userRepo.countFavVariant)
+  }
+
+  def favVariantCount(variantKey: String): Fu[Int] = favVariantCountCache.get(variantKey)
+
+  def favVariantsChanged(keys: List[String]): Unit = keys foreach favVariantCountCache.invalidate
+
   private val first50OnlineCache = cacheApi.unit[List[User]] {
     _.refreshAfterWrite(1 minute)
       .buildAsyncFuture { _ =>

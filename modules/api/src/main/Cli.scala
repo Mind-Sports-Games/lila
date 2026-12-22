@@ -20,7 +20,8 @@ final private[api] class Cli(
     slackApi: lila.irc.SlackApi,
     email: lila.security.AutomaticEmail,
     swiss: lila.swiss.Env,
-    web: lila.web.Env
+    web: lila.web.Env,
+    game: lila.game.Env
 )(implicit ec: scala.concurrent.ExecutionContext)
     extends lila.common.Cli {
 
@@ -75,6 +76,9 @@ final private[api] class Cli(
     case "bus" :: "dump" :: Nil =>
       val keys = Bus.keys
       fuccess(s"${keys.size}\n ${keys mkString "\n"}")
+    case "library" :: "recent" :: "games" :: "backfill" :: Nil =>
+      game.libraryRecentGames.backfill.logFailure(logger).foreach(logger.info(_))
+      fuccess("Started: it reads the past year of rated games, then logs what it found")
   }
 
   private def run(args: List[String]): Fu[String] = {
