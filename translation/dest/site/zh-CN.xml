@@ -889,6 +889,7 @@
   <string name="add">添加</string>
   <string name="remove">取消</string>
   <string name="latestToFavouriteIt">最近收藏的玩家：%s</string>
+  <string name="mostRatedGames">排位棋局最多</string>
   <string name="ratedGamesPlayed">排位棋局</string>
   <string name="recentTournamentWinners">近期锦标赛赢家</string>
 </resources>

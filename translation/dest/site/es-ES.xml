@@ -945,6 +945,7 @@
   <string name="add">Añadir</string>
   <string name="remove">Quitar</string>
   <string name="latestToFavouriteIt">Último en añadirlo a favoritos: %s</string>
+  <string name="mostRatedGames">Más partidas por puntos</string>
   <string name="ratedGamesPlayed">Partidas por puntos jugadas</string>
   <string name="recentTournamentWinners">Ganadores recientes de torneos</string>
 </resources>

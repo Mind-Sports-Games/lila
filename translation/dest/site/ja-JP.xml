@@ -891,6 +891,7 @@
   <string name="add">追加</string>
   <string name="remove">解除</string>
   <string name="latestToFavouriteIt">最近お気に入りに追加したプレイヤー：%s</string>
+  <string name="mostRatedGames">レート戦対局数上位</string>
   <string name="ratedGamesPlayed">レート戦の対局数</string>
   <string name="recentTournamentWinners">最近のトーナメント優勝者</string>
 </resources>

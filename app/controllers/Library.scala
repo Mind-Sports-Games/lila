@@ -79,9 +79,9 @@ final class Library(env: Env) extends LilaController(env) {
             }
           }
           .recoverDefault
-        val favCountFu = env.user.cached.favVariantCount(variant.key).recoverDefault
-        val activeFu   = env.user.cached
-          .activePlayers(variant.key)
+        val favCountFu  = env.user.cached.favVariantCount(variant.key).recoverDefault
+        val mostRatedFu = env.user.cached
+          .mostRatedGames(variant.key)
           .withTimeoutDefault(200.millis, Nil)
           .recoverDefault
         val latestFu = env.user.favVariantLatest.get(variant.key).recoverDefault
@@ -108,12 +108,12 @@ final class Library(env: Env) extends LilaController(env) {
           (gpArenas, gpSwisses) <- grandPrixCache get variant.key
           officialTeam          <- officialTeamFu
           favCount              <- favCountFu
-          active                <- activeFu
+          mostRated             <- mostRatedFu
           latest                <- latestFu
           recent                <- recentFu
           winners               <- winnersFu
           _                     <- env.user.lightUserApi.preloadMany(
-            winners.so(_.userIds) ::: latest.map(_.u).toList ::: active.map(_.userId) :::
+            winners.so(_.userIds) ::: latest.map(_.u).toList ::: mostRated.map(_.userId) :::
               recent.flatMap(_.userIds)
           )
         } yield Ok(
@@ -123,7 +123,7 @@ final class Library(env: Env) extends LilaController(env) {
               monthlyGameData,
               winRates,
               leaderboard,
-              libraryBits.Community(favCount, active, latest, recent),
+              libraryBits.Community(favCount, mostRated, latest, recent),
               winners,
               filteredTours,
               featuredGame,

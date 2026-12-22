@@ -946,6 +946,7 @@ análise de computador, sala de chat do jogo e link de partilha.</string>
   <string name="add">Adicionar</string>
   <string name="remove">Remover</string>
   <string name="latestToFavouriteIt">Último a adicioná-lo aos favoritos: %s</string>
+  <string name="mostRatedGames">Mais partidas a valer pontos</string>
   <string name="ratedGamesPlayed">Partidas a valer pontos jogadas</string>
   <string name="recentTournamentWinners">Vencedores recentes de torneios</string>
 </resources>

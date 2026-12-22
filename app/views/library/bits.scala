@@ -88,7 +88,7 @@ object bits {
 
   case class Community(
       favCount: Int,
-      active: List[lila.user.User.IdCount],
+      mostRated: List[lila.user.User.IdCount],
       latest: Option[lila.user.FavVariantLatest.Entry],
       recent: List[lila.game.Game]
   )

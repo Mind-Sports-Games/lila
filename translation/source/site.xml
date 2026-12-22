@@ -1218,6 +1218,7 @@ computer analysis, game chat and shareable URL.</string>
   <string name="add">Add</string>
   <string name="remove">Remove</string>
   <string name="latestToFavouriteIt">Latest to favourite it: %s</string>
+  <string name="mostRatedGames">Most rated games</string>
   <string name="ratedGamesPlayed">Rated games played</string>
   <string name="recentTournamentWinners">Recent tournament winners</string>
 </resources>

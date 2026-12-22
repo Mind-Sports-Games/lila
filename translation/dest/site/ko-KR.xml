@@ -893,6 +893,7 @@
   <string name="add">추가</string>
   <string name="remove">해제</string>
   <string name="latestToFavouriteIt">최근 즐겨찾기한 플레이어: %s</string>
+  <string name="mostRatedGames">레이팅 게임 수 상위</string>
   <string name="ratedGamesPlayed">레이팅 게임 수</string>
   <string name="recentTournamentWinners">최근 토너먼트 승리자</string>
 </resources>

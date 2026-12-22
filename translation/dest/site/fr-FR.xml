@@ -1051,6 +1051,7 @@
   <string name="add">Ajouter</string>
   <string name="remove">Retirer</string>
   <string name="latestToFavouriteIt">Dernier à l\'ajouter en favori : %s</string>
+  <string name="mostRatedGames">Le plus de parties classées</string>
   <string name="ratedGamesPlayed">Parties classées jouées</string>
   <string name="recentTournamentWinners">Derniers vainqueurs de tournois</string>
 </resources>

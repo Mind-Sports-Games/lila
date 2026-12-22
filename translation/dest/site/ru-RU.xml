@@ -1021,6 +1021,7 @@
   <string name="add">Добавить</string>
   <string name="remove">Убрать</string>
   <string name="latestToFavouriteIt">Последним добавил в избранное: %s</string>
+  <string name="mostRatedGames">Больше всего рейтинговых партий</string>
   <string name="ratedGamesPlayed">Сыграно рейтинговых партий</string>
   <string name="recentTournamentWinners">Недавние победители турниров</string>
 </resources>

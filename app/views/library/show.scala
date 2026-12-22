@@ -152,7 +152,7 @@ object show {
         ),
         div(cls := "library__blocks")(
           showLeaderboard.option(userTopPerf(leaderboard, officialTeam)),
-          activePlayers(community),
+          mostRatedGames(community),
           recentGames(community),
           winners.flatMap(winnersBlock),
           tours.nonEmpty.option(tournamentList(tours)),
@@ -375,22 +375,22 @@ object show {
       }
     )
 
-  private def activePlayers(c: bits.Community)(implicit ctx: Context) =
-    c.active.nonEmpty.option(
-      div(cls := "leaderboards library__active")(
+  private def mostRatedGames(c: bits.Community)(implicit ctx: Context) =
+    c.mostRated.nonEmpty.option(
+      div(cls := "leaderboards library__most-rated")(
         div(cls := "color-choice title")(
           div(dataIcon := "r"),
-          h2(trans.activePlayers()),
+          h2(trans.mostRatedGames()),
           div(" ")
         ),
-        ol(c.active.map { p =>
+        ol(c.mostRated.map { p =>
           li(
             userIdLink(p.userId.some),
             span(title := trans.ratedGamesPlayed.txt())(s"#${p.count}")
           )
         }),
         c.latest.map { l =>
-          p(cls := "library__active__latest")(
+          p(cls := "library__most-rated__latest")(
             trans.latestToFavouriteIt(userIdLink(l.u.some)),
             " ",
             momentFromNow(l.at)

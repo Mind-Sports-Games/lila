@@ -946,6 +946,7 @@
   <string name="add">Hinzufügen</string>
   <string name="remove">Entfernen</string>
   <string name="latestToFavouriteIt">Zuletzt als Favorit markiert von: %s</string>
+  <string name="mostRatedGames">Meiste gewertete Partien</string>
   <string name="ratedGamesPlayed">Gespielte gewertete Partien</string>
   <string name="recentTournamentWinners">Neueste Turniersieger</string>
 </resources>

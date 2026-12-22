@@ -874,6 +874,7 @@
   <string name="add">Thêm</string>
   <string name="remove">Bỏ</string>
   <string name="latestToFavouriteIt">Người mới nhất thêm vào yêu thích: %s</string>
+  <string name="mostRatedGames">Nhiều ván tính Elo nhất</string>
   <string name="ratedGamesPlayed">Ván tính Elo đã chơi</string>
   <string name="recentTournamentWinners">Các nhà vô địch giải gần đây</string>
 </resources>
