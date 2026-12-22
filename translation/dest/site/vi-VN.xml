@@ -867,11 +867,13 @@
   <string name="officialTeam">Đội chính thức</string>
   <string name="joinTheOfficialTeam">Tham gia đội chính thức</string>
   <string name="addToFavourites">Thêm vào mục yêu thích</string>
-  <plurals name="nbPlayersFavouriteThisGame">
-    <item quantity="other">%s người chơi yêu thích trò chơi này</item>
+  <string name="removeFromFavourites">Bỏ khỏi mục yêu thích</string>
+  <plurals name="nbFavourites">
+    <item quantity="other">%s yêu thích</item>
   </plurals>
-  <string name="inYourFavourites">Trong mục yêu thích của bạn</string>
+  <string name="add">Thêm</string>
+  <string name="remove">Bỏ</string>
   <string name="latestToFavouriteIt">Người mới nhất thêm vào yêu thích: %s</string>
-  <string name="mostActiveInThePastYear">Tích cực nhất (năm qua)</string>
+  <string name="ratedGamesPlayed">Ván tính Elo đã chơi</string>
   <string name="recentTournamentWinners">Các nhà vô địch giải gần đây</string>
 </resources>

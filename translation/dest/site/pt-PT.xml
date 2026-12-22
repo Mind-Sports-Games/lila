@@ -938,12 +938,14 @@ análise de computador, sala de chat do jogo e link de partilha.</string>
   <string name="officialTeam">Equipa oficial</string>
   <string name="joinTheOfficialTeam">Juntar-se à equipa oficial</string>
   <string name="addToFavourites">Adicionar aos favoritos</string>
-  <plurals name="nbPlayersFavouriteThisGame">
-    <item quantity="one">%s jogador tem este jogo nos favoritos</item>
-    <item quantity="other">%s jogadores têm este jogo nos favoritos</item>
+  <string name="removeFromFavourites">Remover dos favoritos</string>
+  <plurals name="nbFavourites">
+    <item quantity="one">%s favorito</item>
+    <item quantity="other">%s favoritos</item>
   </plurals>
-  <string name="inYourFavourites">Nos teus favoritos</string>
+  <string name="add">Adicionar</string>
+  <string name="remove">Remover</string>
   <string name="latestToFavouriteIt">Último a adicioná-lo aos favoritos: %s</string>
-  <string name="mostActiveInThePastYear">Mais ativos (último ano)</string>
+  <string name="ratedGamesPlayed">Partidas a valer pontos jogadas</string>
   <string name="recentTournamentWinners">Vencedores recentes de torneios</string>
 </resources>

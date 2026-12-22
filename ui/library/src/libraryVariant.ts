@@ -24,18 +24,16 @@ playstrategy.load.then(() => {
   }
 });
 
-// the count carries the other number and its title in data-alt and data-alt-title, so a toggle swaps them
+// the count carries the other count in data-alt, so a toggle swaps them
 function bindFav(button: HTMLButtonElement) {
   const count = button.querySelector<HTMLElement>('.library-fav__count');
   const label = button.querySelector<HTMLElement>('.library-fav__label');
   const render = (on: boolean) => {
     button.setAttribute('aria-pressed', String(on));
+    button.title = (on ? button.dataset.removeTitle : button.dataset.addTitle) || '';
     button.querySelector('.fav-star')?.classList.toggle('on', on);
-    if (label) label.textContent = (on ? button.dataset.on : button.dataset.off) || '';
-    if (count) {
-      [count.textContent, count.dataset.alt] = [count.dataset.alt || '', count.textContent || ''];
-      [count.title, count.dataset.altTitle] = [count.dataset.altTitle || '', count.title];
-    }
+    if (label) label.textContent = (on ? button.dataset.remove : button.dataset.add) || '';
+    if (count) [count.textContent, count.dataset.alt] = [count.dataset.alt || '', count.textContent || ''];
   };
   button.addEventListener('click', () => {
     const on = button.getAttribute('aria-pressed') !== 'true';

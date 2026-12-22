@@ -41,7 +41,7 @@ final class Favourites(env: Env) extends LilaController(env) {
         if (favs.nonEmpty) tickProgress(me.id, lila.progress.Step.ChooseGames)
         val changed = keys.filter(k => me.favVariants(k) != on)
         env.user.cached.favVariantsChanged(changed)
-        env.user.favVariantLatest.starred(me, changed, on).recoverDefault(()) inject
+        env.user.favVariantLatest.starred(me.id, changed, on).recoverDefault(()) inject
           JsonOk(Json.obj("favourites" -> favs.toList.sorted))
       }
     }(rateLimitedFu)

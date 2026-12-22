@@ -69,11 +69,13 @@ object show {
       )(
         div(cls := "library-header color-choice")(
           div(cls := "library-title")(
-            a(href := routes.Library.home.url, cls := "library-back", title := "back", dataIcon := "I")(),
+            div(cls := "library-title__side")(
+              a(href := routes.Library.home.url, cls := "library-back", title := "back", dataIcon := "I")(),
+              favButton(variant, community.favCount)
+            ),
             h1(VariantKeys.variantName(variant)),
             span(cls := "library-title__icon", dataIcon := variant.perfIcon)()
           ),
-          div(cls := "library-header__fav")(favButton(variant, community.favCount)),
           div(cls := "library-links")(
             a(cls := "library-rules", href := s"${routes.Page.variant(variant.key)}")(
               "Rules"
@@ -148,14 +150,13 @@ object show {
             }
           )
         ),
-        // two per row, three on the widest screens, a lone last one full width; short blocks first, tall
-        // ones after
         div(cls := "library__blocks")(
-          tours.nonEmpty.option(tournamentList(tours)),
-          winners.flatMap(winnersBlock),
-          msoSection(variant, bits.msoEvent(variant), grandPrix),
           showLeaderboard.option(userTopPerf(leaderboard, officialTeam)),
-          mostActive(community),
+          activePlayers(community),
+          recentGames(community),
+          winners.flatMap(winnersBlock),
+          tours.nonEmpty.option(tournamentList(tours)),
+          msoSection(variant, bits.msoEvent(variant), grandPrix),
           studyList(variant, studies)
         ),
         div(cls := "library-stats-table")(
@@ -306,40 +307,44 @@ object show {
       )
     }
 
-  private val dataUrl     = attr("data-url")
-  private val dataAlt     = attr("data-alt")
-  private val ariaPressed = attr("aria-pressed")
+  private val dataUrl         = attr("data-url")
+  private val dataAlt         = attr("data-alt")
+  private val dataAdd         = attr("data-add")
+  private val dataRemove      = attr("data-remove")
+  private val dataAddTitle    = attr("data-add-title")
+  private val dataRemoveTitle = attr("data-remove-title")
+  private val ariaPressed     = attr("aria-pressed")
 
   private def favButton(variant: Variant, favCount: Int)(implicit ctx: Context) = {
-    val isFav           = ctx.me.exists(_.favVariants contains variant.key)
-    def nb(n: Int)      = if (n > 0) n.toString else ""
-    def nbTitle(n: Int) = if (n > 0) trans.nbPlayersFavouriteThisGame.pluralSameTxt(n) else ""
-    val alt             = favCount + (if (isFav) -1 else 1)
-    val count           = span(
-      cls                    := "library-fav__count",
-      title                  := nbTitle(favCount),
-      dataAlt                := nb(alt),
-      attr("data-alt-title") := nbTitle(alt)
+    val isFav      = ctx.me.exists(_.favVariants contains variant.key)
+    def nb(n: Int) = trans.nbFavourites.pluralSameTxt(n)
+    val count      = span(
+      cls     := "library-fav__count",
+      dataAlt := nb(favCount + (if (isFav) -1 else 1))
     )(nb(favCount))
+    def action(on: Boolean) =
+      span(cls := "library-fav__action")(
+        favStar(on),
+        span(cls := "library-fav__label")(if (on) trans.remove() else trans.add())
+      )
     if (ctx.isAuth)
       button(
-        tpe              := "button",
-        cls              := "library-fav",
-        ariaPressed      := isFav.toString,
-        dataUrl          := routes.Favourites.variant(variant.key).url,
-        attr("data-on")  := trans.inYourFavourites.txt(),
-        attr("data-off") := trans.addToFavourites.txt()
-      )(
-        favStar(isFav),
-        span(cls := "library-fav__label")(if (isFav) trans.inYourFavourites() else trans.addToFavourites()),
-        count
-      )
+        tpe             := "button",
+        cls             := "library-fav",
+        ariaPressed     := isFav.toString,
+        title           := (if (isFav) trans.removeFromFavourites.txt() else trans.addToFavourites.txt()),
+        dataUrl         := routes.Favourites.variant(variant.key).url,
+        dataAdd         := trans.add.txt(),
+        dataRemove      := trans.remove.txt(),
+        dataAddTitle    := trans.addToFavourites.txt(),
+        dataRemoveTitle := trans.removeFromFavourites.txt()
+      )(count, action(isFav))
     else
-      a(cls := "library-fav", href := s"${routes.Auth.login}?referrer=${ctx.req.path}")(
-        favStar(false),
-        span(cls := "library-fav__label")(trans.addToFavourites()),
-        count
-      )
+      a(
+        cls   := "library-fav",
+        title := trans.addToFavourites.txt(),
+        href  := s"${routes.Auth.login}?referrer=${ctx.req.path}"
+      )(count, action(false))
   }
 
   private def userTopPerf(users: List[User.LightPerf], officialTeam: Option[bits.OfficialTeam])(implicit
@@ -370,15 +375,20 @@ object show {
       }
     )
 
-  private def mostActive(c: bits.Community)(implicit ctx: Context) =
+  private def activePlayers(c: bits.Community)(implicit ctx: Context) =
     c.active.nonEmpty.option(
       div(cls := "leaderboards library__active")(
         div(cls := "color-choice title")(
           div(dataIcon := "r"),
-          h2(trans.mostActiveInThePastYear()),
+          h2(trans.activePlayers()),
           div(" ")
         ),
-        ol(c.active.map { player => li(userIdLink(player.userId.some), player.nb.localize) }),
+        ol(c.active.map { p =>
+          li(
+            userIdLink(p.userId.some),
+            span(title := trans.ratedGamesPlayed.txt())(s"#${p.count}")
+          )
+        }),
         c.latest.map { l =>
           p(cls := "library__active__latest")(
             trans.latestToFavouriteIt(userIdLink(l.u.some)),
@@ -386,6 +396,27 @@ object show {
             momentFromNow(l.at)
           )
         }
+      )
+    )
+
+  private def recentGames(c: bits.Community)(implicit ctx: Context) =
+    c.recent.nonEmpty.option(
+      div(cls := "leaderboards library__recent")(
+        div(cls := "color-choice title")(
+          div(dataIcon := "p"),
+          h2(trans.recentGames()),
+          div(" ")
+        ),
+        ol(c.recent.map { g =>
+          li(
+            a(cls := "glpt", href := gameLink(Pov.naturalOrientation(g)))(
+              span(g.p1Player.userId.fold("?")(usernameOrId)),
+              strong(gameResult(g)),
+              span(g.p2Player.userId.fold("?")(usernameOrId)),
+              momentFromNow(g.updatedAt)
+            )
+          )
+        })
       )
     )
 

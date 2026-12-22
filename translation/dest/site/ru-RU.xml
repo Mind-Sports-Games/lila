@@ -1011,14 +1011,16 @@
   <string name="officialTeam">Официальный клуб</string>
   <string name="joinTheOfficialTeam">Вступить в официальный клуб</string>
   <string name="addToFavourites">Добавить в избранное</string>
-  <plurals name="nbPlayersFavouriteThisGame">
-    <item quantity="one">%s игрок добавил эту игру в избранное</item>
-    <item quantity="few">%s игрока добавили эту игру в избранное</item>
-    <item quantity="many">%s игроков добавили эту игру в избранное</item>
-    <item quantity="other">%s игроков добавили эту игру в избранное</item>
+  <string name="removeFromFavourites">Убрать из избранного</string>
+  <plurals name="nbFavourites">
+    <item quantity="one">%s в избранном</item>
+    <item quantity="few">%s в избранном</item>
+    <item quantity="many">%s в избранном</item>
+    <item quantity="other">%s в избранном</item>
   </plurals>
-  <string name="inYourFavourites">В вашем избранном</string>
+  <string name="add">Добавить</string>
+  <string name="remove">Убрать</string>
   <string name="latestToFavouriteIt">Последним добавил в избранное: %s</string>
-  <string name="mostActiveInThePastYear">Самые активные (за год)</string>
+  <string name="ratedGamesPlayed">Сыграно рейтинговых партий</string>
   <string name="recentTournamentWinners">Недавние победители турниров</string>
 </resources>

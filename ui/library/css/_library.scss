@@ -29,7 +29,7 @@
   }
 
   .library-back {
-    color: $c-color-choice-font-default;
+    color: inherit;
     &:hover::before {
       font-weight: bold;
     }
@@ -68,7 +68,7 @@
       display: flex;
       margin-bottom: 0.5em;
       justify-content: space-evenly;
-      border-top: 1px solid $c-color-choice-font-default;
+      border-top: 1px solid;
       padding-top: 0.5em;
       a {
         display: inline-block;
@@ -356,6 +356,7 @@
 
       &.button.button-color-choice {
         text-transform: initial;
+        white-space: normal;
       }
 
       &.fav::after {
@@ -553,13 +554,14 @@
     }
 
     @include breakpoint($mq-small) {
-      max-width: 1100px;
+      max-width: 1200px;
 
       .start {
         text-align: center;
       }
 
       .library__live {
+        max-width: 950px;
         display: grid;
         grid-template-columns: 1fr 1fr;
         column-gap: 1em;
@@ -598,14 +600,24 @@
           max-width: 100%;
           margin-bottom: 0;
         }
+
+        // the tournaments table carries its block's class, and so its bottom margin too
+        table.tournaments {
+          margin-bottom: 0;
+        }
+
+        // beside the open tournaments, whose rows stand taller, the recent games take their height: five
+        // rows, as many as LibraryRecentGames shows, so fewer games still line up
+        .library__recent:nth-child(odd):has(+ .tournaments) ol {
+          flex: 1 1 auto;
+          grid-template-rows: repeat(5, 1fr);
+        }
       }
 
       // the studies come last: beside another block they take its height and scroll, alone on their
       // row they run full width at their own height
-      @include breakpoint($mq-not-x-large) {
-        .library__studies:nth-child(even) {
-          @include library-studies-beside;
-        }
+      .library__studies:nth-child(even) {
+        @include library-studies-beside;
       }
 
       .library-stats-table,
@@ -614,31 +626,17 @@
       }
     }
 
-    // three columns: the page takes the whole main column
-    @include breakpoint($mq-x-large) {
-      max-width: none;
-
-      .library__blocks > div {
-        flex-basis: calc((100% - 2em) / 3);
-        min-width: 0;
-      }
-
-      // a third of the row is narrower than the longest tournament line: the name gives way
-      .tournaments td.name {
-        width: 100%;
-        max-width: 0;
-      }
-
-      .library__studies:not(:nth-child(3n + 1)) {
-        @include library-studies-beside;
-      }
-    }
-
     .library-title {
       @include fluid-size('font-size', 20px, 40px);
 
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.5em;
+
+      @include breakpoint($mq-xx-small) {
+        grid-template-columns: 1fr auto 1fr;
+      }
 
       h1 {
         margin: 0;
@@ -647,8 +645,11 @@
         text-align: center;
       }
 
-      .library-back {
+      &__side {
         justify-self: start;
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
       }
 
       &__icon {
@@ -656,50 +657,42 @@
       }
     }
 
-    .library-header__fav {
-      display: flex;
-      justify-content: center;
-      padding: 0 1em;
-      margin-bottom: 0.7em;
-    }
-
     .library-fav {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4em;
-      padding: 0.3em 1.1em;
-      border: 1px solid fade-out($c-color-choice-font-default, 0.4);
-      border-radius: 999px;
+      display: flex;
+      flex-flow: column;
+      align-items: flex-start;
+      padding: 0;
+      border: none;
       background: none;
-      color: $c-color-choice-font-default;
+      color: inherit;
+      font-size: 1rem;
       font-weight: normal;
+      line-height: 1.4;
+      white-space: nowrap;
       cursor: pointer;
 
-      @include transition(background);
+      &__count {
+        opacity: 0.85;
+      }
+
+      &__action {
+        display: flex;
+        align-items: center;
+        gap: 0.3em;
+      }
 
       .fav-star {
         color: inherit;
 
         &::before {
-          font-size: 1.2em;
+          font-size: 1.1em;
         }
       }
 
-      // a touch screen keeps :hover after a tap, so only a real pointer gets it
       @media (hover: hover) {
-        &:hover {
-          background: fade-out($c-color-choice-font-default, 0.9);
+        &:hover .library-fav__label {
+          text-decoration: underline;
         }
-      }
-
-      &[aria-pressed='true'] {
-        background: fade-out($c-color-choice-font-default, 0.82);
-      }
-
-      &__count:not(:empty)::before {
-        content: '·';
-        margin-right: 0.4em;
-        font-size: 1em;
       }
     }
   }
@@ -771,5 +764,74 @@
     padding: 0.7em 1em;
     border-top: $border;
     color: $c-font-dim;
+  }
+
+  // one grid for the whole list, so the scores line up whatever the names
+  .library__recent {
+    display: flex;
+    flex-flow: column;
+
+    ol {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+      column-gap: 0.6em;
+    }
+
+    li,
+    a {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      column-gap: 0.6em;
+      align-items: baseline;
+    }
+
+    li {
+      padding: 0;
+    }
+
+    // the mini board opens only when the link itself is under the pointer, and closes once the pointer
+    // leaves the link's box less its padding: the padding goes on the cells instead
+    a {
+      align-self: stretch;
+      align-content: center;
+      color: $c-font;
+
+      &:hover {
+        background: $c-bg-zebra2;
+        color: $c-link;
+      }
+
+      > * {
+        padding: 0.7rem 0;
+        pointer-events: none;
+      }
+
+      > :first-child {
+        padding-left: 0.5rem;
+      }
+
+      > :last-child {
+        padding-right: 1.2rem;
+      }
+    }
+
+    span {
+      @extend %ellipsis;
+
+      &:first-child {
+        text-align: right;
+      }
+    }
+
+    strong {
+      text-align: center;
+    }
+
+    time {
+      padding-left: 1em;
+      text-align: right;
+      color: $c-font-dim;
+    }
   }
 }

@@ -88,8 +88,9 @@ object bits {
 
   case class Community(
       favCount: Int,
-      active: List[lila.game.LibraryStats.ActivePlayer],
-      latest: Option[lila.user.FavVariantLatest.Entry]
+      active: List[lila.user.User.IdCount],
+      latest: Option[lila.user.FavVariantLatest.Entry],
+      recent: List[lila.game.Game]
   )
 
   def officialTeamName(variant: Variant): Option[String] =

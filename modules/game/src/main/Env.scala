@@ -63,7 +63,14 @@ final class Env(
 
   lazy val favoriteOpponents = wire[FavoriteOpponents]
 
-  lazy val libraryStats = new LibraryStats(db(config.gameColl), userRepo, cacheApi, mongoCache)
+  lazy val libraryStats = new LibraryStats(db(config.gameColl), userRepo, cacheApi)
+
+  lazy val libraryRecentGames =
+    new LibraryRecentGames(db(CollName("library_recent_game")), gameRepo, userRepo, cacheApi)
+
+  lila.common.Bus.subscribeFun("finishGame") { case actorApi.FinishGame(game, Some(p1), Some(p2)) =>
+    libraryRecentGames.record(game, p1, p2).logFailure(logger).discard
+  }
 
   lazy val rematches = Rematches(
     lila.memo.CacheApi.scaffeineNoScheduler

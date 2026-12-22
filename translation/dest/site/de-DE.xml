@@ -938,12 +938,14 @@
   <string name="officialTeam">Offizielles Team</string>
   <string name="joinTheOfficialTeam">Tritt dem offiziellen Team bei</string>
   <string name="addToFavourites">Zu Favoriten hinzufügen</string>
-  <plurals name="nbPlayersFavouriteThisGame">
-    <item quantity="one">%s Spieler hat dieses Spiel als Favorit</item>
-    <item quantity="other">%s Spieler haben dieses Spiel als Favorit</item>
+  <string name="removeFromFavourites">Aus Favoriten entfernen</string>
+  <plurals name="nbFavourites">
+    <item quantity="one">%s Favorit</item>
+    <item quantity="other">%s Favoriten</item>
   </plurals>
-  <string name="inYourFavourites">In deinen Favoriten</string>
+  <string name="add">Hinzufügen</string>
+  <string name="remove">Entfernen</string>
   <string name="latestToFavouriteIt">Zuletzt als Favorit markiert von: %s</string>
-  <string name="mostActiveInThePastYear">Die Aktivsten (12 Monate)</string>
+  <string name="ratedGamesPlayed">Gespielte gewertete Partien</string>
   <string name="recentTournamentWinners">Neueste Turniersieger</string>
 </resources>
