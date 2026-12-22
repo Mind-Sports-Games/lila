@@ -595,8 +595,10 @@
         gap: 1em;
         margin-bottom: 1em;
 
+        // no block may be wider than half a row: the nth-child rules count on two to a row
         > div {
           flex: 1 1 calc(50% - 0.5em);
+          min-width: 0;
           max-width: 100%;
           margin-bottom: 0;
         }
@@ -604,6 +606,11 @@
         // the tournaments table carries its block's class, and so its bottom margin too
         table.tournaments {
           margin-bottom: 0;
+        }
+
+        .tournaments td.name {
+          width: 100%;
+          max-width: 0;
         }
 
         // beside the open tournaments, whose rows stand taller, the recent games take their height: five
