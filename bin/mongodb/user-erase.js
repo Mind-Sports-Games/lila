@@ -15,8 +15,8 @@
 //
 // Assumes study and puzzle collections live in this same database
 //
-// Several lookups (every chat, activity follows, perf stats, eval cache, pairings, reports) have no
-// index, so a run against production can take minutes.
+// Several lookups (every chat, one pass over every study chapter, activity follows, perf stats,
+// eval cache, pairings, reports) have no index, so a run against production can take minutes.
 //
 // Any new collection or field holding a user id must be added here.
 
@@ -103,6 +103,19 @@ function stripUserLines(label, coll, field) {
   show(label, n);
 }
 
+// The username as a whole word, in any case: "bob" matches "Bob vs Alice" and "bob's Study", not "bobby".
+// A username can also be an ordinary word, so this is only applied to names known to be about the player.
+const nameWord = `(^|[^a-z0-9_-])${escaped}`;
+const nameFilter = new RegExp(`${nameWord}([^a-z0-9_-]|$)`, 'i');
+const nameReplace = new RegExp(`${nameWord}(?=[^a-z0-9_-]|$)`, 'gi');
+const anonymiseName = name => name.replace(nameReplace, '$1Anonymous');
+
+function showRenames(label, renames) {
+  show(label, renames.length);
+  renames.slice(0, 50).forEach(r => print(`             ${JSON.stringify(r.from)} -> ${JSON.stringify(r.to)}`));
+  if (renames.length > 50) print(`             ... and ${renames.length - 50} more`);
+}
+
 // ---- Chats: every line the player wrote, in any chat (games, tournaments, studies, teams...)
 
 print('-- chats');
@@ -112,7 +125,8 @@ update('chats: lines removed', 'chat', { l: chatLine }, { $pull: { l: chatLine }
 // ---- Games
 
 print('-- games');
-update('games: winner id unset', 'game5', { us: uid, wid: uid }, { $unset: { wid: true } });
+// Blanked like us, not unset: the opponent's loss and draw filters read a missing wid as no winner.
+update('games: winner id blanked', 'game5', { us: uid, wid: uid }, { $set: { wid: '' } });
 update('games: playing id pulled', 'game5', { pl: uid }, { $pull: { pl: uid } });
 update('games: importer unset', 'game5', { 'pgni.user': uid }, { $unset: { 'pgni.user': true } });
 update('games: player id blanked (ratings kept)', 'game5', { us: uid }, { $set: { 'us.$': '' } });
@@ -226,10 +240,25 @@ update('forum topics: author to ghost', 'f_topic', { userId: uid }, { $set: { us
 // ---- Studies
 
 print('-- studies');
-const memberStudyIds = db.study.distinct('_id', { $or: [{ uids: uid }, { ownerId: uid }] });
 const privateStudyIds = db.study.distinct('_id', { ownerId: uid, visibility: 'private' });
 remove('private study chapters', 'study_chapter_flat', { studyId: { $in: privateStudyIds } });
 remove('private studies', 'study', { _id: { $in: privateStudyIds } });
+
+// Only the player's own studies: new ones are named "<username>'s Study".
+const studyRenames = [];
+db.study.find({ ownerId: uid, name: nameFilter }, { name: 1 }).forEach(s => {
+  const to = anonymiseName(s.name);
+  if (to !== s.name) studyRenames.push({ _id: s._id, from: s.name, to });
+});
+if (commit) studyRenames.forEach(r => db.study.updateOne({ _id: r._id }, { $set: { name: r.to } }));
+showRenames('studies: player name in own study name to Anonymous', studyRenames);
+if (commit)
+  leftovers.push({
+    label: 'study names',
+    coll: 'study',
+    filter: { _id: { $in: studyRenames.map(r => r._id) }, name: nameFilter },
+  });
+
 update('studies: owner to ghost', 'study', { ownerId: uid }, { $set: { ownerId: ghost } });
 update(
   'studies: membership removed',
@@ -240,7 +269,21 @@ update(
 update('studies: like removed', 'study', { likers: uid }, { $pull: { likers: uid }, $inc: { likes: -1 } });
 update('study chapters: owner to ghost', 'study_chapter_flat', { ownerId: uid }, { $set: { ownerId: ghost } });
 
-// Comment authors are { id, name } objects deep in each chapter's tree; only members can comment.
+// One pass over every chapter, in any study, for the two things that hold the player outside their
+// own studies. Comment authors are { id, name } objects in the co array of each node of the root:
+// comments outlive membership and are copied into clones. A chapter made from the player's game
+// copies their name into its P1/P2 tags and its name ("bob - alice").
+const playerTag = new RegExp(`^P[12]:${escaped}$`, 'i');
+function chaptersAboutPlayer() {
+  return db.study_chapter_flat
+    .aggregate([
+      { $project: { tags: 1, nodes: { $objectToArray: '$root' } } },
+      { $match: { $or: [{ tags: playerTag }, { 'nodes.v.co.by.id': uid }] } },
+      { $project: { _id: 1 } },
+    ])
+    .toArray()
+    .map(c => c._id);
+}
 function ghostCommentAuthors(node) {
   if (Array.isArray(node)) return node.reduce((n, x) => n + ghostCommentAuthors(x), 0);
   if (!node || typeof node !== 'object' || node instanceof Date) return 0;
@@ -252,43 +295,30 @@ function ghostCommentAuthors(node) {
   for (const k in node) if (k !== 'by') n += ghostCommentAuthors(node[k]);
   return n;
 }
-const remainingStudyIds = memberStudyIds.filter(id => !privateStudyIds.includes(id));
 let comments = 0;
-db.study_chapter_flat.find({ studyId: { $in: remainingStudyIds } }).forEach(chapter => {
-  const n = ghostCommentAuthors(chapter);
-  if (n && commit) db.study_chapter_flat.replaceOne({ _id: chapter._id }, chapter);
+let taggedChapters = 0;
+const chapterRenames = [];
+db.study_chapter_flat.find({ _id: { $in: chaptersAboutPlayer() } }, { root: 1, tags: 1, name: 1 }).forEach(chapter => {
+  const set = {};
+  const n = ghostCommentAuthors(chapter.root);
+  if (n) set.root = chapter.root;
   comments += n;
+  const tags = chapter.tags || [];
+  if (tags.some(t => playerTag.test(t))) {
+    set.tags = tags.map(t => (playerTag.test(t) ? `${t.slice(0, 3)}Anonymous` : t));
+    taggedChapters++;
+    const name = anonymiseName(chapter.name);
+    if (name !== chapter.name) {
+      set.name = name;
+      chapterRenames.push({ from: chapter.name, to: name });
+    }
+  }
+  if (commit && Object.keys(set).length) db.study_chapter_flat.updateOne({ _id: chapter._id }, { $set: set });
 });
 show('study comments: author to ghost', comments);
-
-// Chapters made from a game copy the players' names as text into the name and PGN tags,
-// in any study, not only the player's own.
-const playerTag = new RegExp(`^P[12]:${uid}$`, 'i');
-update('study chapters: player tag to Anonymous', 'study_chapter_flat', { tags: playerTag }, [
-  {
-    $set: {
-      tags: {
-        $map: {
-          input: '$tags',
-          as: 't',
-          in: {
-            $cond: [
-              { $regexMatch: { input: '$$t', regex: playerTag } },
-              { $concat: [{ $substrCP: ['$$t', 0, 3] }, 'Anonymous'] },
-              '$$t',
-            ],
-          },
-        },
-      },
-    },
-  },
-]);
-update(
-  'study chapters: player name in chapter name to Anonymous',
-  'study_chapter_flat',
-  { name: new RegExp(`(^|[^a-z0-9_-])${uid}([^a-z0-9_-]|$)`, 'i') },
-  [{ $set: { name: { $replaceAll: { input: '$name', find: user.username, replacement: 'Anonymous' } } } }],
-);
+show('study chapters from their games: player tag to Anonymous', taggedChapters);
+showRenames('study chapters from their games: player name in chapter name to Anonymous', chapterRenames);
+if (commit) leftovers.push({ label: 'study comments and player tags', count: () => chaptersAboutPlayer().length });
 remove('study topics', 'study_user_topic', { _id: uid });
 
 // ---- Teams
@@ -471,7 +501,7 @@ if (dirty) {
 if (commit) {
   print('\n-- leftover check');
   const left = leftovers
-    .map(({ label, coll, filter }) => [label, db[coll].countDocuments(filter)])
+    .map(({ label, coll, filter, count }) => [label, count ? count() : db[coll].countDocuments(filter)])
     .filter(([, n]) => n > 0);
   left.forEach(([label, n]) => print(`LEFT  ${String(n).padStart(7)}  ${label}`));
   print(left.length ? '\nSome records still reference the player: check above.' : 'none');
