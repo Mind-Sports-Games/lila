@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">%s さん playstrategy.org のアカウントご確認を</string>
+  <string name="emailConfirm_hello">%s さん、こんにちは。</string>
   <string name="emailConfirm_click">リンクをクリックして PlayStrategy のアカウントを有効化してください。</string>
+  <string name="emailConfirm_thanks">PlayStrategy にご登録いただきありがとうございます！</string>
   <string name="emailConfirm_ignore">もし PlayStrategy に登録した覚えがなければ、無視して大丈夫です。</string>
   <string name="passwordReset_subject">%s さん、playstrategy.org のパスワードをリセットして</string>
   <string name="passwordReset_intro">あなたの PlayStrategy アカウントのパスワード変更申請を受信しました。</string>
@@ -10,11 +12,25 @@
   <string name="emailChange_intro">あなたはメールアドレスの変更を申請しました。</string>
   <string name="emailChange_click">このメールアドレスが利用できると確認するため、下のリンクをクリックしてください。</string>
   <string name="welcome_subject">%s さん PlayStrategy.org へようこそ</string>
-  <string name="welcome_text">https://playstrategy.org にアカウントを作成しました。
-プロフィールページは %1$s です。%2$s でさまざまな設定ができます。
-お楽しみください、そしてあなたの駒が相手のキングに迫れますように！</string>
+  <string name="welcome_intro">%s さん、PlayStrategy へようこそ！</string>
+  <string name="welcome_suggestions">アカウントの準備ができました。まずはこんなことから始めてみませんか：</string>
+  <string name="welcome_profile">%sを充実させましょう：国旗と、自己紹介または本名</string>
+  <string name="welcome_profileLink">プロフィール</string>
+  <string name="welcome_learnGames">%sを覚える</string>
+  <string name="welcome_learnGamesLink">新しいゲーム</string>
+  <string name="welcome_team">%sに参加する</string>
+  <string name="welcome_teamLink">チーム</string>
+  <string name="welcome_playGames">ライブ対局や通信対局を%s</string>
+  <string name="welcome_playGamesLink">楽しむ</string>
+  <string name="welcome_tournaments">%sに参加して、シールド獲得を目指す</string>
+  <string name="welcome_tournamentsLink">トーナメント</string>
+  <string name="welcome_study">対局を%1$sして、%2$sで知識を共有する</string>
+  <string name="welcome_studyAnalyseLink">分析</string>
+  <string name="welcome_studyLink">研究</string>
+  <string name="welcome_haveFun">サイトの探索をお楽しみください！</string>
   <string name="logInToPlayStrategy">%s さん playstrategy.org にログインをどうぞ</string>
   <string name="common_orPaste">（クリックでうまくいかない場合、URLをブラウザにペーストしてください）</string>
+  <string name="common_signature">PlayStrategy チーム</string>
   <string name="common_note">これは %s のご利用に関するメールです。</string>
   <string name="common_contact">当方へのご連絡には %s をお使いください。</string>
 </resources>

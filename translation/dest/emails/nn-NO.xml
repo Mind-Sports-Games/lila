@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">Stadfest playstrategy.org-kontoen din, %s</string>
   <string name="emailConfirm_click">Trykk på lenkja for å aktivere PlayStrategy-kontoen:</string>
+  <string name="emailConfirm_thanks">Takk for at du oppretta ein konto hos PlayStrategy!</string>
   <string name="emailConfirm_ignore">Om du ikkje har registrert deg på PlayStrategy, kan du trygt sjå bort frå denne meldinga.</string>
   <string name="passwordReset_subject">Attendestill playstrategy.org-passordet ditt, %s</string>
   <string name="passwordReset_intro">Me har mottatt ein førespurnad om å attendestilla passordet for kontoen din.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Du har bede om å få endra e-postadressen din.</string>
   <string name="emailChange_click">Klikk på lenka nedanfor for å stadfeste at du har tilgang til denne e-posten:</string>
   <string name="welcome_subject">Velkomen til playstrategy.org, %s</string>
-  <string name="welcome_text">Du har oppretta ein konto hos https://playstrategy.org.
-
-Her finn du profilsida di: %1$s. Du kan tilpasse den på %2$s.
-
-Ha det kjekt, og må brikkene dine alltid finne vegen til motspelarens konge!</string>
   <string name="logInToPlayStrategy">Logg inn på playstrategy.org, %s</string>
   <string name="common_orPaste">(Fungerar det ikkje å klikke? Prøv å lime den inn i nettlesaren!)</string>
   <string name="common_note">Dette er ein service-e-post i samband med bruken din av %s.</string>

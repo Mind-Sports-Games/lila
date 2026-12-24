@@ -221,8 +221,25 @@ final class Auth(
       ctx: Context
   ): Funit = {
     garbageCollect(user, email)
-    if (sendWelcomeEmail) env.security.automaticEmail.welcome(user, email)
+    if (sendWelcomeEmail) env.security.automaticEmail.welcome(user, email, welcomeSuggestions)
     env.pref.api.saveNewUserPrefs(user, ctx.req)
+  }
+
+  private val welcomeSuggestions = {
+    import lila.i18n.I18nKeys.emails
+    import lila.security.AutomaticEmail.Suggestion
+    List(
+      Suggestion(emails.welcome_profile, emails.welcome_profileLink -> routes.Account.profile.url),
+      Suggestion(emails.welcome_learnGames, emails.welcome_learnGamesLink -> routes.Page.variantHome.url),
+      Suggestion(emails.welcome_team, emails.welcome_teamLink -> routes.Team.all(1).url),
+      Suggestion(emails.welcome_playGames, emails.welcome_playGamesLink -> s"${routes.Lobby.home}#game"),
+      Suggestion(emails.welcome_tournaments, emails.welcome_tournamentsLink -> routes.Tournament.home.url),
+      Suggestion(
+        emails.welcome_study,
+        emails.welcome_studyAnalyseLink -> routes.UserAnalysis.index.url,
+        emails.welcome_studyLink        -> routes.Page.whatAreStudies.url
+      )
+    )
   }
 
   private def garbageCollect(user: UserModel, email: EmailAddress)(implicit ctx: Context) =

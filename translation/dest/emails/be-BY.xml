@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">%s, пацвердзіце ваш уліковы запіс на playstrategy.org</string>
   <string name="emailConfirm_click">Націсніце на спасылку, каб актываваць уліковы запіс PlayStrategy:</string>
+  <string name="emailConfirm_thanks">Дзякуем за рэгістрацыю ў PlayStrategy!</string>
   <string name="emailConfirm_ignore">Калі вы не рэгістраваліся на PlayStrategy, проста праігнаруйце гэты ліст.</string>
   <string name="passwordReset_subject">%s, вы скідваеце ваш пароль на playstrategy.org</string>
   <string name="passwordReset_intro">Мы атрымалі запыт на скід пароля для вашага ўліковага запісу.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Мы атрымалі запыт на змену вашага адраса электроннай пошты.</string>
   <string name="emailChange_click">Каб пацвердзіць змену адрасу, перайдзіце па гэтай спасылцы:</string>
   <string name="welcome_subject">Вітаем вас на playstrategy.org, %s</string>
-  <string name="welcome_text">Ваш уліковы запіс на https://playstrategy.org быў паспяхова створаны.
-
-Гэта старонка вашага профілю: %1$s. Вы можаце наладзіць профіль на %2$s.
-
-Весяліцеся! Няхай вашыя фігуры заўсёды знойдуць шлях да караля суперніка!</string>
   <string name="logInToPlayStrategy">Уваход на playstrategy.org, %s</string>
   <string name="common_orPaste">(Не атрымліваецца пстрыкнуць па спасылцы? Паспрабуйце ўставіць яе ў адрасны радок!)</string>
   <string name="common_note">Гэта службовы ліст ад %s.</string>

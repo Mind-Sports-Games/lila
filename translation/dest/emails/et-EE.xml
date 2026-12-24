@@ -10,9 +10,6 @@
   <string name="emailChange_intro">Te olete teinud päringu oma e-posti aadressi muutmiseks.</string>
   <string name="emailChange_click">Et kinnitada et teil on sellele emaili aadressile ligipääs, palun vajutage allolevale lingile</string>
   <string name="welcome_subject">Tere tulemast playstrategy.org-i, %s</string>
-  <string name="welcome_text">Olete edukalt loonud kasutaja keskkonda https://playstrategy.org.
-Siin on sinu profiil: %1$s. Saad seda kohandada siin %2$s.
-Veeda mõnusalt aega, ning et sinu vigurid leiaksid tee vastase kuningani!</string>
   <string name="logInToPlayStrategy">Logi sisse PlayStrategy.org\'i, %s</string>
   <string name="common_orPaste">(Klikkimine ei tööta? Proovi kleepida see oma brauserisse!)</string>
   <string name="common_note">See on meil, mis on seotud sinu tegevusega lehel %s.</string>

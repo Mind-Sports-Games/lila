@@ -10,9 +10,6 @@
   <string name="emailChange_intro">Jūs esat pieprasījis nomainīt savu e-pasta adresi.</string>
   <string name="emailChange_click">Lai apstiprinātu, ka jums ir pieeja šim e-pastam, lūdzu, noklikšķiniet uz šīs saites:</string>
   <string name="welcome_subject">Laipni lūdzam playstrategy.org, %s</string>
-  <string name="welcome_text">Esat veiksmīgi izveidojis savu kontu https://playstrategy.org.
-Jūsu profila lapa ir atrodama šeit: %1$s. Varat to pielāgot šeit: %2$s.
-Lai izdodas, un lai jūsu figūras vienmēr atrod ceļu līdz pretinieka karalim!</string>
   <string name="logInToPlayStrategy">Ienāciet playstrategy.org, %s</string>
   <string name="common_orPaste">(Noklikšķinot nedarbojas? Pamēģiniet iekopēt to savā pārlūkprogrammā!)</string>
   <string name="common_note">Šis ir apkalpojošais e-pasta paziņojums saistībā ar %s lietošanu.</string>

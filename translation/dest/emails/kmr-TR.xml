@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">Hesaba xwe ya playstrategy.org-ê bipejirîne, %s</string>
   <string name="emailConfirm_click">Ji bo aktîvkirina hesaba xwe ya PlayStrategyê bitikîne vir:</string>
+  <string name="emailConfirm_thanks">Spas ji bo qeydkirina te ya li PlayStrategy ê!</string>
   <string name="emailConfirm_ignore">Ger te xwe qeydê PlayStrategyê nekiribe tu dikarî guh nedî vê peyama me.</string>
   <string name="passwordReset_subject">Pêborîna xwe ya playstrategy.org-ê nû bike, %s</string>
   <string name="passwordReset_intro">Em daxwazekê wergirtin ji bo nûkirina pêborîna hesaba te.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Te guherandina epeyama xwe daxwaz kiriye ki me.</string>
   <string name="emailChange_click">Ji bo tesdîqkirina gihîna xwe ya li vê epeyamê, ji kerema xwe bitikîne lînka li jêr:</string>
   <string name="welcome_subject">Tı bi xêr hatî playstrategy.org-ê, %s</string>
-  <string name="welcome_text">Te hesaba xwe bi awayekî serkeftî çêkir li ser https://playstrategy.org/.
-
-Vayê ev rûpela te ya profîlê ye: %1$s. Tu dikarî wê taybet bikî li ser %2$s.
-
-Dilê te xweş be, û bila kabikên te hertim rêya şahê dijbera te bibîne!</string>
   <string name="logInToPlayStrategy">Têkeve playstrategy.org ê, %s</string>
   <string name="common_orPaste">(Tikandin bi kêr nayê? Biceribîne ku wê li geroka xwe bizeliqînî!)</string>
   <string name="common_note">Ev epeyameke xizmetê yê eleqedarî bikaranîna te ya %s (y)e.</string>

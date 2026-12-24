@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">ยืนยันบัญชี playstrategy.org ของคุณ, %s</string>
   <string name="emailConfirm_click">คลิกที่ลิงก์เพื่อเปิดใช้งานบัญชี playstrategy ของคุณ:</string>
+  <string name="emailConfirm_thanks">ขอบคุณที่ลงทะเบียนกับ PlayStrategy</string>
   <string name="emailConfirm_ignore">ถ้าคุณไม่ได้ลงทะเบียนกับ PlayStrategy คุณสามารถเพิกเฉยต่อข้อความนี้ได้อย่างปลอดภัย</string>
   <string name="passwordReset_subject">ตั้งรหัสผ่าน playstrategy.org ใหม่, %s</string>
   <string name="passwordReset_intro">เราได้รับการร้องขอเพื่อตั้งรหัสผ่านใหม่สำหรับบัญชีของคุณ</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">คุณได้ร้องขอเปลี่ยนแปลงที่อยู่อีเมลของคุณ</string>
   <string name="emailChange_click">เพื่อยืนยันว่าคุณได้เข้าถึงอีเมลนี้ กรุณาคลิกที่ลิงก์ด้านล่าง:</string>
   <string name="welcome_subject">ยินดีต้อนรับสู่ playstrategy.org, %s</string>
-  <string name="welcome_text">คุณได้สร้างบัญชีของคุณที่ https://playstrategy.org สำเร็จแล้ว
-
-นี่คือหน้าประวัติประจำตัวของคุณ: %1$s ซึ่งคุณสามารถปรับเปลี่ยนมันได้เองที่ %2$s
-
-ขอให้สนุก และหวังว่าหมากของคุณจะพบหนทางไปสู่คิงของคู่แข่งของคุณเสมอ!</string>
   <string name="logInToPlayStrategy">เข้าสู่ระบบ playstrategy.org, %s</string>
   <string name="common_orPaste">(การคลิกไม่ทำงาน? ลองวางมันลงในเบราว์เซอร์ของคุณดูสิ!)</string>
   <string name="common_note">นี่คืออีเมลบริการที่เกี่ยวข้องกับการใช้ %s ของคุณ</string>

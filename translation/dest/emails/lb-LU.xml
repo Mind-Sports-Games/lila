@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Du hues eng Ufro gemaach, fir deng E-Mail-Adress z\'änneren.</string>
   <string name="emailChange_click">Fir ze bestätegen, dass du Zougang op dës E-Mail hues, dréck op de Link ënnen:</string>
   <string name="welcome_subject">Wëllkomm op playstrategy.org, %s</string>
-  <string name="welcome_text">D\'Erstelle vun dengem Kont op https://playstrategy.org war erfollegräich.
-
-Hei ass deng Profilsäit: %1$s. Du kanns se hei personaliséieren: %2$s.
-
-Vill Spaass an Erfolleg!</string>
   <string name="logInToPlayStrategy">Logg dech op playstrategy.org an, %s</string>
   <string name="common_orPaste">(Klicke funktionnéiert net? Probéier de Link an däi Browser ze kopéieren!)</string>
   <string name="common_note">Dëst ass e Service-Mail a Bezuch op däi Kont bei %s.</string>

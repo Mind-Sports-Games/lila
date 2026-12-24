@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Ды бафарстай дæ посты ивынад.</string>
   <string name="emailChange_click">Цæмæй дæ пост сфидар кæнай, æрæлхъив уыцы дæнцæгыл:</string>
   <string name="welcome_subject">Æгас цу playstrategy.org-мæ, %s</string>
-  <string name="welcome_text">Æнтыстджынæй дæ playstrategy.org аккаунт сарæзтай.
-
-Мæнæ ам ис дæ профилы фарс: %1$s. Сфæлындын æй дæ бон у %2$s.
-
-Хъæлдзаг у, æмæ дæ фигурæтæ ныхмæлæууæджы къаролмæ цæмæй сæ фæндаг æдзухдæр ссарой!</string>
   <string name="logInToPlayStrategy">Бацу playstrategy.org-мæ, %s</string>
   <string name="common_orPaste">(Æлхъивын нæ кусы? Бафæлвар æй дæ браузермæ бавæрын!)</string>
   <string name="common_note">Уый у сервисы фыстæг, дæ %s спайдакæнынмæ баст кæй у, ахæм.</string>

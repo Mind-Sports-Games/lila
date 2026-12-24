@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">%s playstrategy.org hisobingizni tasdiqlang</string>
   <string name="emailConfirm_click">PlayStrategy hisobingizni yoqish uchun quyidagi linkni bosing:</string>
+  <string name="emailConfirm_thanks">PlayStrategyʼda röyxatdan ötganingiz uçun taşakkur!</string>
   <string name="emailConfirm_ignore">Agar siz \"PlayStrategy\" da ro\'yxatdan o\'tmagan bo\'lsangiz, ushbu xabarga beparvo bo\'lishingiz mumkin.</string>
   <string name="passwordReset_subject">%s playstrategy.org parolingizni qayta tiklang</string>
   <string name="passwordReset_intro">Biz sizni hisobingizni parolini tashlab yuborishga so\'rov oldik.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Siz emailingizni almashtirishni so\'radingiz.</string>
   <string name="emailChange_click">Ushbu xatga huquqingiz borligini tasdiqlash uchun quyidagi linkni bosing:</string>
   <string name="welcome_subject">%s playstrategy.org ga xush kelibsiz</string>
-  <string name="welcome_text">Https://playstrategy.org da sizni hisobingiz muvaffaqiyatli yaratildi.
-
-%1$s:sizni profil sahifangiz. %2$s da uni shaxsiylashtirishingiz mumkin. 
-
- Omad yor bo\'lsin va doim sizni sipohlaringiz raqibingiz qiroli tomon yo\'l topa olsin:)!</string>
   <string name="logInToPlayStrategy">%s, playstrategy.org ga kiring</string>
   <string name="common_orPaste">(Bosish ishlamayabdimi? Buni browzeringizga qo\'yishga urinib ko\'ring!)</string>
   <string name="common_note">%s ni ishlatishingiz bilan bog\'liq bo\'lgan xizmatchi email manzil.</string>
