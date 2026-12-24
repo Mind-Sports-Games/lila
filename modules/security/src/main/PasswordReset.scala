@@ -34,12 +34,18 @@ $url
 
 ${trans.common_orPaste.txt()}
 
+${trans.common_regards.txt()}
+
+${trans.common_signature.txt()}
+
 ${Mailer.txt.serviceNote}
 """,
           htmlBody = emailMessage(
             pDesc(trans.passwordReset_intro()),
             p(trans.passwordReset_clickOrIgnore()),
             potentialAction(metaName("Reset password"), Mailer.html.url(url)),
+            p(trans.common_regards()),
+            p(trans.common_signature()),
             serviceNote
           ).some
         )

@@ -177,7 +177,7 @@ $regards
     val body =
       s"""Hello,
 
-Following your request, the PlayStrategy account "${user.username} will be fully erased in 24h from now.
+Following your request, the PlayStrategy account "${user.username}" will be fully erased in 24h from now.
 
 $regards
 """
@@ -204,8 +204,10 @@ ${Mailer.txt.serviceNote}
     sendAsPrivateMessageAndEmail(user)(
       subject = _ => "Thank you for supporting PlayStrategy!",
       body = _ =>
-        """Thank you for your donation to PlayStrategy - your patronage directly goes to keeping the site running and new features coming.
-As a small token of our thanks, your account now has the awesome patron wings!"""
+        s"""Thank you for your donation to PlayStrategy - your patronage directly goes to keeping the site running and new features coming.
+As a small token of our thanks, your account now has the awesome patron wings!
+
+$regards"""
     )
 
   def onPatronStop(user: User): Funit =
@@ -215,7 +217,9 @@ As a small token of our thanks, your account now has the awesome patron wings!""
         s"""
 Thank you for your support over the last month. We appreciate all donations.
 If you're still interested in supporting us in other ways, you can see non-financial ways of supporting us here $baseUrl/help/contribute.
-To make a new donation, head to $baseUrl/patron"""
+To make a new donation, head to $baseUrl/patron
+
+$regards"""
     )
 
   private def alsoSendAsPrivateMessage(user: User)(body: Lang => String): String = {

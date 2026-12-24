@@ -33,12 +33,18 @@ $url
 
 ${trans.common_orPaste.txt()}
 
+${trans.common_regards.txt()}
+
+${trans.common_signature.txt()}
+
 ${Mailer.txt.serviceNote}
 """,
           htmlBody = emailMessage(
             pDesc(trans.emailChange_intro()),
             p(trans.emailChange_click()),
             potentialAction(metaName("Change email address"), Mailer.html.url(url)),
+            p(trans.common_regards()),
+            p(trans.common_signature()),
             serviceNote
           ).some
         )

@@ -30,6 +30,7 @@
   <string name="welcome_haveFun">サイトの探索をお楽しみください！</string>
   <string name="logInToPlayStrategy">%s さん playstrategy.org にログインをどうぞ</string>
   <string name="common_orPaste">（クリックでうまくいかない場合、URLをブラウザにペーストしてください）</string>
+  <string name="common_regards">よろしくお願いいたします。</string>
   <string name="common_signature">PlayStrategy チーム</string>
   <string name="common_note">これは %s のご利用に関するメールです。</string>
   <string name="common_contact">当方へのご連絡には %s をお使いください。</string>

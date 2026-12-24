@@ -30,6 +30,7 @@
   <string name="welcome_haveFun">¡Diviértete explorando el sitio!</string>
   <string name="logInToPlayStrategy">Inicia sesión en playstrategy.org, %s</string>
   <string name="common_orPaste">(¿No funciona el enlace? Copia la dirección y pégala en la barra del navegador)</string>
+  <string name="common_regards">Saludos,</string>
   <string name="common_signature">El equipo de PlayStrategy</string>
   <string name="common_note">Esto es un correo automático sobre el uso de %s.</string>
   <string name="common_contact">Para contactar con nosotros, por favor usa %s.</string>
