@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">Thibitisha akaunti yako ya playstrategy.org, %s</string>
+  <string name="emailConfirm_thanks">Asante kwa kujiunga na PlayStrategy!</string>
 </resources>

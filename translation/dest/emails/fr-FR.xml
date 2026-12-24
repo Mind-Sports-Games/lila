@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">Confirmez votre compte playstrategy.org, %s</string>
+  <string name="emailConfirm_hello">Bonjour %s,</string>
   <string name="emailConfirm_click">Cliquez sur le lien pour activer votre compte PlayStrategy :</string>
+  <string name="emailConfirm_thanks">Merci de votre inscription à PlayStrategy !</string>
   <string name="emailConfirm_ignore">Si vous n\'êtes pas l\'auteur de cette demande, vous pouvez ignorer ce message.</string>
   <string name="passwordReset_subject">Réinitialisez votre mot de passe playstrategy.org, %s</string>
   <string name="passwordReset_intro">Nous avons reçu une demande de réinitialisation du mot de passe de votre compte.</string>
@@ -10,13 +12,26 @@
   <string name="emailChange_intro">Vous avez demandé à changer votre adresse email.</string>
   <string name="emailChange_click">Pour confirmer que vous avez accès à cette adresse email, veuillez cliquer sur le lien ci-dessous :</string>
   <string name="welcome_subject">Bienvenue sur playstrategy.org, %s</string>
-  <string name="welcome_text">Vous avez créé votre compte sur https://playstrategy.org avec succès.
-
-Voici votre page de profil : %1$s. Vous pouvez la personnaliser ici : %2$s.
-
-Bonnes parties sur playstrategy.org. Puissent vos pièces toujours trouver leur chemin vers le roi adverse !</string>
+  <string name="welcome_intro">Bienvenue sur PlayStrategy, %s !</string>
+  <string name="welcome_suggestions">Votre compte est prêt. Voici quelques suggestions :</string>
+  <string name="welcome_profile">Complétez %s : un drapeau, puis une bio ou votre vrai nom</string>
+  <string name="welcome_profileLink">votre profil</string>
+  <string name="welcome_learnGames">Apprenez %s</string>
+  <string name="welcome_learnGamesLink">de nouveaux jeux</string>
+  <string name="welcome_team">Rejoignez %s</string>
+  <string name="welcome_teamLink">une équipe</string>
+  <string name="welcome_playGames">%s des parties en direct ou par correspondance</string>
+  <string name="welcome_playGamesLink">Jouez</string>
+  <string name="welcome_tournaments">Participez à des %s et tentez de remporter un bouclier</string>
+  <string name="welcome_tournamentsLink">tournois</string>
+  <string name="welcome_study">%1$s vos parties et partagez vos connaissances dans %2$s</string>
+  <string name="welcome_studyAnalyseLink">Analysez</string>
+  <string name="welcome_studyLink">une étude</string>
+  <string name="welcome_haveFun">Amusez-vous bien en explorant le site !</string>
   <string name="logInToPlayStrategy">Connectez-vous à playstrategy.org, %s</string>
   <string name="common_orPaste">(Le lien ne fonctionne pas ? Essayez de le coller dans votre navigateur !)</string>
-  <string name="common_note">Il s\'agit d\'un courriel de service lié à votre utilisation %s.</string>
+  <string name="common_regards">Cordialement,</string>
+  <string name="common_signature">L\'équipe PlayStrategy</string>
+  <string name="common_note">Il s\'agit d\'un courriel de service lié à votre utilisation de %s.</string>
   <string name="common_contact">Pour nous contacter, veuillez consulter %s.</string>
 </resources>

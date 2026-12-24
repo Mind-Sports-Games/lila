@@ -10,11 +10,6 @@
   <string name="emailChange_intro">E-poçt ünvanınızın dəyişdirilməsi üçün sorğu göndərdiniz.</string>
   <string name="emailChange_click">Bu e-poçt sizin üçün əlçatandırsa, zəhmət olmasa aşağıdakı bağlantıya klikləyin:</string>
   <string name="welcome_subject">\"PlayStrategy.org\"-a xoş gəldiniz, %s</string>
-  <string name="welcome_text">Hesabınız https://playstrategy.org üzərindən uğurla yaradıldı.
-
-Profil səhifəniz: %1$s. Profilinizi %2$s üzərindən özəlləşdirə bilərsiniz.
-
-Əylənin, fiqurlarınız hər zaman rəqib şahına gedən yolu tapa bilsin!</string>
   <string name="logInToPlayStrategy">\"PlayStrategy.org\"-a giriş edin, %s</string>
   <string name="common_orPaste">(Klikləmə işləmədi? Kopyalayıb brauzerə yapışdırmağı yoxla!)</string>
   <string name="common_note">Bu, %s istifadənizlə əlaqəli bir xidmət e-poçtudur.</string>

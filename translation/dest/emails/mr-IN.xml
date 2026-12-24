@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">आपल्या playstrategy.org खात्याची पुष्टी करा, %s</string>
   <string name="emailConfirm_click">आपले playstrategy खाते कार्यान्वीत करण्यासाठी लिंकवर क्लिक करा:</string>
+  <string name="emailConfirm_thanks">PlayStrategy बरोबर नोंदणी केल्याबद्दल धन्यवाद!</string>
   <string name="emailConfirm_ignore">तृ नोंदवही नाही केला मग तू उपेक्षा करू शकत.</string>
   <string name="welcome_subject">PlayStrategy.org वर स्वागत, %s</string>
 </resources>

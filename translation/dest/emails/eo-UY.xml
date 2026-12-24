@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Vi petas ŝanĝi vian retpoŝtadreso.</string>
   <string name="emailChange_click">Por konfirmi ke vi havas aliron al ĉi tiu retpoŝtadreso, bonvolu alklaku la suban ligilon:</string>
   <string name="welcome_subject">Bonvenon al playstrategy.org, %s</string>
-  <string name="welcome_text">Vi sukcese kreis vian konton ĉe https://playstrategy.org.
-
-Jen via profilo: %1$s. Vi povas redakti ĝin %2$s.
-
-Amuziĝu, kaj espereble viaj pecoj ĉiam trovos siajn vojojn al la reĝo de via kontraŭulo!</string>
   <string name="logInToPlayStrategy">Ensalutu al playstrategy.org, %s</string>
   <string name="common_orPaste">(Alklakante ne funkcias? Provu pasti ĝin en vian retumilon!)</string>
   <string name="common_note">Ĉi tiu estas serva retpoŝto rilate al via uzo de %s.</string>

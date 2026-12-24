@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Rinne tú iarratas le do sheoladh ríomhphoist a athrú.</string>
   <string name="emailChange_click">Le deimhniú go bhfuil rochtain agat ar an seoladh ríomhphoist seo, cliceáil ar an nasc thíos:</string>
   <string name="welcome_subject">Fáilte go PlayStrategy.org %s</string>
-  <string name="welcome_text">Chruthaigh tú do chuntas go rathúil ar https://playstrategy.org.
-
-Seo do leathanach próifíle: %1$s. Is féidir leat é a phearsanú ar %2$s
-
-Bain sult as, agus go ndéanfaidh do phíosaí a mbealach chuig rí do chéile comhraic i gcónaí!</string>
   <string name="logInToPlayStrategy">Logáil isteach go playstrategy.org %s</string>
   <string name="common_orPaste">(Nach n-oibríonn cliceáil? Bain triail as é a chur i do bhrabhsálaí!)</string>
   <string name="common_note">Is ríomhphost seirbhíse é seo a bhaineann le d\'úsáid de %s.</string>

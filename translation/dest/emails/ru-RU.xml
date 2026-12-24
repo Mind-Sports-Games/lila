@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">%s, пожалуйста, подтвердите вашу учётную запись на playstrategy.org</string>
+  <string name="emailConfirm_hello">Здравствуйте, %s!</string>
   <string name="emailConfirm_click">Нажмите на ссылку, чтоб активировать учётную запись PlayStrategy:</string>
+  <string name="emailConfirm_thanks">Спасибо за регистрацию на PlayStrategy!</string>
   <string name="emailConfirm_ignore">Если вы не регистрировались на PlayStrategy, просто проигнорируйте это сообщение.</string>
   <string name="passwordReset_subject">Сброс пароля %s на playstrategy.org</string>
   <string name="passwordReset_intro">Мы получили запрос на сброс пароля для вашей учётной записи.</string>
@@ -10,13 +12,26 @@
   <string name="emailChange_intro">Мы получили запрос на смену адреса вашей электронной почты.</string>
   <string name="emailChange_click">Чтобы подтвердить, что вы имеете доступ к этому адресу электронной почты, нажмите на ссылку ниже:</string>
   <string name="welcome_subject">Добро пожаловать на playstrategy.org, %s</string>
-  <string name="welcome_text">Вы успешно зарегистрировались на https://playstrategy.org.
-
-Вот ссылка на ваш профиль: %1$s. Вы можете настроить его здесь: %2$s.
-
-Удачи, и да найдут ваши фигуры путь к королю соперника!</string>
+  <string name="welcome_intro">Добро пожаловать на PlayStrategy, %s!</string>
+  <string name="welcome_suggestions">Ваша учётная запись готова. Вот несколько предложений:</string>
+  <string name="welcome_profile">Заполните %s: флаг, а также описание или настоящее имя</string>
+  <string name="welcome_profileLink">свой профиль</string>
+  <string name="welcome_learnGames">Изучайте %s</string>
+  <string name="welcome_learnGamesLink">новые игры</string>
+  <string name="welcome_team">Вступите в %s</string>
+  <string name="welcome_teamLink">команду</string>
+  <string name="welcome_playGames">%s партии в реальном времени или по переписке</string>
+  <string name="welcome_playGamesLink">Играйте</string>
+  <string name="welcome_tournaments">Участвуйте в %s и попробуйте завоевать щит</string>
+  <string name="welcome_tournamentsLink">турнирах</string>
+  <string name="welcome_study">%1$s свои партии и делитесь знаниями в %2$s</string>
+  <string name="welcome_studyAnalyseLink">Анализируйте</string>
+  <string name="welcome_studyLink">студии</string>
+  <string name="welcome_haveFun">Приятного знакомства с сайтом!</string>
   <string name="logInToPlayStrategy">Войдите на playstrategy.org, %s</string>
   <string name="common_orPaste">(Ссылка в письме не работает? Попробуйте скопировать её и вставить в адресную строку браузера!)</string>
+  <string name="common_regards">С уважением,</string>
+  <string name="common_signature">Команда PlayStrategy</string>
   <string name="common_note">Это служебное письмо, связанное с вашим использованием %s.</string>
   <string name="common_contact">Воспользуйтесь %s для связи с нами.</string>
 </resources>

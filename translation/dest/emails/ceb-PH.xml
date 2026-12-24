@@ -10,9 +10,6 @@
   <string name="emailChange_intro">Gihangyo nimo nga usbon ang imong email address.</string>
   <string name="emailChange_click">Aron mapamatud-an nga adunay ka access sa kini nga email, palihug i-klik ang link sa ubos:</string>
   <string name="welcome_subject">Malipayon nga pag-abut sa playstrategy.org, %s</string>
-  <string name="welcome_text">Malampuson nimo nga gibuhat ang imong account sa https://playstrategy.org.
-
-Ania ang imong panid sa profile: %1$s. Mahimo nimo kini ma-personalize sa %2$s.</string>
   <string name="common_orPaste">(Pag-klik sa dili molihok? Sulayi ang pag-paste sa imong browser!)</string>
   <string name="common_note">Kini usa ka email nga serbisyo nga may kalabutan sa imong paggamit sa %s.</string>
   <string name="common_contact">Aron makontak kami, palihug gamita ang %s.</string>

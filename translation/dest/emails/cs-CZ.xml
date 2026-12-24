@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">Potvrďte svůj účet na playstrategy.org, %s</string>
   <string name="emailConfirm_click" comment="emailConfirm_click&#10;&#10;Part of the confirmation email upon registering for a PlayStrategy account.&#10;&#10;The unique reset link is presented just after this string.">Klikněte na tento odkaz pro potvrzení vašeho PlayStrategy účtu:</string>
+  <string name="emailConfirm_thanks">Děkujeme za registraci na PlayStrategy!</string>
   <string name="emailConfirm_ignore">Pokud jste se na PlayStrategy neregistroval/a, tento e-mail ignorujte.</string>
   <string name="passwordReset_subject">Obnovení hesla na playstrategy.org, %s</string>
   <string name="passwordReset_intro">Dostali jsme žádost k obnovení hesla k Vašemu účtu.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Požádali jste o změnu vaší emailové adresy.</string>
   <string name="emailChange_click">Pro ověření, zda máte přístup k tomuto e-mailu, klikněte na odkaz níže:</string>
   <string name="welcome_subject">Vítejte na playstrategy.org, %s</string>
-  <string name="welcome_text">Úspěšně jste vytvořili svůj účet na https://playstrategy.org.
-
-Zde je stránka Vašeho profilu: %1$s. Přizpůsobit si jej můžete zde – %2$s.
-
-Hodně zábavy - nechť Vaše figurky vždy najdou cestu k soupeřovu králi!</string>
   <string name="logInToPlayStrategy">Přihlaste se na playstrategy.org, %s</string>
   <string name="common_orPaste">(Odkaz nefunguje? Zkuste jej zkopírovat do vašeho prohlížeče!)</string>
   <string name="common_note">Tohle je automatický e-mail související s vaším používáním %s.</string>

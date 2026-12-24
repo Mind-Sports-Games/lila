@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">%s, bekräfta ditt playstrategy.org-konto</string>
   <string name="emailConfirm_click">Klicka på länken för att aktivera ditt PlayStrategykonto:</string>
+  <string name="emailConfirm_thanks">Tack för att du registrerar dig hos PlayStrategy!</string>
   <string name="emailConfirm_ignore">Om du inte har registrerat dig på PlayStrategy, så kan du bortse från detta meddelande.</string>
   <string name="passwordReset_subject">%s - återställ ditt playstrategy.org-lösenord</string>
   <string name="passwordReset_intro">Vi har fått en begäran om att återställa lösenordet för ditt konto.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Du har begärt att ändra din e-postadress.</string>
   <string name="emailChange_click">För att bekräfta att du har tillgång till denna e-postadress, vänligen klicka på länken nedan:</string>
   <string name="welcome_subject">Välkommen till playstrategy.org, %s</string>
-  <string name="welcome_text">Du har skapat ditt konto på https://playstrategy.org. 
-
-Här är din profilsida: %1$s. Du kan anpassa den på %2$s. 
-
-Ha kul, och må dina pjäser alltid leta sig fram till motståndarens kung!</string>
   <string name="logInToPlayStrategy">Logga in på playstrategy.org, %s</string>
   <string name="common_orPaste">(Fungerar det inte att klicka? Prova att klistra in länken i din webbläsare!)</string>
   <string name="common_note">Detta är ett servicemejl relaterat till din användning av %s.</string>

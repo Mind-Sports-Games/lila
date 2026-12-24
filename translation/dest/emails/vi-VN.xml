@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">Xác nhận tài khoản playstrategy.org của bạn, %s</string>
+  <string name="emailConfirm_hello">Xin chào %s,</string>
   <string name="emailConfirm_click">Nhấn vào liên kết để kích hoạt tài khoản PlayStrategy của bạn:</string>
+  <string name="emailConfirm_thanks">Cảm ơn bạn đã đăng ký PlayStrategy!</string>
   <string name="emailConfirm_ignore">Nếu bạn chưa đăng ký tài khoản PlayStrategy, bạn có thể bỏ qua thông báo này.</string>
   <string name="passwordReset_subject">Đặt lại mật khẩu playstrategy.org, %s</string>
   <string name="passwordReset_intro">Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</string>
@@ -10,13 +12,26 @@
   <string name="emailChange_intro">Bạn đã yêu cầu thay đổi địa chỉ email của bạn.</string>
   <string name="emailChange_click">Để xác nhận bạn có quyền truy cập email này, vui lòng nhấn vào liên kết dưới đây:</string>
   <string name="welcome_subject">Chào mừng đến với playstrategy.org, %s</string>
-  <string name="welcome_text">Bạn đã hoàn tất tạo tài khoản của bạn trên https://playstrategy.org.
-
-Đây là trang cá nhân của bạn: %1$s. Bạn có thể cá nhân hóa nó trên %2$s.
-
-Chúc bạn chơi vui, và quân cờ của bạn luôn tìm đến quân vua đối thủ!</string>
+  <string name="welcome_intro">Chào mừng %s đến với PlayStrategy!</string>
+  <string name="welcome_suggestions">Tài khoản của bạn đã sẵn sàng. Dưới đây là một vài gợi ý:</string>
+  <string name="welcome_profile">Hoàn thiện %s: một lá cờ, cùng với tiểu sử hoặc tên thật của bạn</string>
+  <string name="welcome_profileLink">hồ sơ của bạn</string>
+  <string name="welcome_learnGames">Học %s</string>
+  <string name="welcome_learnGamesLink">các trò chơi mới</string>
+  <string name="welcome_team">Tham gia %s</string>
+  <string name="welcome_teamLink">một đội</string>
+  <string name="welcome_playGames">%s các ván trực tiếp hoặc qua thư</string>
+  <string name="welcome_playGamesLink">Chơi</string>
+  <string name="welcome_tournaments">Tham gia %s và cố gắng giành khiên</string>
+  <string name="welcome_tournamentsLink">giải đấu</string>
+  <string name="welcome_study">%1$s các ván của bạn và chia sẻ kiến thức trong %2$s</string>
+  <string name="welcome_studyAnalyseLink">Phân tích</string>
+  <string name="welcome_studyLink">một nghiên cứu</string>
+  <string name="welcome_haveFun">Chúc bạn khám phá trang web vui vẻ!</string>
   <string name="logInToPlayStrategy">Đăng nhập vào playstrategy.org, %s</string>
   <string name="common_orPaste">(Không nhấn được? Hãy thử dán vào trình duyệt của bạn!)</string>
+  <string name="common_regards">Trân trọng,</string>
+  <string name="common_signature">Đội ngũ PlayStrategy</string>
   <string name="common_note">Đây là email dịch vụ liên quan đến việc bạn dùng %s.</string>
   <string name="common_contact">Để liên hệ chúng tôi, hãy dùng %s.</string>
 </resources>

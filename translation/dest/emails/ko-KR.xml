@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">%s님, 귀하의 playstrategy.org 계정을 확인하십시오.</string>
+  <string name="emailConfirm_hello">%s님, 안녕하세요.</string>
   <string name="emailConfirm_click">이 링크를 클릭해서 PlayStrategy 계정을 활성화 하십시오.</string>
+  <string name="emailConfirm_thanks">PlayStrategy에 회원 가입해 주셔서 감사합니다!</string>
   <string name="emailConfirm_ignore">PlayStrategy에 계정을 만드시지 않으셨으면 이 이메일을 무시하셔도 됩니다.</string>
   <string name="passwordReset_subject">%s님, playstrategy.org 비밀번호를 재설정하십시오.</string>
   <string name="passwordReset_intro">귀하의 계정의 비밀번호 재설정 요청을 받았습니다.</string>
@@ -10,13 +12,26 @@
   <string name="emailChange_intro">귀하의 이메일 주소를 변경하려 했습니다.</string>
   <string name="emailChange_click">확인을 위하여 아래 링크를 클릭해 주십시오.</string>
   <string name="welcome_subject">%s님, playstrategy.org에 오신 것을 환영합니다.</string>
-  <string name="welcome_text">성공적으로 https://playstrategy.org에 계정을 만드셨습니다.
-
-프로필 페이지는 %1$s에 있으며 수정은 %2$s에서 하실 수 있습니다.
-
-언제나 상대편 왕으로 갈 길을 찾기를 응원합니다!</string>
+  <string name="welcome_intro">%s님, PlayStrategy에 오신 것을 환영합니다!</string>
+  <string name="welcome_suggestions">계정이 준비되었습니다. 이런 것부터 시작해 보세요:</string>
+  <string name="welcome_profile">%s 완성하기: 국기, 그리고 자기소개나 실명</string>
+  <string name="welcome_profileLink">프로필</string>
+  <string name="welcome_learnGames">%s 배우기</string>
+  <string name="welcome_learnGamesLink">새로운 게임</string>
+  <string name="welcome_team">%s에 가입하기</string>
+  <string name="welcome_teamLink">팀</string>
+  <string name="welcome_playGames">실시간 대국이나 긴 대국 %s</string>
+  <string name="welcome_playGamesLink">두기</string>
+  <string name="welcome_tournaments">%s에 참가해 실드 획득에 도전하기</string>
+  <string name="welcome_tournamentsLink">토너먼트</string>
+  <string name="welcome_study">대국을 %1$s하고 %2$s로 지식 공유하기</string>
+  <string name="welcome_studyAnalyseLink">분석</string>
+  <string name="welcome_studyLink">연구</string>
+  <string name="welcome_haveFun">즐겁게 사이트를 둘러보세요!</string>
   <string name="logInToPlayStrategy">%s 님, playstrategy.org에 로그인 하십시오.</string>
   <string name="common_orPaste">(링크를 눌러도 되지 않으면 브라우저에 붙여넣기를 하십시오.)</string>
+  <string name="common_regards">감사합니다.</string>
+  <string name="common_signature">PlayStrategy 팀</string>
   <string name="common_note">이 이메일은 귀하의 %s 사용에 관련된 서비스 이메일입니다.</string>
   <string name="common_contact">도움이 필요하시면, %s 에 접속해주세요.</string>
 </resources>

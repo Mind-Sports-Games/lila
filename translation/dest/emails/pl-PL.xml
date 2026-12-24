@@ -2,6 +2,7 @@
 <resources>
   <string name="emailConfirm_subject">Potwierdź swoje konto na playstrategy.org, %s</string>
   <string name="emailConfirm_click">Użyj poniższego odnośnika, aby aktywować swoje konto PlayStrategy:</string>
+  <string name="emailConfirm_thanks">Dziękujemy za Twoją rejestrację na PlayStrategy!</string>
   <string name="emailConfirm_ignore">Jeśli nie rejestrowałeś się na PlayStrategy, możesz bezpiecznie zignorować tą wiadomość.</string>
   <string name="passwordReset_subject">%s, zresetuj swoje hasło na playstrategy.org</string>
   <string name="passwordReset_intro">Otrzymaliśmy prośbę o zmianę hasła do Twojego konta.</string>
@@ -10,11 +11,6 @@
   <string name="emailChange_intro">Poprosiłeś o zmianę swojego adresu e-mail.</string>
   <string name="emailChange_click">Aby potwierdzić, że masz dostęp do tego adresu email, użyj poniższego odnośnika:</string>
   <string name="welcome_subject">Witamy na playstrategy.org, %s</string>
-  <string name="welcome_text">Właśnie utworzyłeś konto na playstrategy.org.
-
-Oto Twoja strona profilowa: %1$s. Możesz ją spersonalizować na %2$s.
-
-Baw się dobrze i niech Twoje figury zawsze znajdą drogę do króla przeciwnika!</string>
   <string name="logInToPlayStrategy">Zaloguj się do playstrategy.org, %s</string>
   <string name="common_orPaste">(Odnośnik jest nieaktywny? Spróbuj wkleić go do paska adresu przeglądarki)</string>
   <string name="common_note">To jest e-mail serwisowy związany z Twoim kontem %s.</string>

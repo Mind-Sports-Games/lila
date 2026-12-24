@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Tú hevur biðið um at broytt tín teldupostbústað.</string>
   <string name="emailChange_click">Til tess at vátta, at tú hevur atgongd til henda teldupost, klikk vinaliga á leinkið niðanfyri:</string>
   <string name="welcome_subject">Vælkomin til playstrategy.org, %s</string>
-  <string name="welcome_text">Tú hevur í øllum góðum ognað tær eina konto á https://playstrategy.org.
-
-Her er tín vangamynd: %1$s. Tú kanst seta tín dám á hana á %2$s.
-
-Góðan stuttleika, og gævi talvfólk tíni finna sær veg til kongin hjá mótstøðuleikaranum!</string>
   <string name="logInToPlayStrategy">Rita inn á playstrategy.org, %s</string>
   <string name="common_orPaste">(Riggar ikki at klikkja? Royn og flyt tað inn í tín kaga!)</string>
   <string name="common_note">Hetta er ein tænastuteldupostur, ið hevur tilknýti til nýtslu tína av %s.</string>

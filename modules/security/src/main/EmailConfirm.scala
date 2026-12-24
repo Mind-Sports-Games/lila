@@ -51,21 +51,32 @@ final class EmailConfirmMailer(
           to = email,
           subject = trans.emailConfirm_subject.txt(user.username),
           text = s"""
+${trans.emailConfirm_hello.txt(user.username)}
+
 ${trans.emailConfirm_click.txt()}
 
 $url
 
 ${trans.common_orPaste.txt()}
 
+${trans.emailConfirm_thanks.txt()}
+
+${trans.common_signature.txt()}
+
 ${Mailer.txt.serviceNote}
 ${trans.emailConfirm_ignore.txt("https://playstrategy.org")}
 """,
           htmlBody = emailMessage(
+            p(trans.emailConfirm_hello(user.username)),
             pDesc(trans.emailConfirm_click()),
             potentialAction(metaName("Activate account"), Mailer.html.url(url)),
+            p(trans.emailConfirm_thanks()),
+            p(trans.common_signature()),
             publisher(
               small(
                 trans.common_note(Mailer.html.noteLink),
+                " ",
+                trans.common_contact(Mailer.html.noteContact),
                 " ",
                 trans.emailConfirm_ignore()
               )

@@ -1,10 +1,12 @@
 package lila.security
 
 import play.api.i18n.Lang
+import scalatags.Text.all.*
 
 import lila.common.config.BaseUrl
 import lila.common.EmailAddress
 import lila.hub.actorApi.msg.SystemMsg
+import lila.i18n.I18nKey
 import lila.i18n.I18nKeys.emails as trans
 import lila.user.{ User, UserRepo }
 import lila.base.LilaException
@@ -21,24 +23,44 @@ final class AutomaticEmail(
 
 The PlayStrategy team"""
 
-  def welcome(user: User, email: EmailAddress)(implicit lang: Lang): Funit = {
+  def welcome(user: User, email: EmailAddress, suggestions: List[AutomaticEmail.Suggestion])(implicit
+      lang: Lang
+  ): Funit = {
     lila.mon.email.send.welcome.increment()
-    val profileUrl = s"$baseUrl/@/${user.username}"
-    val editUrl    = s"$baseUrl/account/profile"
     mailer.send(
       Mailer.Message(
         to = email,
         subject = trans.welcome_subject.txt(user.username),
         text = s"""
-${trans.welcome_text.txt(profileUrl, editUrl)}
+${trans.welcome_intro.txt(user.username)}
+
+${trans.welcome_suggestions.txt()}
+
+${suggestions.map(suggestionTxt(_)).mkString("\n")}
+
+${trans.welcome_haveFun.txt()}
+
+${trans.common_signature.txt()}
 
 ${Mailer.txt.serviceNote}
 """,
-        htmlBody = standardEmail(
-          trans.welcome_text.txt(profileUrl, editUrl)
+        htmlBody = emailMessage(
+          pDesc(trans.welcome_intro(user.username)),
+          p(trans.welcome_suggestions()),
+          ul(suggestions.map { item =>
+            li(item.text(item.links.map { case (key, path) => a(href := s"$baseUrl$path")(key()) }*))
+          }),
+          p(trans.welcome_haveFun()),
+          p(trans.common_signature()),
+          serviceNote
         ).some
       )
     )
+  }
+
+  private def suggestionTxt(item: AutomaticEmail.Suggestion)(implicit lang: Lang): String = {
+    val line = item.text.txt(item.links.map(_._1.txt())*)
+    (s"- $line" +: item.links.map { case (_, path) => s"  $baseUrl$path" }).mkString("\n")
   }
 
   def onTitleSet(username: String): Funit = {
@@ -155,7 +177,7 @@ $regards
     val body =
       s"""Hello,
 
-Following your request, the PlayStrategy account "${user.username} will be fully erased in 24h from now.
+Following your request, the PlayStrategy account "${user.username}" will be fully erased in 24h from now.
 
 $regards
 """
@@ -182,8 +204,10 @@ ${Mailer.txt.serviceNote}
     sendAsPrivateMessageAndEmail(user)(
       subject = _ => "Thank you for supporting PlayStrategy!",
       body = _ =>
-        """Thank you for your donation to PlayStrategy - your patronage directly goes to keeping the site running and new features coming.
-As a small token of our thanks, your account now has the awesome patron wings!"""
+        s"""Thank you for your donation to PlayStrategy - your patronage directly goes to keeping the site running and new features coming.
+As a small token of our thanks, your account now has the awesome patron wings!
+
+$regards"""
     )
 
   def onPatronStop(user: User): Funit =
@@ -193,7 +217,9 @@ As a small token of our thanks, your account now has the awesome patron wings!""
         s"""
 Thank you for your support over the last month. We appreciate all donations.
 If you're still interested in supporting us in other ways, you can see non-financial ways of supporting us here $baseUrl/help/contribute.
-To make a new donation, head to $baseUrl/patron"""
+To make a new donation, head to $baseUrl/patron
+
+$regards"""
     )
 
   private def alsoSendAsPrivateMessage(user: User)(body: Lang => String): String = {
@@ -220,4 +246,9 @@ To make a new donation, head to $baseUrl/patron"""
     }
 
   private def userLang(user: User): Lang = user.realLang | lila.i18n.defaultLang
+}
+
+object AutomaticEmail {
+
+  case class Suggestion(text: I18nKey, links: (I18nKey, String)*)
 }

@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Побаравте да ја промените вашата е-пошта.</string>
   <string name="emailChange_click">За да потврдите дека имате пристап до оваае-пошта, ве молиме кликнете на линкот подолу:</string>
   <string name="welcome_subject">Добредојдовте на playstrategy.org, %s</string>
-  <string name="welcome_text">Успешно ја создадовте вашата сметка на https://playstrategy.org.
-
-Ова е вашиот профил: %1$s. Персонализирајте го тука: %2$s. 
-
-Забавувајте се, и нека вашите фигури вечно го наоѓаат патот до противничкиот крал!</string>
   <string name="logInToPlayStrategy">Најави се на playstrategy.org, %s</string>
   <string name="common_orPaste">(Кликањето не функционира? Пробајте да ја ископирате врската во вашиот пребарувач!)</string>
   <string name="common_note">Ова е сервисна порака, поврзана со Вашето користење на %s.</string>

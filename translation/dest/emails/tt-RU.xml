@@ -10,9 +10,6 @@
   <string name="emailChange_intro">Сез email адресыгызны үзгәртергә сораган идегез.</string>
   <string name="emailChange_click">Бу emailга керү рөхсәтегез барлыгын раслау өчен астагы сылтамага басыгыз:</string>
   <string name="welcome_subject">%s, playstrategy.org сайтына рәхим итегез</string>
-  <string name="welcome_text">Https://playstrategy.org сайтында уңышлы итеп аккаунт ясадыгыз. 
-Сезнең профиль сәхифәгез: %1$s. Сез аны монда үзгәртә аласыз: %2$s.
-Уеныгыз күңелле булсын, һәм фигураларыгызга җиңу юлы гел ачык булсын!</string>
   <string name="logInToPlayStrategy">%s, playstrategy.org сайтына керү</string>
   <string name="common_orPaste">(Сылтама басылмый? Браузерның адрес панеленә күчереп карагыз!)</string>
   <string name="common_note">Бу - сезнең %s кулланыуна бәйле булган хезмәтле хат.</string>

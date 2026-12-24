@@ -10,11 +10,6 @@
   <string name="emailChange_intro">Сіз поштаңызды ауыстыруға тапсырыс жіберген едіңіз.</string>
   <string name="emailChange_click">Сол поштаға кіруге рұқсатыңыз бар екенін растау үшін төмендегі сілтемеге басыңыз:</string>
   <string name="welcome_subject">%s, Личес-ке қош келдіңіз</string>
-  <string name="welcome_text">https://playstrategy.org сайтында аккаунт жасау сәтті өтті.
-
-Сіздің куәлік парақшаңыз осында: %1$s. Оны өзгерту үшін осында кіріңіз: %2$s.
-
-Ойынды пайдаға жаратып, шахмат тастарыңыздың жолы әрқашан ашық болсын!</string>
   <string name="logInToPlayStrategy">%s, playstrategy.org аккаунтына кіріңіз</string>
   <string name="common_orPaste">(Басылмай жатыр ма? Браузердің жолағына көшіріп көріңіз!)</string>
   <string name="common_note">Осы қызметтік хат сіздің %s сайтын пайдалануыңызға қатысты.</string>
