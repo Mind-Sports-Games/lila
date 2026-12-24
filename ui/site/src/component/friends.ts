@@ -98,12 +98,13 @@ export default class OnlineFriends {
     this.users.delete(this.getId(titleName));
     this.repaint();
   };
-  playing = (titleName: TitleName) => {
-    this.insert(titleName).playing = true;
-    this.repaint();
-  };
-  stoppedPlaying = (titleName: TitleName) => {
-    this.insert(titleName).playing = false;
+  playing = (titleName: TitleName) => this.setPlaying(titleName, true);
+  stoppedPlaying = (titleName: TitleName) => this.setPlaying(titleName, false);
+  // also sent for offline friends (a correspondence game starting or ending): never adds to the list
+  setPlaying = (titleName: TitleName, playing: boolean) => {
+    const friend = this.users.get(this.getId(titleName));
+    if (!friend) return;
+    friend.playing = playing;
     this.repaint();
   };
 
