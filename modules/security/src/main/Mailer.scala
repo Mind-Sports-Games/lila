@@ -136,10 +136,10 @@ $serviceNote"""
         )
       )
 
-    def standardEmail(body: String): Frag =
+    def standardEmail(body: String)(implicit lang: Lang): Frag =
       emailMessage(
         pDesc(nl2br(body)),
-        publisher
+        serviceNote
       )
 
     val noteLink = a(
