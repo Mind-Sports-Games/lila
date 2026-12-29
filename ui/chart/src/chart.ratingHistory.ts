@@ -63,7 +63,8 @@ const dateFormat = (() => {
 // Every series is sampled on one shared grid of dates, so index N means the same
 // day in all of them — that is what lets a single hover report every variant at
 // once, the way Highstock's shared tooltip did. Outside a variant's own span the
-// value is null, so each line still starts and stops where its games do.
+// value is null, so each line still starts and stops where its games do, give or
+// take a step: it runs on to the first grid date at or after its last game.
 function fill(
   points: [number, number, number, number][],
   step: number,
@@ -75,9 +76,9 @@ function fill(
   const out: { x: number; y: number | null }[] = [];
   let i = 0;
   let last: number | null = null;
-  for (let d = gridStart; d <= gridEnd; d += oneDay * step) {
+  for (let d = gridStart, prev = -Infinity; prev < gridEnd; prev = d, d = Math.min(d + oneDay * step, gridEnd)) {
     while (i < stamped.length && stamped[i].x <= d) last = stamped[i++].y;
-    out.push({ x: d, y: d > lastPlayed ? null : last });
+    out.push({ x: d, y: prev >= lastPlayed ? null : last });
   }
   return out;
 }
@@ -254,15 +255,17 @@ const endLabels: Plugin<'line'> = {
 
     if (fitsAtValue) {
       // Few enough lines that each badge can sit at its true rating height; only
-      // nudge apart the odd local collision.
-      for (let i = 1; i < entries.length; i++) {
-        if (entries[i].y - entries[i - 1].y < idealBadgeGap) entries[i].y = entries[i - 1].y + idealBadgeGap;
-      }
-      const overflow = entries[entries.length - 1].y - chartArea.bottom;
-      if (overflow > 0) entries.forEach(e => (e.y -= overflow));
-      if (entries[0].y < chartArea.top) {
-        const under = chartArea.top - entries[0].y;
-        entries.forEach(e => (e.y += under));
+      // nudge apart local collisions: down first, then back up off the bottom edge,
+      // which closes gaps above instead of shifting the whole column.
+      let min = chartArea.top;
+      entries.forEach(e => {
+        e.y = Math.max(e.y, min);
+        min = e.y + idealBadgeGap;
+      });
+      let max = chartArea.bottom;
+      for (let i = entries.length - 1; i >= 0; i--) {
+        entries[i].y = Math.min(entries[i].y, max);
+        max = entries[i].y - idealBadgeGap;
       }
     } else {
       // Too many lines to place at their true value height without piling up:
