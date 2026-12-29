@@ -69,6 +69,7 @@ const cssColor = (name: string): string => {
   }
   return value;
 };
+export const primaryColor = (): string => cssColor('--c-primary');
 export const moveQuality = {
   get inaccuracy() {
     return cssColor('--c-inaccuracy');

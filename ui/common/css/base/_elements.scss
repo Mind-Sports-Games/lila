@@ -17,6 +17,8 @@ body {
   color: $c-font;
   overflow-x: hidden;
 
+  --c-primary: #{$c-primary};
+
   // Move quality palette, exposed so the analysis charts can read it at runtime
   // (ui/chart/src/index.ts) instead of repeating the values. The $c-* variables in
   // theme/_default.scss stay the single definition.

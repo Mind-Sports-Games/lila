@@ -1985,6 +1985,7 @@ val `lessThanOneHour` = new I18nKey("perfStat:lessThanOneHour")
 val `maxTimePlaying` = new I18nKey("perfStat:maxTimePlaying")
 val `now` = new I18nKey("perfStat:now")
 val `allGames` = new I18nKey("perfStat:allGames")
+val `allRatings` = new I18nKey("perfStat:allRatings")
 val `allGamesRatingHistory` = new I18nKey("perfStat:allGamesRatingHistory")
 }
 

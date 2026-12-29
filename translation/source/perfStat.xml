@@ -31,5 +31,6 @@
   <string name="maxTimePlaying">Max time spent playing</string>
   <string name="now">now</string>
   <string name="allGames">All games</string>
+  <string name="allRatings">All ratings</string>
   <string name="allGamesRatingHistory">Rating history across all games</string>
 </resources>

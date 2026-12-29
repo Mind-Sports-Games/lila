@@ -12,10 +12,19 @@ object bits {
   def ratingHistoryContainer(implicit lang: Lang) =
     div(cls := "rating-history-container")(
       div(cls := "time-selector-buttons")(
+        span(cls := "btn-rack fav-filter none")(
+          button(
+            tpe                  := "button",
+            cls                  := "btn-rack__btn",
+            title                := trans.favourites.txt(),
+            attr("aria-label")   := trans.favourites.txt(),
+            attr("aria-pressed") := "false"
+          )(favStar(false))
+        ),
         span(cls := "btn-rack focus-reset none")(
           button(cls := "btn-rack__btn text", dataIcon := "L")(trans.reset())
         ),
-        span(cls := "btn-rack")
+        span(cls := "btn-rack time-ranges")
       ),
       spinner,
       div(cls := "chart-container")(canvas(cls := "rating-history")),

@@ -45,7 +45,7 @@ interface PlayStrategy {
   studyTourChapter(study: Study): void;
   libraryChart?: (data: any, allowedVariants?: string[]) => void;
   ratingDistributionChart?: (data: any) => void;
-  ratingHistoryChart?: (data: any, singlePerfName?: string) => void;
+  ratingHistoryChart?: (data: any, singlePerfName?: string, favourites?: { mine: string[]; theirs: string[] }) => void;
 
   trans(i18n: I18nDict): Trans;
   quantity(n: number): 'zero' | 'one' | 'few' | 'many' | 'other';

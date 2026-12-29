@@ -1,11 +1,21 @@
 package views.html.user
 
+import play.api.libs.json.Json
+
 import lila.api.Context
 import lila.app.templating.Environment.*
 import lila.app.ui.ScalatagsTemplate.*
+import lila.common.String.html.safeJsonValue
+import lila.rating.PerfType
 import lila.user.User
 
 object allPerfs {
+
+  private def chartFavourites(u: User)(implicit ctx: Context) = {
+    def names(pts: List[PerfType]) = pts.map(_.trans(using lila.i18n.defaultLang))
+    val (mine, theirs)             = show.side.ratingsOf(u).favourites.partition(show.side.isFav(favVariants))
+    safeJsonValue(Json.obj("mine" -> names(mine), "theirs" -> names(theirs)))
+  }
 
   def apply(u: User, rankMap: lila.rating.UserRankMap, ratingChart: Option[String])(implicit ctx: Context) =
     views.html.base.layout(
@@ -15,7 +25,7 @@ object allPerfs {
         jsModule("user"),
         ratingChart.map { rc =>
           embedJsUnsafeLoadThen(
-            s"playstrategy.lazyChart('.rating-history-container','chart.ratingHistory',()=>playstrategy.ratingHistoryChart($rc))"
+            s"playstrategy.lazyChart('.rating-history-container','chart.ratingHistory',()=>playstrategy.ratingHistoryChart($rc,undefined,${chartFavourites(u)}))"
           )
         }
       ),

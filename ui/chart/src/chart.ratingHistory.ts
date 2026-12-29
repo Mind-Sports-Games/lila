@@ -23,6 +23,7 @@ import {
   gridColor,
   hoverBorderColor,
   maybeChart,
+  primaryColor,
   seriesColor,
   seriesDash,
   tooltipBgColor,
@@ -37,6 +38,11 @@ dayjs.extend(utc);
 interface Serie {
   name: string;
   points: [number, number, number, number][];
+}
+
+interface Favourites {
+  mine: string[];
+  theirs: string[];
 }
 
 const oneDay = 86400000;
@@ -163,6 +169,9 @@ interface EndLabelState {
   hovered?: EndLabelBox;
   // Series singled out by clicking their badge; empty means everything is shown as usual.
   focus: Set<string>;
+  favOnly: boolean;
+  // Opacity of the star beside each favourite's badge while favOnly is on.
+  stars: Map<string, number>;
   baseColor: Map<string, string>;
   onFocusChange?: () => void;
 }
@@ -174,7 +183,7 @@ const endLabelState = new WeakMap<Chart<'line'>, EndLabelState>();
 function getState(chart: Chart<'line'>): EndLabelState {
   let state = endLabelState.get(chart);
   if (!state) {
-    state = { boxes: [], focus: new Set(), baseColor: new Map() };
+    state = { boxes: [], focus: new Set(), favOnly: false, stars: new Map(), baseColor: new Map() };
     endLabelState.set(chart, state);
   }
   return state;
@@ -198,6 +207,8 @@ function applyFocus(chart: Chart<'line'>): void {
     const on = !focus.size || focus.has(label);
     ds.borderColor = on ? color : withAlpha(color, dimmedLineAlpha);
     ds.borderWidth = focus.size && on ? 3 : 2;
+    ds.pointHoverRadius = on ? 5 : 0;
+    ds.pointHoverBorderWidth = on ? 2 : 0;
   });
 }
 
@@ -208,6 +219,8 @@ const hitBox = (chart: Chart<'line'>, x: number, y: number) =>
 // at the current right edge of the view — so panning updates them like a readout.
 // Hovering one shows which series it is, since the badge alone is just a number.
 const endLabelWidth = 44;
+// Column kept for the stars between the plot and the badges, on charts with favourites.
+const starGutter = 12;
 const idealBadgeGap = 15;
 const denseGapThreshold = 13;
 const denseBarWidth = 20;
@@ -223,6 +236,7 @@ const endLabels: Plugin<'line'> = {
     const entries: { y: number; text: string; color: string; label: string }[] = [];
     chart.data.datasets.forEach((ds, i) => {
       if (chart.getDatasetMeta(i).hidden) return;
+      if (state.favOnly && !state.stars.has(ds.label as string)) return;
       const points = ds.data as unknown as { x: number; y: number | null }[];
       // Last rating this variant actually held within the visible window, skipping
       // the nulls it carries outside its own span.
@@ -280,13 +294,13 @@ const endLabels: Plugin<'line'> = {
     const dense = gap < denseGapThreshold;
 
     const boxes: EndLabelBox[] = [];
+    const x = chartArea.right + 6 + (state.stars.size ? starGutter : 0);
     ctx.save();
     if (dense) {
       // Below readable pill size: a short bar carries the colour only, value and
       // name surface together on hover.
       const radius = Math.max(2, Math.min(4, gap / 2 - 1));
       entries.forEach(({ y, color, text, label }) => {
-        const x = chartArea.right + 6;
         ctx.globalAlpha = isFocused(chart, label) ? 1 : dimmedBadgeAlpha;
         roundedRect(ctx, x, y - radius, denseBarWidth, radius * 2, radius);
         ctx.fillStyle = color;
@@ -301,13 +315,21 @@ const endLabels: Plugin<'line'> = {
       ctx.textAlign = 'center';
       entries.forEach(({ y, text, color, label }) => {
         const pillWidth = Math.max(ctx.measureText(text).width + 10, endLabelWidth - 6);
-        const x = chartArea.right + 6;
         ctx.globalAlpha = isFocused(chart, label) ? 1 : dimmedBadgeAlpha;
         roundedRect(ctx, x, y - pillHeight / 2, pillWidth, pillHeight, pillHeight / 2);
         ctx.fillStyle = color;
         ctx.fill();
         ctx.fillStyle = contrastText(color);
         ctx.fillText(text, x + pillWidth / 2, y + 0.5);
+        const star = state.favOnly && state.stars.get(label);
+        if (star) {
+          ctx.save();
+          ctx.globalAlpha = star;
+          ctx.font = '11px playstrategy';
+          ctx.fillStyle = primaryColor();
+          ctx.fillText('t', x - 8, y + 0.5);
+          ctx.restore();
+        }
         boxes.push({
           x,
           y: y - pillHeight / 2,
@@ -342,7 +364,7 @@ const endLabels: Plugin<'line'> = {
       ctx.font = `${labelFont.weight} ${labelFont.size}px ${labelFont.family}`;
       const width = ctx.measureText(content).width + padding * 2;
       // Anchor to the left of the badge stack so it never runs off the canvas edge.
-      const bx = Math.max(chartArea.left, hovered.x - width - 8);
+      const bx = Math.max(chartArea.left, chartArea.right - width - 2);
       const by = Math.min(Math.max(hovered.y + hovered.h / 2 - height / 2, chartArea.top), chartArea.bottom - height);
       roundedRect(ctx, bx, by, width, height, 4);
       ctx.fillStyle = tooltipBgColor;
@@ -373,6 +395,7 @@ const endLabels: Plugin<'line'> = {
       if (!hit) return;
       if (state.focus.has(hit.label)) state.focus.delete(hit.label);
       else state.focus.add(hit.label);
+      if (!state.focus.size) state.favOnly = false;
       applyFocus(chart);
       chart.update('none');
       state.onFocusChange?.();
@@ -395,11 +418,17 @@ const ranges: [string, (end: dayjs.Dayjs) => dayjs.Dayjs][] = [
   ['all', end => end],
 ];
 
-export function ratingHistoryChart(el: HTMLElement, data: Serie[], singlePerfName?: string): void {
+export function ratingHistoryChart(
+  el: HTMLElement,
+  data: Serie[],
+  singlePerfName?: string,
+  favourites?: Favourites,
+): void {
   const canvas = el.querySelector('canvas') as HTMLCanvasElement | null;
   const sliderEl = el.querySelector('.time-range-slider') as HTMLElement | null;
-  const buttonsEl = el.querySelector('.time-selector-buttons .btn-rack:not(.focus-reset)') as HTMLElement | null;
+  const buttonsEl = el.querySelector('.time-selector-buttons .time-ranges') as HTMLElement | null;
   const resetEl = el.querySelector('.time-selector-buttons .focus-reset') as HTMLElement | null;
+  const favFilterEl = el.querySelector('.time-selector-buttons .fav-filter') as HTMLElement | null;
   if (!canvas || maybeChart(canvas)) return;
 
   const shown = data.filter(s => !singlePerfName || s.name === singlePerfName);
@@ -407,6 +436,11 @@ export function ratingHistoryChart(el: HTMLElement, data: Serie[], singlePerfNam
     el.style.display = 'none';
     return;
   }
+
+  const played = new Set(shown.filter(s => s.points.length).map(s => s.name));
+  const stars = new Map<string, number>();
+  favourites?.mine.filter(n => played.has(n)).forEach(n => stars.set(n, 1));
+  favourites?.theirs.filter(n => played.has(n)).forEach(n => stars.set(n, 0.45));
 
   const all = shown.flatMap(s => s.points.map(p => Date.UTC(p[0], p[1], p[2])));
   const minDate = Math.min(...all);
@@ -434,7 +468,7 @@ export function ratingHistoryChart(el: HTMLElement, data: Serie[], singlePerfNam
       animation: false,
       normalized: true,
       parsing: false,
-      layout: { padding: { left: 4, right: endLabelWidth } },
+      layout: { padding: { left: 4, right: endLabelWidth + (stars.size ? starGutter : 0) } },
       // 'index' reports every series at the hovered date, matching the shared
       // tooltip Highstock gave us. It relies on all series sharing one x grid.
       interaction: { mode: 'index', axis: 'x', intersect: false },
@@ -504,17 +538,28 @@ export function ratingHistoryChart(el: HTMLElement, data: Serie[], singlePerfNam
   };
   const chart = new Chart(canvas, config);
   const state = getState(chart);
+  state.stars = stars;
   data.forEach((serie, i) => state.baseColor.set(serie.name, seriesColor(i)));
 
-  function clearFocus() {
-    state.focus.clear();
+  function setFocus(labels: Iterable<string>, favOnly: boolean) {
+    state.focus = new Set(labels);
+    state.favOnly = favOnly;
     applyFocus(chart);
     chart.update('none');
     state.onFocusChange?.();
   }
-  if (resetEl) {
-    state.onFocusChange = () => resetEl.classList.toggle('none', !state.focus.size);
-    resetEl.addEventListener('click', clearFocus);
+  const clearFocus = () => setFocus([], false);
+
+  const favButton = favFilterEl?.querySelector('button');
+  state.onFocusChange = () => {
+    resetEl?.classList.toggle('none', !state.focus.size || state.favOnly);
+    favButton?.setAttribute('aria-pressed', String(state.favOnly));
+    favButton?.querySelector('.fav-star')?.classList.toggle('on', state.favOnly);
+  };
+  resetEl?.addEventListener('click', clearFocus);
+  if (state.stars.size) {
+    favFilterEl?.classList.remove('none');
+    favButton?.addEventListener('click', () => (state.favOnly ? clearFocus() : setFocus(state.stars.keys(), true)));
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && state.focus.size) clearFocus();
@@ -618,8 +663,8 @@ export function ratingHistoryChart(el: HTMLElement, data: Serie[], singlePerfNam
   el.querySelector('.spinner')?.remove();
 }
 
-playstrategy.ratingHistoryChart = (data: Serie[], singlePerfName?: string) => {
+playstrategy.ratingHistoryChart = (data: Serie[], singlePerfName?: string, favourites?: Favourites) => {
   document
     .querySelectorAll('.rating-history-container')
-    .forEach(el => ratingHistoryChart(el as HTMLElement, data, singlePerfName));
+    .forEach(el => ratingHistoryChart(el as HTMLElement, data, singlePerfName, favourites));
 };
