@@ -162,6 +162,14 @@ interface EndLabelBox {
   label: string;
   text: string;
   color: string;
+  last: LastPoint;
+}
+
+// Where a line stops on screen, at its true height, and that day on the grid.
+interface LastPoint {
+  x: number;
+  y: number;
+  day: number;
 }
 
 interface EndLabelState {
@@ -173,6 +181,8 @@ interface EndLabelState {
   // Opacity of the star beside each favourite's badge while favOnly is on.
   stars: Map<string, number>;
   baseColor: Map<string, string>;
+  // Days each series was played: the grid can be up to a step late.
+  dates: Map<string, number[]>;
   onFocusChange?: () => void;
 }
 
@@ -183,7 +193,7 @@ const endLabelState = new WeakMap<Chart<'line'>, EndLabelState>();
 function getState(chart: Chart<'line'>): EndLabelState {
   let state = endLabelState.get(chart);
   if (!state) {
-    state = { boxes: [], focus: new Set(), favOnly: false, stars: new Map(), baseColor: new Map() };
+    state = { boxes: [], focus: new Set(), favOnly: false, stars: new Map(), baseColor: new Map(), dates: new Map() };
     endLabelState.set(chart, state);
   }
   return state;
@@ -194,18 +204,18 @@ const isFocused = (chart: Chart<'line'>, label: string) => {
   return !focus.size || focus.has(label);
 };
 
-const dimmedLineAlpha = 0.15;
 const dimmedBadgeAlpha = 0.3;
 
-// Focused lines come forward, the rest fade back. Datasets are swapped wholesale
-// when the day-step changes, so this runs on every fresh set as well as on click.
+// Focused lines stay, the rest are hidden: only their badges remain, faded. Datasets
+// are swapped wholesale when the day-step changes, so this runs on every fresh set as
+// well as on click.
 function applyFocus(chart: Chart<'line'>): void {
   const { focus, baseColor } = getState(chart);
   chart.data.datasets.forEach(ds => {
     const label = ds.label as string;
     const color = baseColor.get(label) ?? (ds.borderColor as string);
     const on = !focus.size || focus.has(label);
-    ds.borderColor = on ? color : withAlpha(color, dimmedLineAlpha);
+    ds.borderColor = on ? color : 'transparent';
     ds.borderWidth = focus.size && on ? 3 : 2;
     ds.pointHoverRadius = on ? 5 : 0;
     ds.pointHoverBorderWidth = on ? 2 : 0;
@@ -226,14 +236,74 @@ const denseGapThreshold = 13;
 const denseBarWidth = 20;
 const maxTooltipRows = 14;
 
+// Ties a badge to the end of its line, which may be far from the right edge.
+function drawLink(ctx: CanvasRenderingContext2D, { x, y, h, color, last }: EndLabelBox, plotRight: number) {
+  ctx.save();
+  ctx.strokeStyle = ctx.fillStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.setLineDash([3, 4]);
+  ctx.moveTo(last.x, last.y);
+  ctx.lineTo(plotRight, last.y);
+  ctx.lineTo(x - 2, y + h / 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(last.x, last.y, 3.5, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.restore();
+}
+
+const ringRadius = 5;
+
+// Nothing but a point to the eye: a single day played, or a few so close at this zoom
+// that the line between them is no longer than its ring is wide.
+function isIsolated({ data, scales }: Chart<'line'>, { label, last }: EndLabelBox): boolean {
+  const points = data.datasets.find(ds => ds.label === label)?.data as unknown as { x: number; y: number | null }[];
+  return points.every(
+    p =>
+      p.y === null ||
+      Math.hypot(scales.x.getPixelForValue(p.x) - last.x, scales.y.getPixelForValue(p.y) - last.y) <=
+        2 * ringRadius + 2,
+  );
+}
+
+// An upright stroke, fading away from the point, makes it stand out and reads as one
+// moment rather than a period.
+function drawIsolated(ctx: CanvasRenderingContext2D, boxes: EndLabelBox[], { top, bottom }: Chart['chartArea']) {
+  ctx.save();
+  ctx.lineWidth = 3;
+  boxes.forEach(({ color, last: { x, y } }) => {
+    const fade = ctx.createLinearGradient(0, top, 0, bottom);
+    fade.addColorStop(0, withAlpha(color, 0.12));
+    fade.addColorStop(Math.max(0, Math.min(1, (y - top) / (bottom - top))), color);
+    fade.addColorStop(1, withAlpha(color, 0.12));
+    ctx.strokeStyle = fade;
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.lineTo(x, bottom);
+    ctx.stroke();
+  });
+  // Points last: several variants can share a day, so one's stroke crosses another's point.
+  ctx.lineWidth = 2;
+  ctx.fillStyle = '#fff';
+  boxes.forEach(({ color, last: { x, y } }) => {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, ringRadius, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
 const endLabels: Plugin<'line'> = {
   id: 'endLabels',
-  afterDraw(chart) {
+  afterDatasetsDraw(chart) {
     const { ctx, chartArea, scales } = chart;
     const state = getState(chart);
     const xMax = scales.x.max;
     const xMin = scales.x.min;
-    const entries: { y: number; text: string; color: string; label: string }[] = [];
+    const entries: { y: number; text: string; color: string; label: string; last: LastPoint }[] = [];
     chart.data.datasets.forEach((ds, i) => {
       if (chart.getDatasetMeta(i).hidden) return;
       if (state.favOnly && !state.stars.has(ds.label as string)) return;
@@ -250,11 +320,13 @@ const endLabels: Plugin<'line'> = {
       // A line that ended before this window starts is not on screen, so it gets
       // no badge either.
       if (!last || last.x < xMin) return;
+      const y = scales.y.getPixelForValue(last.y);
       entries.push({
-        y: scales.y.getPixelForValue(last.y),
+        y,
         text: String(Math.round(last.y)),
         color: state.baseColor.get(ds.label as string) ?? (ds.borderColor as string),
         label: (ds.label as string) ?? '',
+        last: { x: scales.x.getPixelForValue(last.x), y, day: last.x },
       });
     });
 
@@ -300,12 +372,23 @@ const endLabels: Plugin<'line'> = {
       // Below readable pill size: a short bar carries the colour only, value and
       // name surface together on hover.
       const radius = Math.max(2, Math.min(4, gap / 2 - 1));
-      entries.forEach(({ y, color, text, label }) => {
+      entries.forEach(({ y, color, text, label, last }) => {
         ctx.globalAlpha = isFocused(chart, label) ? 1 : dimmedBadgeAlpha;
         roundedRect(ctx, x, y - radius, denseBarWidth, radius * 2, radius);
         ctx.fillStyle = color;
         ctx.fill();
-        boxes.push({ x, y: y - radius, w: denseBarWidth, h: radius * 2, hitTop: 0, hitBottom: 0, label, text, color });
+        boxes.push({
+          x,
+          y: y - radius,
+          w: denseBarWidth,
+          h: radius * 2,
+          hitTop: 0,
+          hitBottom: 0,
+          label,
+          text,
+          color,
+          last,
+        });
       });
     } else {
       const pillHeight = Math.min(15, Math.max(10, gap - 2));
@@ -313,7 +396,7 @@ const endLabels: Plugin<'line'> = {
       ctx.font = `${font.weight} ${font.size}px ${font.family}`;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
-      entries.forEach(({ y, text, color, label }) => {
+      entries.forEach(({ y, text, color, label, last }) => {
         const pillWidth = Math.max(ctx.measureText(text).width + 10, endLabelWidth - 6);
         ctx.globalAlpha = isFocused(chart, label) ? 1 : dimmedBadgeAlpha;
         roundedRect(ctx, x, y - pillHeight / 2, pillWidth, pillHeight, pillHeight / 2);
@@ -340,6 +423,7 @@ const endLabels: Plugin<'line'> = {
           label,
           text,
           color,
+          last,
         });
       });
     }
@@ -354,9 +438,23 @@ const endLabels: Plugin<'line'> = {
     state.boxes = boxes;
     state.hovered = boxes.find(b => b.label === state.hovered?.label);
 
+    const selected = boxes.filter(b => state.focus.has(b.label));
+    // A variant's own page has nothing else to show, so its point needs no click.
+    const isolated = (chart.data.datasets.length === 1 ? boxes : selected).filter(b => isIsolated(chart, b));
+    drawIsolated(ctx, isolated, chartArea);
+    // The star filter focuses every favourite at once: too many links to read.
+    if (!state.favOnly) selected.filter(b => !isolated.includes(b)).forEach(b => drawLink(ctx, b, chartArea.right));
+
     if (state.hovered) {
       const { hovered } = state;
-      const content = dense ? `${hovered.label}: ${hovered.text}` : hovered.label;
+      const name = dense ? `${hovered.label}: ${hovered.text}` : hovered.label;
+      const { day } = hovered.last;
+      const played =
+        state.dates
+          .get(hovered.label)
+          ?.filter(d => d <= day)
+          .pop() ?? day;
+      const content = `${name} · ${dateFormat()(played)}`;
       ctx.save();
       const padding = 7;
       const height = 22;
@@ -365,7 +463,11 @@ const endLabels: Plugin<'line'> = {
       const width = ctx.measureText(content).width + padding * 2;
       // Anchor to the left of the badge stack so it never runs off the canvas edge.
       const bx = Math.max(chartArea.left, chartArea.right - width - 2);
-      const by = Math.min(Math.max(hovered.y + hovered.h / 2 - height / 2, chartArea.top), chartArea.bottom - height);
+      let by = Math.min(Math.max(hovered.y + hovered.h / 2 - height / 2, chartArea.top), chartArea.bottom - height);
+      // Kept off the isolated point it names: above it, or below when there is no room.
+      const { x: px, y: py } = hovered.last;
+      if (isolated.includes(hovered) && px > bx - 8 && py > by - 8 && py < by + height + 8)
+        by = py - height - 10 < chartArea.top ? py + 10 : py - height - 10;
       roundedRect(ctx, bx, by, width, height, 4);
       ctx.fillStyle = tooltipBgColor;
       ctx.fill();
@@ -539,7 +641,13 @@ export function ratingHistoryChart(
   const chart = new Chart(canvas, config);
   const state = getState(chart);
   state.stars = stars;
-  data.forEach((serie, i) => state.baseColor.set(serie.name, seriesColor(i)));
+  data.forEach((serie, i) => {
+    state.baseColor.set(serie.name, seriesColor(i));
+    state.dates.set(
+      serie.name,
+      serie.points.map(p => Date.UTC(p[0], p[1], p[2])),
+    );
+  });
 
   function setFocus(labels: Iterable<string>, favOnly: boolean) {
     state.focus = new Set(labels);
