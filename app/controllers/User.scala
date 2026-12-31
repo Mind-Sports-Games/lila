@@ -618,6 +618,14 @@ final class User(
       }
     }
 
+  def ratings(username: String) =
+    Open { implicit ctx =>
+      OptionFuResult(env.user.repo.named(username)) { u =>
+        if ((u.disabled || (u.lame && !ctx.is(u))) && !isGranted(_.UserModView)) notFound
+        else Ok(html.user.ratings(u)).fuccess
+      }
+    }
+
   def autocomplete =
     Open { implicit ctx =>
       get("term", ctx.req).filter(_.nonEmpty).filter(lila.user.User.couldBeUsername) match {

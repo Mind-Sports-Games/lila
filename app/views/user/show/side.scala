@@ -8,40 +8,86 @@ import lila.user.User
 
 object side {
 
+  private val variants: List[PerfType] = List(
+    "crazyhouse", "chess960", "kingOfTheHill", "threeCheck", "fiveCheck", "antichess", "atomic", "horde",
+    "racingKings", "noCastling", "monster", "linesOfAction", "scrambledEggs", "international", "frisian",
+    "frysk", "antidraughts", "breakthrough", "russian", "brazilian", "pool", "portuguese", "english",
+    "dameo", "shogi", "xiangqi", "minishogi", "minixiangqi", "flipello", "flipello10", "antiflipello",
+    "octagonflipello", "amazons", "breakthroughtroyka", "minibreakthroughtroyka", "oware", "togyzkumalak",
+    "bestemshe", "mangala", "go9x9", "go13x13", "go19x19", "backgammon", "hyper", "nackgammon", "abalone",
+    "grandabalone", "entropy", "gomoku", "pente", "renju", "yonkoma10x10", "yonkoma12x12"
+  ).flatMap(PerfType(_))
+
+  case class Ratings(favourites: List[PerfType], variants: List[PerfType], speeds: List[PerfType])
+
+  def ratingsOf(u: User)(implicit ctx: Context): Ratings = {
+    val played           = (variants ::: PerfType.allSpeed).filter(u.perfs(_).nonEmpty)
+    val (mine, notMine)  = played.partition(isFav(favVariants))
+    val (theirs, others) = notMine.partition(isFav(u.favVariants))
+    val favourites       = mine ::: theirs
+    Ratings(
+      favourites = favourites,
+      variants = variants.filter(others.contains),
+      speeds = PerfType.allSpeed.filter(others.contains)
+    )
+  }
+
+  def isFav(favs: Set[String])(pt: PerfType): Boolean = favs(PerfType.variantOf(pt).key)
+
+  private def favClasses(u: User, pt: PerfType)(implicit ctx: Context): List[(String, Boolean)] = {
+    val mine = isFav(favVariants)(pt)
+    val some = !mine && isFav(u.favVariants)(pt)
+    List("fav" -> (mine || some), "fav-some" -> some)
+  }
+
   def apply(
       u: User,
       @annotation.nowarn("msg=unused") rankMap: lila.rating.UserRankMap,
       active: Option[lila.rating.PerfType],
       allGamesActive: Boolean = false
-  )(implicit ctx: Context) = {
+  )(implicit ctx: Context) =
+    div(cls := "side sub-ratings")(
+      visible(u).option(
+        frag(
+          div(cls := "sub-ratings__list")(list(u, active, allGamesActive)),
+          a(
+            cls  := "sub-ratings__all",
+            href := routes.User.ratings(u.username)
+          )(trans.perfStat.allRatings())
+        )
+      )
+    )
+
+  private def visible(u: User)(implicit ctx: Context) = !u.lame || ctx.is(u) || isGranted(_.UserModView)
+
+  def list(u: User, active: Option[PerfType] = none, allGamesActive: Boolean = false)(implicit
+      ctx: Context
+  ): Frag = {
+
+    val ratings = ratingsOf(u)
 
     def showNonEmptyPerf(perf: lila.rating.Perf, perfType: PerfType) =
       perf.nonEmpty.option(showPerf(perf, perfType))
 
     def showPerf(perf: lila.rating.Perf, perfType: PerfType) = {
       val isPuzzle = perfType.key.startsWith("puzzle")
+      val fav      = if (isPuzzle) Nil else favClasses(u, perfType)
       a(
         dataIcon := perfType.iconChar,
         title    := perfType.desc,
-        cls      := List(
-          "empty"  -> perf.isEmpty,
-          "active" -> active.contains(perfType)
-        ),
+        cls      := List("active" -> active.contains(perfType)),
         href := {
           if (isPuzzle)
             ctx.is(u).option(routes.Puzzle.dashboard(perfType.key.split("_")(1), 30, "home").url)
           else routes.User.perfStat(u.username, perfType.key).url.some
         },
         span(
-          h3(perfType.trans),
+          h3(cls := fav)(perfType.trans),
           st.rating(
-            if (perf.glicko.clueless) strong("?")
-            else
-              strong(
-                perf.glicko.intRating,
-                perf.provisional.option("?")
-              )
-            ,
+            strong(cls := fav)(
+              if (perf.glicko.clueless) frag("?")
+              else frag(perf.glicko.intRating, perf.provisional.option("?"))
+            ),
             " ",
             ratingProgress(perf.progress),
             " ",
@@ -60,87 +106,25 @@ object side {
       )
     }
 
-    div(cls := "side sub-ratings")(
-      (!u.lame || ctx.is(u) || isGranted(_.UserModView)).option(
+    frag(
+      List(ratings.favourites, ratings.variants, ratings.speeds)
+        .filter(_.nonEmpty)
+        .map(pts => frag(pts.map(pt => showPerf(u.perfs(pt), pt)), hr)),
+      a(
+        dataIcon := "7",
+        cls      := List("all-games" -> true, "active" -> allGamesActive),
+        href     := routes.User.allPerfs(u.username)
+      )(
+        span(h3(trans.perfStat.allGames())),
+        iconTag("G")
+      ),
+      u.noBot.option(
         frag(
-          showNonEmptyPerf(u.perfs.ultraBullet, PerfType.orDefaultSpeed("ultraBullet")),
-          showPerf(u.perfs.bullet, PerfType.orDefaultSpeed("bullet")),
-          showPerf(u.perfs.blitz, PerfType.orDefaultSpeed("blitz")),
-          showPerf(u.perfs.rapid, PerfType.orDefaultSpeed("rapid")),
-          showPerf(u.perfs.classical, PerfType.orDefaultSpeed("classical")),
-          showPerf(u.perfs.correspondence, PerfType.orDefaultSpeed("correspondence")),
-          u.hasVariantRating.option(hr),
-          showNonEmptyPerf(u.perfs.crazyhouse, PerfType.orDefault("crazyhouse")),
-          showNonEmptyPerf(u.perfs.chess960, PerfType.orDefault("chess960")),
-          showNonEmptyPerf(u.perfs.kingOfTheHill, PerfType.orDefault("kingOfTheHill")),
-          showNonEmptyPerf(u.perfs.threeCheck, PerfType.orDefault("threeCheck")),
-          showNonEmptyPerf(u.perfs.fiveCheck, PerfType.orDefault("fiveCheck")),
-          showNonEmptyPerf(u.perfs.antichess, PerfType.orDefault("antichess")),
-          showNonEmptyPerf(u.perfs.atomic, PerfType.orDefault("atomic")),
-          showNonEmptyPerf(u.perfs.horde, PerfType.orDefault("horde")),
-          showNonEmptyPerf(u.perfs.racingKings, PerfType.orDefault("racingKings")),
-          showNonEmptyPerf(u.perfs.noCastling, PerfType.orDefault("noCastling")),
-          showNonEmptyPerf(u.perfs.monster, PerfType.orDefault("monster")),
-          showNonEmptyPerf(u.perfs.linesOfAction, PerfType.orDefault("linesOfAction")),
-          showNonEmptyPerf(u.perfs.scrambledEggs, PerfType.orDefault("scrambledEggs")),
-          showNonEmptyPerf(u.perfs.international, PerfType.orDefault("international")),
-          showNonEmptyPerf(u.perfs.frisian, PerfType.orDefault("frisian")),
-          showNonEmptyPerf(u.perfs.frysk, PerfType.orDefault("frysk")),
-          showNonEmptyPerf(u.perfs.antidraughts, PerfType.orDefault("antidraughts")),
-          showNonEmptyPerf(u.perfs.breakthrough, PerfType.orDefault("breakthrough")),
-          showNonEmptyPerf(u.perfs.russian, PerfType.orDefault("russian")),
-          showNonEmptyPerf(u.perfs.brazilian, PerfType.orDefault("brazilian")),
-          showNonEmptyPerf(u.perfs.pool, PerfType.orDefault("pool")),
-          showNonEmptyPerf(u.perfs.portuguese, PerfType.orDefault("portuguese")),
-          showNonEmptyPerf(u.perfs.english, PerfType.orDefault("english")),
-          showNonEmptyPerf(u.perfs.dameo, PerfType.orDefault("dameo")),
-          showNonEmptyPerf(u.perfs.shogi, PerfType.orDefault("shogi")),
-          showNonEmptyPerf(u.perfs.xiangqi, PerfType.orDefault("xiangqi")),
-          showNonEmptyPerf(u.perfs.minishogi, PerfType.orDefault("minishogi")),
-          showNonEmptyPerf(u.perfs.minixiangqi, PerfType.orDefault("minixiangqi")),
-          showNonEmptyPerf(u.perfs.flipello, PerfType.orDefault("flipello")),
-          showNonEmptyPerf(u.perfs.flipello10, PerfType.orDefault("flipello10")),
-          showNonEmptyPerf(u.perfs.antiflipello, PerfType.orDefault("antiflipello")),
-          showNonEmptyPerf(u.perfs.octagonflipello, PerfType.orDefault("octagonflipello")),
-          showNonEmptyPerf(u.perfs.amazons, PerfType.orDefault("amazons")),
-          showNonEmptyPerf(u.perfs.breakthroughtroyka, PerfType.orDefault("breakthroughtroyka")),
-          showNonEmptyPerf(u.perfs.minibreakthroughtroyka, PerfType.orDefault("minibreakthroughtroyka")),
-          showNonEmptyPerf(u.perfs.oware, PerfType.orDefault("oware")),
-          showNonEmptyPerf(u.perfs.togyzkumalak, PerfType.orDefault("togyzkumalak")),
-          showNonEmptyPerf(u.perfs.bestemshe, PerfType.orDefault("bestemshe")),
-          showNonEmptyPerf(u.perfs.mangala, PerfType.orDefault("mangala")),
-          showNonEmptyPerf(u.perfs.go9x9, PerfType.orDefault("go9x9")),
-          showNonEmptyPerf(u.perfs.go13x13, PerfType.orDefault("go13x13")),
-          showNonEmptyPerf(u.perfs.go19x19, PerfType.orDefault("go19x19")),
-          showNonEmptyPerf(u.perfs.backgammon, PerfType.orDefault("backgammon")),
-          showNonEmptyPerf(u.perfs.hyper, PerfType.orDefault("hyper")),
-          showNonEmptyPerf(u.perfs.nackgammon, PerfType.orDefault("nackgammon")),
-          showNonEmptyPerf(u.perfs.abalone, PerfType.orDefault("abalone")),
-          showNonEmptyPerf(u.perfs.grandabalone, PerfType.orDefault("grandabalone")),
-          showNonEmptyPerf(u.perfs.entropy, PerfType.orDefault("entropy")),
-          showNonEmptyPerf(u.perfs.gomoku, PerfType.orDefault("gomoku")),
-          showNonEmptyPerf(u.perfs.pente, PerfType.orDefault("pente")),
-          showNonEmptyPerf(u.perfs.renju, PerfType.orDefault("renju")),
-          showNonEmptyPerf(u.perfs.yonkoma10x10, PerfType.orDefault("yonkoma10x10")),
-          showNonEmptyPerf(u.perfs.yonkoma12x12, PerfType.orDefault("yonkoma12x12")),
           hr,
-          a(
-            dataIcon := "7",
-            cls      := List("all-games" -> true, "active" -> allGamesActive),
-            href     := routes.User.allPerfs(u.username)
-          )(
-            span(h3(trans.perfStat.allGames())),
-            iconTag("G")
-          ),
-          u.noBot.option(
-            frag(
-              hr,
-              PerfType.allPuzzle.map[Option[Tag]](pt => showNonEmptyPerf(u.perfs.apply(pt), pt))
-              // showStorm(u.perfs.storm, u),
-              // showRacer(u.perfs.racer, u),
-              // showStreak(u.perfs.streak, u)
-            )
-          )
+          PerfType.allPuzzle.map[Option[Tag]](pt => showNonEmptyPerf(u.perfs.apply(pt), pt))
+          // showStorm(u.perfs.storm, u),
+          // showRacer(u.perfs.racer, u),
+          // showStreak(u.perfs.streak, u)
         )
       )
     )

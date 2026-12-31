@@ -1,5 +1,10 @@
 $fav-some-opacity: 0.45;
 
+// Read by the rating history chart, which draws its stars on canvas.
+body {
+  --fav-some-opacity: #{$fav-some-opacity};
+}
+
 .fav-star {
   color: $c-primary;
 

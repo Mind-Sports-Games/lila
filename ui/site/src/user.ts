@@ -3,6 +3,11 @@ import once from './component/once';
 import { hopscotch } from './component/assets';
 
 playstrategy.load.then(() => {
+  const ratings = document.querySelector<HTMLElement>('.sub-ratings__list'),
+    activeRating = ratings?.querySelector<HTMLElement>('.active');
+  if (ratings && activeRating)
+    ratings.scrollLeft += activeRating.getBoundingClientRect().left - ratings.getBoundingClientRect().left;
+
   $('.user-show .note-zone-toggle').each(function (this: HTMLElement) {
     $(this).on('click', () => $('.user-show .note-zone').toggle().find('textarea')[0]?.focus());
     if (location.search.includes('note')) $(this).trigger('click');

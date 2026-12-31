@@ -1,0 +1,61 @@
+.all-ratings {
+  h1 a {
+    margin-right: 0.3em;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+    padding: 0 $block-gap 2em;
+
+    hr {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin: 0.5em 0;
+    }
+
+    a {
+      @extend %flex-center-nowrap, %page-text, %box-radius;
+
+      padding: 0.5em;
+
+      @include transition;
+
+      &:hover {
+        background: $c-bg-zebra;
+      }
+
+      &::before {
+        font-size: 2em;
+        opacity: 0.6;
+        margin-right: 0.3em;
+      }
+
+      > i {
+        display: none;
+      }
+    }
+
+    h3 {
+      font-size: 1em;
+
+      &.fav::after {
+        font-size: 0.8em;
+        vertical-align: 0.15em;
+      }
+    }
+
+    strong {
+      font-size: 1.2em;
+
+      &.fav::after {
+        display: none;
+      }
+    }
+
+    rating span {
+      color: $c-font-dim;
+      font-size: 0.9em;
+    }
+  }
+}
