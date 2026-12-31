@@ -430,9 +430,10 @@ const endLabels: Plugin<'line'> = {
     ctx.restore();
 
     const centers = boxes.map(b => b.y + b.h / 2);
+    // The end badges can overhang the chart area by half their height.
     boxes.forEach((b, i) => {
-      b.hitTop = i === 0 ? chartArea.top : (centers[i - 1] + centers[i]) / 2;
-      b.hitBottom = i === boxes.length - 1 ? chartArea.bottom : (centers[i] + centers[i + 1]) / 2;
+      b.hitTop = i === 0 ? 0 : (centers[i - 1] + centers[i]) / 2;
+      b.hitBottom = i === boxes.length - 1 ? chart.height : (centers[i] + centers[i + 1]) / 2;
     });
 
     state.boxes = boxes;
