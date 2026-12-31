@@ -70,6 +70,7 @@ const cssColor = (name: string): string => {
   return value;
 };
 export const primaryColor = (): string => cssColor('--c-primary');
+export const favSomeOpacity = (): number => Number(cssColor('--fav-some-opacity'));
 export const moveQuality = {
   get inaccuracy() {
     return cssColor('--c-inaccuracy');

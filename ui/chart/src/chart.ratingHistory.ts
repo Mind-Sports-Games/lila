@@ -18,6 +18,7 @@ import utc from 'dayjs/plugin/utc';
 import { PipsMode, create as createSlider, type API as NoUiSlider } from 'nouislider';
 import {
   contrastText,
+  favSomeOpacity,
   fontColor,
   fontFamily,
   gridColor,
@@ -477,6 +478,7 @@ const endLabels: Plugin<'line'> = {
       ctx.stroke();
       ctx.fillStyle = fontColor;
       ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
       ctx.fillText(content, bx + padding, by + height / 2 + 0.5);
       ctx.restore();
     }
@@ -543,7 +545,7 @@ export function ratingHistoryChart(
   const played = new Set(shown.filter(s => s.points.length).map(s => s.name));
   const stars = new Map<string, number>();
   favourites?.mine.filter(n => played.has(n)).forEach(n => stars.set(n, 1));
-  favourites?.theirs.filter(n => played.has(n)).forEach(n => stars.set(n, 0.45));
+  favourites?.theirs.filter(n => played.has(n)).forEach(n => stars.set(n, favSomeOpacity()));
 
   const all = shown.flatMap(s => s.points.map(p => Date.UTC(p[0], p[1], p[2])));
   const minDate = Math.min(...all);

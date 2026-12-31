@@ -11,10 +11,6 @@
 
     @include transition;
 
-    &.empty {
-      opacity: 0.5;
-    }
-
     &::before {
       font-size: 3em;
       opacity: 0.5;
